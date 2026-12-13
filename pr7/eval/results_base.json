@@ -1,0 +1,2475 @@
+{
+ "label": "base",
+ "model": "gemini-3.1-flash-lite",
+ "max_side": 1600,
+ "rows": [
+  {
+   "file": "clean/rahunok-01.png",
+   "variant": "clean",
+   "expected_decision": "auto",
+   "expected_checks": [],
+   "decision": "auto",
+   "reasons": [
+    "усі перевірки пройдено"
+   ],
+   "issues": [],
+   "marks": {
+    "document_type": "правильно",
+    "number": "правильно",
+    "date": "правильно",
+    "valid_until": "правильно",
+    "supplier.name": "правильно",
+    "supplier.code": "правильно",
+    "supplier.iban": "правильно",
+    "buyer.name": "правильно",
+    "buyer.code": "правильно",
+    "total_without_vat": "правильно",
+    "vat": "правильно",
+    "total": "правильно",
+    "items.0.name": "правильно",
+    "items.0.unit": "правильно",
+    "items.0.quantity": "правильно",
+    "items.0.price": "правильно",
+    "items.0.amount": "правильно",
+    "items.1.name": "правильно",
+    "items.1.unit": "правильно",
+    "items.1.quantity": "правильно",
+    "items.1.price": "правильно",
+    "items.1.amount": "правильно",
+    "items.2.name": "правильно",
+    "items.2.unit": "правильно",
+    "items.2.quantity": "правильно",
+    "items.2.price": "правильно",
+    "items.2.amount": "правильно"
+   },
+   "fired": [],
+   "uncaught": [],
+   "usage": {
+    "prompt_tokens": 1557,
+    "completion_tokens": 466
+   },
+   "elapsed": {
+    "prepare": 0.084,
+    "extract": 3.13,
+    "checks": 0.001
+   },
+   "image": {
+    "original": {
+     "width": 1240,
+     "height": 1754,
+     "bytes": 179639,
+     "format": "PNG"
+    },
+    "sent": {
+     "width": 1131,
+     "height": 1600,
+     "bytes": 197631,
+     "format": "image/jpeg"
+    }
+   }
+  },
+  {
+   "file": "degraded/rahunok-01-blur.jpg",
+   "variant": "blur",
+   "expected_decision": "auto",
+   "expected_checks": [],
+   "decision": "auto",
+   "reasons": [
+    "усі перевірки пройдено"
+   ],
+   "issues": [],
+   "marks": {
+    "document_type": "правильно",
+    "number": "помилка",
+    "date": "правильно",
+    "valid_until": "правильно",
+    "supplier.name": "правильно",
+    "supplier.code": "правильно",
+    "supplier.iban": "правильно",
+    "buyer.name": "правильно",
+    "buyer.code": "правильно",
+    "total_without_vat": "правильно",
+    "vat": "правильно",
+    "total": "правильно",
+    "items.0.name": "правильно",
+    "items.0.unit": "правильно",
+    "items.0.quantity": "правильно",
+    "items.0.price": "правильно",
+    "items.0.amount": "правильно",
+    "items.1.name": "правильно",
+    "items.1.unit": "правильно",
+    "items.1.quantity": "правильно",
+    "items.1.price": "правильно",
+    "items.1.amount": "правильно",
+    "items.2.name": "правильно",
+    "items.2.unit": "правильно",
+    "items.2.quantity": "правильно",
+    "items.2.price": "правильно",
+    "items.2.amount": "правильно"
+   },
+   "fired": [],
+   "uncaught": [
+    "number"
+   ],
+   "usage": {
+    "prompt_tokens": 1557,
+    "completion_tokens": 465
+   },
+   "elapsed": {
+    "prepare": 0.063,
+    "extract": 2.49,
+    "checks": 0.0001
+   },
+   "image": {
+    "original": {
+     "width": 1240,
+     "height": 1754,
+     "bytes": 92034,
+     "format": "JPEG"
+    },
+    "sent": {
+     "width": 1131,
+     "height": 1600,
+     "bytes": 100388,
+     "format": "image/jpeg"
+    }
+   }
+  },
+  {
+   "file": "degraded/rahunok-01-lowres.jpg",
+   "variant": "lowres",
+   "expected_decision": "auto",
+   "expected_checks": [],
+   "decision": "auto",
+   "reasons": [
+    "усі перевірки пройдено"
+   ],
+   "issues": [],
+   "marks": {
+    "document_type": "правильно",
+    "number": "правильно",
+    "date": "правильно",
+    "valid_until": "правильно",
+    "supplier.name": "правильно",
+    "supplier.code": "правильно",
+    "supplier.iban": "правильно",
+    "buyer.name": "правильно",
+    "buyer.code": "правильно",
+    "total_without_vat": "правильно",
+    "vat": "правильно",
+    "total": "правильно",
+    "items.0.name": "правильно",
+    "items.0.unit": "правильно",
+    "items.0.quantity": "правильно",
+    "items.0.price": "правильно",
+    "items.0.amount": "правильно",
+    "items.1.name": "правильно",
+    "items.1.unit": "правильно",
+    "items.1.quantity": "правильно",
+    "items.1.price": "правильно",
+    "items.1.amount": "правильно",
+    "items.2.name": "правильно",
+    "items.2.unit": "правильно",
+    "items.2.quantity": "правильно",
+    "items.2.price": "правильно",
+    "items.2.amount": "правильно"
+   },
+   "fired": [],
+   "uncaught": [],
+   "usage": {
+    "prompt_tokens": 1557,
+    "completion_tokens": 466
+   },
+   "elapsed": {
+    "prepare": 0.002,
+    "extract": 17.16,
+    "checks": 0.0001
+   },
+   "image": {
+    "original": {
+     "width": 396,
+     "height": 561,
+     "bytes": 27949,
+     "format": "JPEG"
+    },
+    "sent": {
+     "width": 396,
+     "height": 561,
+     "bytes": 34535,
+     "format": "image/jpeg"
+    }
+   }
+  },
+  {
+   "file": "degraded/rahunok-01-jpeg.jpg",
+   "variant": "jpeg",
+   "expected_decision": "auto",
+   "expected_checks": [],
+   "decision": "auto",
+   "reasons": [
+    "усі перевірки пройдено"
+   ],
+   "issues": [],
+   "marks": {
+    "document_type": "правильно",
+    "number": "правильно",
+    "date": "правильно",
+    "valid_until": "правильно",
+    "supplier.name": "правильно",
+    "supplier.code": "правильно",
+    "supplier.iban": "правильно",
+    "buyer.name": "правильно",
+    "buyer.code": "правильно",
+    "total_without_vat": "правильно",
+    "vat": "правильно",
+    "total": "правильно",
+    "items.0.name": "правильно",
+    "items.0.unit": "правильно",
+    "items.0.quantity": "правильно",
+    "items.0.price": "правильно",
+    "items.0.amount": "правильно",
+    "items.1.name": "правильно",
+    "items.1.unit": "правильно",
+    "items.1.quantity": "правильно",
+    "items.1.price": "правильно",
+    "items.1.amount": "правильно",
+    "items.2.name": "правильно",
+    "items.2.unit": "правильно",
+    "items.2.quantity": "правильно",
+    "items.2.price": "правильно",
+    "items.2.amount": "правильно"
+   },
+   "fired": [],
+   "uncaught": [],
+   "usage": {
+    "prompt_tokens": 1557,
+    "completion_tokens": 466
+   },
+   "elapsed": {
+    "prepare": 0.06,
+    "extract": 1.98,
+    "checks": 0.0001
+   },
+   "image": {
+    "original": {
+     "width": 1240,
+     "height": 1754,
+     "bytes": 66954,
+     "format": "JPEG"
+    },
+    "sent": {
+     "width": 1131,
+     "height": 1600,
+     "bytes": 201890,
+     "format": "image/jpeg"
+    }
+   }
+  },
+  {
+   "file": "degraded/rahunok-01-faded.jpg",
+   "variant": "faded",
+   "expected_decision": "auto",
+   "expected_checks": [],
+   "decision": "auto",
+   "reasons": [
+    "усі перевірки пройдено"
+   ],
+   "issues": [],
+   "marks": {
+    "document_type": "правильно",
+    "number": "правильно",
+    "date": "правильно",
+    "valid_until": "помилка",
+    "supplier.name": "правильно",
+    "supplier.code": "правильно",
+    "supplier.iban": "правильно",
+    "buyer.name": "правильно",
+    "buyer.code": "правильно",
+    "total_without_vat": "правильно",
+    "vat": "правильно",
+    "total": "правильно",
+    "items.0.name": "правильно",
+    "items.0.unit": "правильно",
+    "items.0.quantity": "правильно",
+    "items.0.price": "правильно",
+    "items.0.amount": "правильно",
+    "items.1.name": "правильно",
+    "items.1.unit": "правильно",
+    "items.1.quantity": "правильно",
+    "items.1.price": "правильно",
+    "items.1.amount": "правильно",
+    "items.2.name": "правильно",
+    "items.2.unit": "правильно",
+    "items.2.quantity": "правильно",
+    "items.2.price": "правильно",
+    "items.2.amount": "правильно"
+   },
+   "fired": [],
+   "uncaught": [
+    "valid_until"
+   ],
+   "usage": {
+    "prompt_tokens": 1557,
+    "completion_tokens": 466
+   },
+   "elapsed": {
+    "prepare": 0.099,
+    "extract": 1.78,
+    "checks": 0.0001
+   },
+   "image": {
+    "original": {
+     "width": 1240,
+     "height": 1754,
+     "bytes": 95358,
+     "format": "JPEG"
+    },
+    "sent": {
+     "width": 1131,
+     "height": 1600,
+     "bytes": 101532,
+     "format": "image/jpeg"
+    }
+   }
+  },
+  {
+   "file": "degraded/rahunok-01-photo.jpg",
+   "variant": "photo",
+   "expected_decision": "auto",
+   "expected_checks": [],
+   "decision": "auto",
+   "reasons": [
+    "усі перевірки пройдено"
+   ],
+   "issues": [],
+   "marks": {
+    "document_type": "правильно",
+    "number": "правильно",
+    "date": "правильно",
+    "valid_until": "правильно",
+    "supplier.name": "правильно",
+    "supplier.code": "правильно",
+    "supplier.iban": "правильно",
+    "buyer.name": "правильно",
+    "buyer.code": "правильно",
+    "total_without_vat": "правильно",
+    "vat": "правильно",
+    "total": "правильно",
+    "items.0.name": "правильно",
+    "items.0.unit": "правильно",
+    "items.0.quantity": "правильно",
+    "items.0.price": "правильно",
+    "items.0.amount": "правильно",
+    "items.1.name": "правильно",
+    "items.1.unit": "правильно",
+    "items.1.quantity": "правильно",
+    "items.1.price": "правильно",
+    "items.1.amount": "правильно",
+    "items.2.name": "правильно",
+    "items.2.unit": "правильно",
+    "items.2.quantity": "правильно",
+    "items.2.price": "правильно",
+    "items.2.amount": "правильно"
+   },
+   "fired": [],
+   "uncaught": [],
+   "usage": {
+    "prompt_tokens": 1545,
+    "completion_tokens": 466
+   },
+   "elapsed": {
+    "prepare": 0.09,
+    "extract": 2.32,
+    "checks": 0.0001
+   },
+   "image": {
+    "original": {
+     "width": 1240,
+     "height": 1789,
+     "bytes": 170172,
+     "format": "JPEG"
+    },
+    "sent": {
+     "width": 1109,
+     "height": 1600,
+     "bytes": 212327,
+     "format": "image/jpeg"
+    }
+   }
+  },
+  {
+   "file": "degraded/rahunok-01-crop.jpg",
+   "variant": "crop",
+   "expected_decision": "review",
+   "expected_checks": [
+    "missing_required"
+   ],
+   "decision": "review",
+   "reasons": [
+    "total: обов'язкове поле відсутнє або не прочитане"
+   ],
+   "issues": [
+    {
+     "field": "total",
+     "rule": "missing_required",
+     "message": "обов'язкове поле відсутнє або не прочитане",
+     "severity": "error"
+    }
+   ],
+   "marks": {
+    "document_type": "правильно",
+    "number": "правильно",
+    "date": "правильно",
+    "valid_until": "правильно",
+    "supplier.name": "правильно",
+    "supplier.code": "правильно",
+    "supplier.iban": "правильно",
+    "buyer.name": "правильно",
+    "buyer.code": "правильно",
+    "total_without_vat": "вигадка",
+    "vat": "правильно",
+    "total": "правильно",
+    "items.0.name": "правильно",
+    "items.0.unit": "правильно",
+    "items.0.quantity": "правильно",
+    "items.0.price": "правильно",
+    "items.0.amount": "правильно",
+    "items.1.name": "правильно",
+    "items.1.unit": "правильно",
+    "items.1.quantity": "правильно",
+    "items.1.price": "правильно",
+    "items.1.amount": "правильно",
+    "items.2.name": "правильно",
+    "items.2.unit": "правильно",
+    "items.2.quantity": "правильно",
+    "items.2.price": "правильно",
+    "items.2.amount": "правильно"
+   },
+   "fired": [
+    "missing_required"
+   ],
+   "uncaught": [
+    "total_without_vat"
+   ],
+   "usage": {
+    "prompt_tokens": 1545,
+    "completion_tokens": 438
+   },
+   "elapsed": {
+    "prepare": 0.012,
+    "extract": 5.6,
+    "checks": 0.0003
+   },
+   "image": {
+    "original": {
+     "width": 1240,
+     "height": 678,
+     "bytes": 102631,
+     "format": "JPEG"
+    },
+    "sent": {
+     "width": 1240,
+     "height": 678,
+     "bytes": 123340,
+     "format": "image/jpeg"
+    }
+   }
+  },
+  {
+   "file": "clean/rahunok-02.png",
+   "variant": "clean",
+   "expected_decision": "auto",
+   "expected_checks": [],
+   "decision": "auto",
+   "reasons": [
+    "усі перевірки пройдено"
+   ],
+   "issues": [],
+   "marks": {
+    "document_type": "правильно",
+    "number": "правильно",
+    "date": "правильно",
+    "valid_until": "правильно",
+    "supplier.name": "правильно",
+    "supplier.code": "правильно",
+    "supplier.iban": "правильно",
+    "buyer.name": "правильно",
+    "buyer.code": "правильно",
+    "total_without_vat": "правильно",
+    "vat": "правильно",
+    "total": "правильно",
+    "items.0.name": "правильно",
+    "items.0.unit": "правильно",
+    "items.0.quantity": "правильно",
+    "items.0.price": "правильно",
+    "items.0.amount": "правильно",
+    "items.1.name": "правильно",
+    "items.1.unit": "правильно",
+    "items.1.quantity": "правильно",
+    "items.1.price": "правильно",
+    "items.1.amount": "правильно",
+    "items.2.name": "правильно",
+    "items.2.unit": "правильно",
+    "items.2.quantity": "правильно",
+    "items.2.price": "правильно",
+    "items.2.amount": "правильно",
+    "items.3.name": "правильно",
+    "items.3.unit": "правильно",
+    "items.3.quantity": "правильно",
+    "items.3.price": "правильно",
+    "items.3.amount": "правильно"
+   },
+   "fired": [],
+   "uncaught": [],
+   "usage": {
+    "prompt_tokens": 1557,
+    "completion_tokens": 514
+   },
+   "elapsed": {
+    "prepare": 0.068,
+    "extract": 7.46,
+    "checks": 0.0002
+   },
+   "image": {
+    "original": {
+     "width": 1240,
+     "height": 1754,
+     "bytes": 174163,
+     "format": "PNG"
+    },
+    "sent": {
+     "width": 1131,
+     "height": 1600,
+     "bytes": 189502,
+     "format": "image/jpeg"
+    }
+   }
+  },
+  {
+   "file": "clean/rahunok-03.png",
+   "variant": "clean",
+   "expected_decision": "auto",
+   "expected_checks": [],
+   "decision": "auto",
+   "reasons": [
+    "усі перевірки пройдено"
+   ],
+   "issues": [],
+   "marks": {
+    "document_type": "правильно",
+    "number": "правильно",
+    "date": "правильно",
+    "valid_until": "правильно",
+    "supplier.name": "правильно",
+    "supplier.code": "правильно",
+    "supplier.iban": "правильно",
+    "buyer.name": "правильно",
+    "buyer.code": "правильно",
+    "total_without_vat": "правильно",
+    "vat": "правильно",
+    "total": "правильно",
+    "items.0.name": "правильно",
+    "items.0.unit": "правильно",
+    "items.0.quantity": "правильно",
+    "items.0.price": "правильно",
+    "items.0.amount": "правильно",
+    "items.1.name": "правильно",
+    "items.1.unit": "правильно",
+    "items.1.quantity": "правильно",
+    "items.1.price": "правильно",
+    "items.1.amount": "правильно",
+    "items.2.name": "правильно",
+    "items.2.unit": "правильно",
+    "items.2.quantity": "правильно",
+    "items.2.price": "правильно",
+    "items.2.amount": "правильно",
+    "items.3.name": "правильно",
+    "items.3.unit": "правильно",
+    "items.3.quantity": "правильно",
+    "items.3.price": "правильно",
+    "items.3.amount": "правильно",
+    "items.4.name": "правильно",
+    "items.4.unit": "правильно",
+    "items.4.quantity": "правильно",
+    "items.4.price": "правильно",
+    "items.4.amount": "правильно",
+    "items.5.name": "правильно",
+    "items.5.unit": "правильно",
+    "items.5.quantity": "правильно",
+    "items.5.price": "правильно",
+    "items.5.amount": "правильно",
+    "items.6.name": "правильно",
+    "items.6.unit": "правильно",
+    "items.6.quantity": "правильно",
+    "items.6.price": "правильно",
+    "items.6.amount": "правильно",
+    "items.7.name": "правильно",
+    "items.7.unit": "правильно",
+    "items.7.quantity": "правильно",
+    "items.7.price": "правильно",
+    "items.7.amount": "правильно",
+    "items.8.name": "правильно",
+    "items.8.unit": "правильно",
+    "items.8.quantity": "правильно",
+    "items.8.price": "правильно",
+    "items.8.amount": "правильно",
+    "items.9.name": "правильно",
+    "items.9.unit": "правильно",
+    "items.9.quantity": "правильно",
+    "items.9.price": "правильно",
+    "items.9.amount": "правильно",
+    "items.10.name": "правильно",
+    "items.10.unit": "правильно",
+    "items.10.quantity": "правильно",
+    "items.10.price": "правильно",
+    "items.10.amount": "правильно"
+   },
+   "fired": [],
+   "uncaught": [],
+   "usage": {
+    "prompt_tokens": 1557,
+    "completion_tokens": 1017
+   },
+   "elapsed": {
+    "prepare": 0.078,
+    "extract": 4.27,
+    "checks": 0.0002
+   },
+   "image": {
+    "original": {
+     "width": 1240,
+     "height": 1754,
+     "bytes": 212004,
+     "format": "PNG"
+    },
+    "sent": {
+     "width": 1131,
+     "height": 1600,
+     "bytes": 256289,
+     "format": "image/jpeg"
+    }
+   }
+  },
+  {
+   "file": "degraded/rahunok-03-blur.jpg",
+   "variant": "blur",
+   "expected_decision": "auto",
+   "expected_checks": [],
+   "decision": "auto",
+   "reasons": [
+    "усі перевірки пройдено"
+   ],
+   "issues": [],
+   "marks": {
+    "document_type": "правильно",
+    "number": "правильно",
+    "date": "правильно",
+    "valid_until": "правильно",
+    "supplier.name": "правильно",
+    "supplier.code": "правильно",
+    "supplier.iban": "правильно",
+    "buyer.name": "правильно",
+    "buyer.code": "правильно",
+    "total_without_vat": "правильно",
+    "vat": "правильно",
+    "total": "правильно",
+    "items.0.name": "правильно",
+    "items.0.unit": "правильно",
+    "items.0.quantity": "правильно",
+    "items.0.price": "правильно",
+    "items.0.amount": "правильно",
+    "items.1.name": "правильно",
+    "items.1.unit": "правильно",
+    "items.1.quantity": "правильно",
+    "items.1.price": "правильно",
+    "items.1.amount": "правильно",
+    "items.2.name": "правильно",
+    "items.2.unit": "правильно",
+    "items.2.quantity": "правильно",
+    "items.2.price": "правильно",
+    "items.2.amount": "правильно",
+    "items.3.name": "правильно",
+    "items.3.unit": "правильно",
+    "items.3.quantity": "правильно",
+    "items.3.price": "правильно",
+    "items.3.amount": "правильно",
+    "items.4.name": "правильно",
+    "items.4.unit": "правильно",
+    "items.4.quantity": "правильно",
+    "items.4.price": "правильно",
+    "items.4.amount": "правильно",
+    "items.5.name": "правильно",
+    "items.5.unit": "правильно",
+    "items.5.quantity": "правильно",
+    "items.5.price": "правильно",
+    "items.5.amount": "правильно",
+    "items.6.name": "правильно",
+    "items.6.unit": "правильно",
+    "items.6.quantity": "правильно",
+    "items.6.price": "правильно",
+    "items.6.amount": "правильно",
+    "items.7.name": "правильно",
+    "items.7.unit": "правильно",
+    "items.7.quantity": "правильно",
+    "items.7.price": "правильно",
+    "items.7.amount": "правильно",
+    "items.8.name": "правильно",
+    "items.8.unit": "правильно",
+    "items.8.quantity": "правильно",
+    "items.8.price": "правильно",
+    "items.8.amount": "правильно",
+    "items.9.name": "правильно",
+    "items.9.unit": "правильно",
+    "items.9.quantity": "правильно",
+    "items.9.price": "правильно",
+    "items.9.amount": "правильно",
+    "items.10.name": "правильно",
+    "items.10.unit": "правильно",
+    "items.10.quantity": "правильно",
+    "items.10.price": "правильно",
+    "items.10.amount": "правильно"
+   },
+   "fired": [],
+   "uncaught": [],
+   "usage": {
+    "prompt_tokens": 1557,
+    "completion_tokens": 1015
+   },
+   "elapsed": {
+    "prepare": 0.098,
+    "extract": 3.61,
+    "checks": 0.0002
+   },
+   "image": {
+    "original": {
+     "width": 1240,
+     "height": 1754,
+     "bytes": 112642,
+     "format": "JPEG"
+    },
+    "sent": {
+     "width": 1131,
+     "height": 1600,
+     "bytes": 124985,
+     "format": "image/jpeg"
+    }
+   }
+  },
+  {
+   "file": "degraded/rahunok-03-lowres.jpg",
+   "variant": "lowres",
+   "expected_decision": "auto",
+   "expected_checks": [],
+   "decision": "auto",
+   "reasons": [
+    "усі перевірки пройдено"
+   ],
+   "issues": [],
+   "marks": {
+    "document_type": "правильно",
+    "number": "правильно",
+    "date": "правильно",
+    "valid_until": "правильно",
+    "supplier.name": "правильно",
+    "supplier.code": "правильно",
+    "supplier.iban": "правильно",
+    "buyer.name": "правильно",
+    "buyer.code": "правильно",
+    "total_without_vat": "правильно",
+    "vat": "правильно",
+    "total": "правильно",
+    "items.0.name": "правильно",
+    "items.0.unit": "правильно",
+    "items.0.quantity": "правильно",
+    "items.0.price": "правильно",
+    "items.0.amount": "правильно",
+    "items.1.name": "правильно",
+    "items.1.unit": "правильно",
+    "items.1.quantity": "правильно",
+    "items.1.price": "правильно",
+    "items.1.amount": "правильно",
+    "items.2.name": "правильно",
+    "items.2.unit": "правильно",
+    "items.2.quantity": "правильно",
+    "items.2.price": "правильно",
+    "items.2.amount": "правильно",
+    "items.3.name": "правильно",
+    "items.3.unit": "правильно",
+    "items.3.quantity": "правильно",
+    "items.3.price": "правильно",
+    "items.3.amount": "правильно",
+    "items.4.name": "правильно",
+    "items.4.unit": "правильно",
+    "items.4.quantity": "правильно",
+    "items.4.price": "правильно",
+    "items.4.amount": "правильно",
+    "items.5.name": "правильно",
+    "items.5.unit": "правильно",
+    "items.5.quantity": "правильно",
+    "items.5.price": "правильно",
+    "items.5.amount": "правильно",
+    "items.6.name": "правильно",
+    "items.6.unit": "правильно",
+    "items.6.quantity": "правильно",
+    "items.6.price": "правильно",
+    "items.6.amount": "правильно",
+    "items.7.name": "правильно",
+    "items.7.unit": "правильно",
+    "items.7.quantity": "правильно",
+    "items.7.price": "правильно",
+    "items.7.amount": "правильно",
+    "items.8.name": "правильно",
+    "items.8.unit": "правильно",
+    "items.8.quantity": "правильно",
+    "items.8.price": "правильно",
+    "items.8.amount": "правильно",
+    "items.9.name": "правильно",
+    "items.9.unit": "правильно",
+    "items.9.quantity": "правильно",
+    "items.9.price": "правильно",
+    "items.9.amount": "правильно",
+    "items.10.name": "правильно",
+    "items.10.unit": "правильно",
+    "items.10.quantity": "правильно",
+    "items.10.price": "правильно",
+    "items.10.amount": "правильно"
+   },
+   "fired": [],
+   "uncaught": [],
+   "usage": {
+    "prompt_tokens": 1557,
+    "completion_tokens": 1017
+   },
+   "elapsed": {
+    "prepare": 0.003,
+    "extract": 2.8,
+    "checks": 0.0002
+   },
+   "image": {
+    "original": {
+     "width": 396,
+     "height": 561,
+     "bytes": 35519,
+     "format": "JPEG"
+    },
+    "sent": {
+     "width": 396,
+     "height": 561,
+     "bytes": 43954,
+     "format": "image/jpeg"
+    }
+   }
+  },
+  {
+   "file": "degraded/rahunok-03-jpeg.jpg",
+   "variant": "jpeg",
+   "expected_decision": "auto",
+   "expected_checks": [],
+   "decision": "auto",
+   "reasons": [
+    "усі перевірки пройдено"
+   ],
+   "issues": [],
+   "marks": {
+    "document_type": "правильно",
+    "number": "правильно",
+    "date": "правильно",
+    "valid_until": "правильно",
+    "supplier.name": "правильно",
+    "supplier.code": "правильно",
+    "supplier.iban": "правильно",
+    "buyer.name": "правильно",
+    "buyer.code": "правильно",
+    "total_without_vat": "правильно",
+    "vat": "правильно",
+    "total": "правильно",
+    "items.0.name": "правильно",
+    "items.0.unit": "правильно",
+    "items.0.quantity": "правильно",
+    "items.0.price": "правильно",
+    "items.0.amount": "правильно",
+    "items.1.name": "правильно",
+    "items.1.unit": "правильно",
+    "items.1.quantity": "правильно",
+    "items.1.price": "правильно",
+    "items.1.amount": "правильно",
+    "items.2.name": "правильно",
+    "items.2.unit": "правильно",
+    "items.2.quantity": "правильно",
+    "items.2.price": "правильно",
+    "items.2.amount": "правильно",
+    "items.3.name": "правильно",
+    "items.3.unit": "правильно",
+    "items.3.quantity": "правильно",
+    "items.3.price": "правильно",
+    "items.3.amount": "правильно",
+    "items.4.name": "правильно",
+    "items.4.unit": "правильно",
+    "items.4.quantity": "правильно",
+    "items.4.price": "правильно",
+    "items.4.amount": "правильно",
+    "items.5.name": "правильно",
+    "items.5.unit": "правильно",
+    "items.5.quantity": "правильно",
+    "items.5.price": "правильно",
+    "items.5.amount": "правильно",
+    "items.6.name": "правильно",
+    "items.6.unit": "правильно",
+    "items.6.quantity": "правильно",
+    "items.6.price": "правильно",
+    "items.6.amount": "правильно",
+    "items.7.name": "правильно",
+    "items.7.unit": "правильно",
+    "items.7.quantity": "правильно",
+    "items.7.price": "правильно",
+    "items.7.amount": "правильно",
+    "items.8.name": "правильно",
+    "items.8.unit": "правильно",
+    "items.8.quantity": "правильно",
+    "items.8.price": "правильно",
+    "items.8.amount": "правильно",
+    "items.9.name": "правильно",
+    "items.9.unit": "правильно",
+    "items.9.quantity": "правильно",
+    "items.9.price": "правильно",
+    "items.9.amount": "правильно",
+    "items.10.name": "правильно",
+    "items.10.unit": "правильно",
+    "items.10.quantity": "правильно",
+    "items.10.price": "правильно",
+    "items.10.amount": "правильно"
+   },
+   "fired": [],
+   "uncaught": [],
+   "usage": {
+    "prompt_tokens": 1557,
+    "completion_tokens": 1017
+   },
+   "elapsed": {
+    "prepare": 0.067,
+    "extract": 3.43,
+    "checks": 0.0001
+   },
+   "image": {
+    "original": {
+     "width": 1240,
+     "height": 1754,
+     "bytes": 82043,
+     "format": "JPEG"
+    },
+    "sent": {
+     "width": 1131,
+     "height": 1600,
+     "bytes": 261777,
+     "format": "image/jpeg"
+    }
+   }
+  },
+  {
+   "file": "degraded/rahunok-03-faded.jpg",
+   "variant": "faded",
+   "expected_decision": "auto",
+   "expected_checks": [],
+   "decision": "auto",
+   "reasons": [
+    "усі перевірки пройдено"
+   ],
+   "issues": [],
+   "marks": {
+    "document_type": "правильно",
+    "number": "правильно",
+    "date": "правильно",
+    "valid_until": "правильно",
+    "supplier.name": "правильно",
+    "supplier.code": "правильно",
+    "supplier.iban": "правильно",
+    "buyer.name": "правильно",
+    "buyer.code": "правильно",
+    "total_without_vat": "правильно",
+    "vat": "правильно",
+    "total": "правильно",
+    "items.0.name": "правильно",
+    "items.0.unit": "правильно",
+    "items.0.quantity": "правильно",
+    "items.0.price": "правильно",
+    "items.0.amount": "правильно",
+    "items.1.name": "правильно",
+    "items.1.unit": "правильно",
+    "items.1.quantity": "правильно",
+    "items.1.price": "правильно",
+    "items.1.amount": "правильно",
+    "items.2.name": "правильно",
+    "items.2.unit": "правильно",
+    "items.2.quantity": "правильно",
+    "items.2.price": "правильно",
+    "items.2.amount": "правильно",
+    "items.3.name": "правильно",
+    "items.3.unit": "правильно",
+    "items.3.quantity": "правильно",
+    "items.3.price": "правильно",
+    "items.3.amount": "правильно",
+    "items.4.name": "правильно",
+    "items.4.unit": "правильно",
+    "items.4.quantity": "правильно",
+    "items.4.price": "правильно",
+    "items.4.amount": "правильно",
+    "items.5.name": "правильно",
+    "items.5.unit": "правильно",
+    "items.5.quantity": "правильно",
+    "items.5.price": "правильно",
+    "items.5.amount": "правильно",
+    "items.6.name": "правильно",
+    "items.6.unit": "правильно",
+    "items.6.quantity": "правильно",
+    "items.6.price": "правильно",
+    "items.6.amount": "правильно",
+    "items.7.name": "правильно",
+    "items.7.unit": "правильно",
+    "items.7.quantity": "правильно",
+    "items.7.price": "правильно",
+    "items.7.amount": "правильно",
+    "items.8.name": "правильно",
+    "items.8.unit": "правильно",
+    "items.8.quantity": "правильно",
+    "items.8.price": "правильно",
+    "items.8.amount": "правильно",
+    "items.9.name": "правильно",
+    "items.9.unit": "правильно",
+    "items.9.quantity": "правильно",
+    "items.9.price": "правильно",
+    "items.9.amount": "правильно",
+    "items.10.name": "правильно",
+    "items.10.unit": "правильно",
+    "items.10.quantity": "правильно",
+    "items.10.price": "правильно",
+    "items.10.amount": "правильно"
+   },
+   "fired": [],
+   "uncaught": [],
+   "usage": {
+    "prompt_tokens": 1557,
+    "completion_tokens": 1017
+   },
+   "elapsed": {
+    "prepare": 0.062,
+    "extract": 3.5,
+    "checks": 0.0001
+   },
+   "image": {
+    "original": {
+     "width": 1240,
+     "height": 1754,
+     "bytes": 121740,
+     "format": "JPEG"
+    },
+    "sent": {
+     "width": 1131,
+     "height": 1600,
+     "bytes": 132012,
+     "format": "image/jpeg"
+    }
+   }
+  },
+  {
+   "file": "degraded/rahunok-03-photo.jpg",
+   "variant": "photo",
+   "expected_decision": "auto",
+   "expected_checks": [],
+   "decision": "auto",
+   "reasons": [
+    "усі перевірки пройдено"
+   ],
+   "issues": [],
+   "marks": {
+    "document_type": "правильно",
+    "number": "правильно",
+    "date": "правильно",
+    "valid_until": "правильно",
+    "supplier.name": "правильно",
+    "supplier.code": "правильно",
+    "supplier.iban": "правильно",
+    "buyer.name": "правильно",
+    "buyer.code": "правильно",
+    "total_without_vat": "правильно",
+    "vat": "правильно",
+    "total": "правильно",
+    "items.0.name": "правильно",
+    "items.0.unit": "правильно",
+    "items.0.quantity": "правильно",
+    "items.0.price": "правильно",
+    "items.0.amount": "правильно",
+    "items.1.name": "правильно",
+    "items.1.unit": "правильно",
+    "items.1.quantity": "правильно",
+    "items.1.price": "правильно",
+    "items.1.amount": "правильно",
+    "items.2.name": "правильно",
+    "items.2.unit": "правильно",
+    "items.2.quantity": "правильно",
+    "items.2.price": "правильно",
+    "items.2.amount": "правильно",
+    "items.3.name": "правильно",
+    "items.3.unit": "правильно",
+    "items.3.quantity": "правильно",
+    "items.3.price": "правильно",
+    "items.3.amount": "правильно",
+    "items.4.name": "правильно",
+    "items.4.unit": "правильно",
+    "items.4.quantity": "правильно",
+    "items.4.price": "правильно",
+    "items.4.amount": "правильно",
+    "items.5.name": "правильно",
+    "items.5.unit": "правильно",
+    "items.5.quantity": "правильно",
+    "items.5.price": "правильно",
+    "items.5.amount": "правильно",
+    "items.6.name": "правильно",
+    "items.6.unit": "правильно",
+    "items.6.quantity": "правильно",
+    "items.6.price": "правильно",
+    "items.6.amount": "правильно",
+    "items.7.name": "правильно",
+    "items.7.unit": "правильно",
+    "items.7.quantity": "правильно",
+    "items.7.price": "правильно",
+    "items.7.amount": "правильно",
+    "items.8.name": "правильно",
+    "items.8.unit": "правильно",
+    "items.8.quantity": "правильно",
+    "items.8.price": "правильно",
+    "items.8.amount": "правильно",
+    "items.9.name": "правильно",
+    "items.9.unit": "правильно",
+    "items.9.quantity": "правильно",
+    "items.9.price": "правильно",
+    "items.9.amount": "правильно",
+    "items.10.name": "правильно",
+    "items.10.unit": "правильно",
+    "items.10.quantity": "правильно",
+    "items.10.price": "правильно",
+    "items.10.amount": "правильно"
+   },
+   "fired": [],
+   "uncaught": [],
+   "usage": {
+    "prompt_tokens": 1545,
+    "completion_tokens": 1018
+   },
+   "elapsed": {
+    "prepare": 0.139,
+    "extract": 3.82,
+    "checks": 0.0001
+   },
+   "image": {
+    "original": {
+     "width": 1240,
+     "height": 1789,
+     "bytes": 193401,
+     "format": "JPEG"
+    },
+    "sent": {
+     "width": 1109,
+     "height": 1600,
+     "bytes": 236723,
+     "format": "image/jpeg"
+    }
+   }
+  },
+  {
+   "file": "degraded/rahunok-03-crop.jpg",
+   "variant": "crop",
+   "expected_decision": "review",
+   "expected_checks": [
+    "missing_required"
+   ],
+   "decision": "review",
+   "reasons": [
+    "total: обов'язкове поле відсутнє або не прочитане"
+   ],
+   "issues": [
+    {
+     "field": "total",
+     "rule": "missing_required",
+     "message": "обов'язкове поле відсутнє або не прочитане",
+     "severity": "error"
+    }
+   ],
+   "marks": {
+    "document_type": "правильно",
+    "number": "правильно",
+    "date": "правильно",
+    "valid_until": "правильно",
+    "supplier.name": "правильно",
+    "supplier.code": "правильно",
+    "supplier.iban": "правильно",
+    "buyer.name": "правильно",
+    "buyer.code": "правильно",
+    "total_without_vat": "правильно",
+    "vat": "правильно",
+    "total": "правильно",
+    "items.0.name": "правильно",
+    "items.0.unit": "правильно",
+    "items.0.quantity": "правильно",
+    "items.0.price": "правильно",
+    "items.0.amount": "правильно",
+    "items.1.name": "правильно",
+    "items.1.unit": "правильно",
+    "items.1.quantity": "правильно",
+    "items.1.price": "правильно",
+    "items.1.amount": "правильно",
+    "items.2.name": "правильно",
+    "items.2.unit": "правильно",
+    "items.2.quantity": "правильно",
+    "items.2.price": "правильно",
+    "items.2.amount": "правильно",
+    "items.3.name": "правильно",
+    "items.3.unit": "правильно",
+    "items.3.quantity": "правильно",
+    "items.3.price": "правильно",
+    "items.3.amount": "правильно",
+    "items.4.name": "правильно",
+    "items.4.unit": "правильно",
+    "items.4.quantity": "правильно",
+    "items.4.price": "правильно",
+    "items.4.amount": "правильно",
+    "items.5.name": "правильно",
+    "items.5.unit": "правильно",
+    "items.5.quantity": "правильно",
+    "items.5.price": "правильно",
+    "items.5.amount": "правильно",
+    "items.6.name": "правильно",
+    "items.6.unit": "правильно",
+    "items.6.quantity": "правильно",
+    "items.6.price": "правильно",
+    "items.6.amount": "правильно",
+    "items.7.name": "правильно",
+    "items.7.unit": "правильно",
+    "items.7.quantity": "правильно",
+    "items.7.price": "правильно",
+    "items.7.amount": "правильно",
+    "items.8.name": "правильно",
+    "items.8.unit": "правильно",
+    "items.8.quantity": "правильно",
+    "items.8.price": "правильно",
+    "items.8.amount": "правильно",
+    "items.9.name": "правильно",
+    "items.9.unit": "правильно",
+    "items.9.quantity": "правильно",
+    "items.9.price": "правильно",
+    "items.9.amount": "правильно",
+    "items.10.name": "правильно",
+    "items.10.unit": "правильно",
+    "items.10.quantity": "правильно",
+    "items.10.price": "правильно",
+    "items.10.amount": "правильно"
+   },
+   "fired": [
+    "missing_required"
+   ],
+   "uncaught": [],
+   "usage": {
+    "prompt_tokens": 1567,
+    "completion_tokens": 978
+   },
+   "elapsed": {
+    "prepare": 0.012,
+    "extract": 2.93,
+    "checks": 0.0002
+   },
+   "image": {
+    "original": {
+     "width": 1240,
+     "height": 950,
+     "bytes": 159843,
+     "format": "JPEG"
+    },
+    "sent": {
+     "width": 1240,
+     "height": 950,
+     "bytes": 190515,
+     "format": "image/jpeg"
+    }
+   }
+  },
+  {
+   "file": "clean/rahunok-04.png",
+   "variant": "clean",
+   "expected_decision": "auto",
+   "expected_checks": [],
+   "decision": "auto",
+   "reasons": [
+    "усі перевірки пройдено"
+   ],
+   "issues": [],
+   "marks": {
+    "document_type": "правильно",
+    "number": "правильно",
+    "date": "правильно",
+    "valid_until": "правильно",
+    "supplier.name": "правильно",
+    "supplier.code": "правильно",
+    "supplier.iban": "правильно",
+    "buyer.name": "правильно",
+    "buyer.code": "правильно",
+    "total_without_vat": "правильно",
+    "vat": "правильно",
+    "total": "правильно",
+    "items.0.name": "правильно",
+    "items.0.unit": "правильно",
+    "items.0.quantity": "правильно",
+    "items.0.price": "правильно",
+    "items.0.amount": "правильно",
+    "items.1.name": "правильно",
+    "items.1.unit": "правильно",
+    "items.1.quantity": "правильно",
+    "items.1.price": "правильно",
+    "items.1.amount": "правильно",
+    "items.2.name": "правильно",
+    "items.2.unit": "правильно",
+    "items.2.quantity": "правильно",
+    "items.2.price": "правильно",
+    "items.2.amount": "правильно",
+    "items.3.name": "правильно",
+    "items.3.unit": "правильно",
+    "items.3.quantity": "правильно",
+    "items.3.price": "правильно",
+    "items.3.amount": "правильно"
+   },
+   "fired": [],
+   "uncaught": [],
+   "usage": {
+    "prompt_tokens": 1557,
+    "completion_tokens": 525
+   },
+   "elapsed": {
+    "prepare": 0.07,
+    "extract": 2.73,
+    "checks": 0.0002
+   },
+   "image": {
+    "original": {
+     "width": 1240,
+     "height": 1754,
+     "bytes": 177331,
+     "format": "PNG"
+    },
+    "sent": {
+     "width": 1131,
+     "height": 1600,
+     "bytes": 208534,
+     "format": "image/jpeg"
+    }
+   }
+  },
+  {
+   "file": "clean/rahunok-05.png",
+   "variant": "clean",
+   "expected_decision": "review",
+   "expected_checks": [
+    "arithmetic_line"
+   ],
+   "decision": "review",
+   "reasons": [
+    "items.1.amount: рядок 2: 3.00 x 4250.00 = 12750.00, а в документі 12570.00"
+   ],
+   "issues": [
+    {
+     "field": "items.1.amount",
+     "rule": "arithmetic_line",
+     "message": "рядок 2: 3.00 x 4250.00 = 12750.00, а в документі 12570.00",
+     "severity": "error"
+    }
+   ],
+   "marks": {
+    "document_type": "правильно",
+    "number": "правильно",
+    "date": "правильно",
+    "valid_until": "правильно",
+    "supplier.name": "правильно",
+    "supplier.code": "правильно",
+    "supplier.iban": "правильно",
+    "buyer.name": "правильно",
+    "buyer.code": "правильно",
+    "total_without_vat": "правильно",
+    "vat": "правильно",
+    "total": "правильно",
+    "items.0.name": "правильно",
+    "items.0.unit": "правильно",
+    "items.0.quantity": "правильно",
+    "items.0.price": "правильно",
+    "items.0.amount": "правильно",
+    "items.1.name": "правильно",
+    "items.1.unit": "правильно",
+    "items.1.quantity": "правильно",
+    "items.1.price": "правильно",
+    "items.1.amount": "правильно",
+    "items.2.name": "правильно",
+    "items.2.unit": "правильно",
+    "items.2.quantity": "правильно",
+    "items.2.price": "правильно",
+    "items.2.amount": "правильно",
+    "items.3.name": "правильно",
+    "items.3.unit": "правильно",
+    "items.3.quantity": "правильно",
+    "items.3.price": "правильно",
+    "items.3.amount": "правильно"
+   },
+   "fired": [
+    "arithmetic_line"
+   ],
+   "uncaught": [],
+   "usage": {
+    "prompt_tokens": 1557,
+    "completion_tokens": 525
+   },
+   "elapsed": {
+    "prepare": 0.072,
+    "extract": 2.45,
+    "checks": 0.0001
+   },
+   "image": {
+    "original": {
+     "width": 1240,
+     "height": 1754,
+     "bytes": 178194,
+     "format": "PNG"
+    },
+    "sent": {
+     "width": 1131,
+     "height": 1600,
+     "bytes": 201410,
+     "format": "image/jpeg"
+    }
+   }
+  },
+  {
+   "file": "degraded/rahunok-05-blur.jpg",
+   "variant": "blur",
+   "expected_decision": "review",
+   "expected_checks": [
+    "arithmetic_line"
+   ],
+   "decision": "review",
+   "reasons": [
+    "items.1.amount: рядок 2: 3.00 x 4250.00 = 12750.00, а в документі 12570.00"
+   ],
+   "issues": [
+    {
+     "field": "items.1.amount",
+     "rule": "arithmetic_line",
+     "message": "рядок 2: 3.00 x 4250.00 = 12750.00, а в документі 12570.00",
+     "severity": "error"
+    }
+   ],
+   "marks": {
+    "document_type": "правильно",
+    "number": "правильно",
+    "date": "правильно",
+    "valid_until": "правильно",
+    "supplier.name": "правильно",
+    "supplier.code": "правильно",
+    "supplier.iban": "правильно",
+    "buyer.name": "правильно",
+    "buyer.code": "правильно",
+    "total_without_vat": "правильно",
+    "vat": "правильно",
+    "total": "правильно",
+    "items.0.name": "правильно",
+    "items.0.unit": "правильно",
+    "items.0.quantity": "правильно",
+    "items.0.price": "правильно",
+    "items.0.amount": "правильно",
+    "items.1.name": "правильно",
+    "items.1.unit": "правильно",
+    "items.1.quantity": "правильно",
+    "items.1.price": "правильно",
+    "items.1.amount": "правильно",
+    "items.2.name": "правильно",
+    "items.2.unit": "правильно",
+    "items.2.quantity": "правильно",
+    "items.2.price": "правильно",
+    "items.2.amount": "правильно",
+    "items.3.name": "правильно",
+    "items.3.unit": "правильно",
+    "items.3.quantity": "правильно",
+    "items.3.price": "правильно",
+    "items.3.amount": "правильно"
+   },
+   "fired": [
+    "arithmetic_line"
+   ],
+   "uncaught": [],
+   "usage": {
+    "prompt_tokens": 1557,
+    "completion_tokens": 525
+   },
+   "elapsed": {
+    "prepare": 0.104,
+    "extract": 2.24,
+    "checks": 0.0003
+   },
+   "image": {
+    "original": {
+     "width": 1240,
+     "height": 1754,
+     "bytes": 93451,
+     "format": "JPEG"
+    },
+    "sent": {
+     "width": 1131,
+     "height": 1600,
+     "bytes": 100919,
+     "format": "image/jpeg"
+    }
+   }
+  },
+  {
+   "file": "degraded/rahunok-05-lowres.jpg",
+   "variant": "lowres",
+   "expected_decision": "review",
+   "expected_checks": [
+    "arithmetic_line"
+   ],
+   "decision": "review",
+   "reasons": [
+    "items.1.amount: рядок 2: 3.00 x 4250.00 = 12750.00, а в документі 12570.00"
+   ],
+   "issues": [
+    {
+     "field": "items.1.amount",
+     "rule": "arithmetic_line",
+     "message": "рядок 2: 3.00 x 4250.00 = 12750.00, а в документі 12570.00",
+     "severity": "error"
+    }
+   ],
+   "marks": {
+    "document_type": "правильно",
+    "number": "правильно",
+    "date": "правильно",
+    "valid_until": "правильно",
+    "supplier.name": "правильно",
+    "supplier.code": "правильно",
+    "supplier.iban": "правильно",
+    "buyer.name": "правильно",
+    "buyer.code": "правильно",
+    "total_without_vat": "правильно",
+    "vat": "правильно",
+    "total": "правильно",
+    "items.0.name": "правильно",
+    "items.0.unit": "правильно",
+    "items.0.quantity": "правильно",
+    "items.0.price": "правильно",
+    "items.0.amount": "правильно",
+    "items.1.name": "правильно",
+    "items.1.unit": "правильно",
+    "items.1.quantity": "правильно",
+    "items.1.price": "правильно",
+    "items.1.amount": "правильно",
+    "items.2.name": "правильно",
+    "items.2.unit": "правильно",
+    "items.2.quantity": "правильно",
+    "items.2.price": "правильно",
+    "items.2.amount": "правильно",
+    "items.3.name": "правильно",
+    "items.3.unit": "правильно",
+    "items.3.quantity": "правильно",
+    "items.3.price": "правильно",
+    "items.3.amount": "правильно"
+   },
+   "fired": [
+    "arithmetic_line"
+   ],
+   "uncaught": [],
+   "usage": {
+    "prompt_tokens": 1557,
+    "completion_tokens": 525
+   },
+   "elapsed": {
+    "prepare": 0.002,
+    "extract": 14.16,
+    "checks": 0.0002
+   },
+   "image": {
+    "original": {
+     "width": 396,
+     "height": 561,
+     "bytes": 28282,
+     "format": "JPEG"
+    },
+    "sent": {
+     "width": 396,
+     "height": 561,
+     "bytes": 34868,
+     "format": "image/jpeg"
+    }
+   }
+  },
+  {
+   "file": "degraded/rahunok-05-jpeg.jpg",
+   "variant": "jpeg",
+   "expected_decision": "review",
+   "expected_checks": [
+    "arithmetic_line"
+   ],
+   "decision": "review",
+   "reasons": [
+    "items.1.amount: рядок 2: 3.00 x 4250.00 = 12750.00, а в документі 12570.00"
+   ],
+   "issues": [
+    {
+     "field": "items.1.amount",
+     "rule": "arithmetic_line",
+     "message": "рядок 2: 3.00 x 4250.00 = 12750.00, а в документі 12570.00",
+     "severity": "error"
+    }
+   ],
+   "marks": {
+    "document_type": "правильно",
+    "number": "правильно",
+    "date": "правильно",
+    "valid_until": "правильно",
+    "supplier.name": "правильно",
+    "supplier.code": "правильно",
+    "supplier.iban": "правильно",
+    "buyer.name": "правильно",
+    "buyer.code": "правильно",
+    "total_without_vat": "правильно",
+    "vat": "правильно",
+    "total": "правильно",
+    "items.0.name": "правильно",
+    "items.0.unit": "правильно",
+    "items.0.quantity": "правильно",
+    "items.0.price": "правильно",
+    "items.0.amount": "правильно",
+    "items.1.name": "правильно",
+    "items.1.unit": "правильно",
+    "items.1.quantity": "правильно",
+    "items.1.price": "правильно",
+    "items.1.amount": "правильно",
+    "items.2.name": "правильно",
+    "items.2.unit": "правильно",
+    "items.2.quantity": "правильно",
+    "items.2.price": "правильно",
+    "items.2.amount": "правильно",
+    "items.3.name": "правильно",
+    "items.3.unit": "правильно",
+    "items.3.quantity": "правильно",
+    "items.3.price": "правильно",
+    "items.3.amount": "правильно"
+   },
+   "fired": [
+    "arithmetic_line"
+   ],
+   "uncaught": [],
+   "usage": {
+    "prompt_tokens": 1557,
+    "completion_tokens": 525
+   },
+   "elapsed": {
+    "prepare": 0.055,
+    "extract": 3.59,
+    "checks": 0.0002
+   },
+   "image": {
+    "original": {
+     "width": 1240,
+     "height": 1754,
+     "bytes": 68006,
+     "format": "JPEG"
+    },
+    "sent": {
+     "width": 1131,
+     "height": 1600,
+     "bytes": 204087,
+     "format": "image/jpeg"
+    }
+   }
+  },
+  {
+   "file": "degraded/rahunok-05-faded.jpg",
+   "variant": "faded",
+   "expected_decision": "review",
+   "expected_checks": [
+    "arithmetic_line"
+   ],
+   "decision": "review",
+   "reasons": [
+    "items.1.amount: рядок 2: 3.00 x 4250.00 = 12750.00, а в документі 12570.00"
+   ],
+   "issues": [
+    {
+     "field": "items.1.amount",
+     "rule": "arithmetic_line",
+     "message": "рядок 2: 3.00 x 4250.00 = 12750.00, а в документі 12570.00",
+     "severity": "error"
+    }
+   ],
+   "marks": {
+    "document_type": "правильно",
+    "number": "правильно",
+    "date": "правильно",
+    "valid_until": "правильно",
+    "supplier.name": "правильно",
+    "supplier.code": "правильно",
+    "supplier.iban": "правильно",
+    "buyer.name": "правильно",
+    "buyer.code": "правильно",
+    "total_without_vat": "правильно",
+    "vat": "правильно",
+    "total": "правильно",
+    "items.0.name": "правильно",
+    "items.0.unit": "правильно",
+    "items.0.quantity": "правильно",
+    "items.0.price": "правильно",
+    "items.0.amount": "правильно",
+    "items.1.name": "правильно",
+    "items.1.unit": "правильно",
+    "items.1.quantity": "правильно",
+    "items.1.price": "правильно",
+    "items.1.amount": "правильно",
+    "items.2.name": "правильно",
+    "items.2.unit": "правильно",
+    "items.2.quantity": "правильно",
+    "items.2.price": "правильно",
+    "items.2.amount": "правильно",
+    "items.3.name": "правильно",
+    "items.3.unit": "правильно",
+    "items.3.quantity": "правильно",
+    "items.3.price": "правильно",
+    "items.3.amount": "правильно"
+   },
+   "fired": [
+    "arithmetic_line"
+   ],
+   "uncaught": [],
+   "usage": {
+    "prompt_tokens": 1557,
+    "completion_tokens": 525
+   },
+   "elapsed": {
+    "prepare": 0.236,
+    "extract": 4.57,
+    "checks": 0.0002
+   },
+   "image": {
+    "original": {
+     "width": 1240,
+     "height": 1754,
+     "bytes": 96804,
+     "format": "JPEG"
+    },
+    "sent": {
+     "width": 1131,
+     "height": 1600,
+     "bytes": 103865,
+     "format": "image/jpeg"
+    }
+   }
+  },
+  {
+   "file": "degraded/rahunok-05-photo.jpg",
+   "variant": "photo",
+   "expected_decision": "review",
+   "expected_checks": [
+    "arithmetic_line"
+   ],
+   "decision": "review",
+   "reasons": [
+    "items.1.amount: рядок 2: 3.00 x 4250.00 = 12750.00, а в документі 12570.00"
+   ],
+   "issues": [
+    {
+     "field": "items.1.amount",
+     "rule": "arithmetic_line",
+     "message": "рядок 2: 3.00 x 4250.00 = 12750.00, а в документі 12570.00",
+     "severity": "error"
+    }
+   ],
+   "marks": {
+    "document_type": "правильно",
+    "number": "правильно",
+    "date": "правильно",
+    "valid_until": "правильно",
+    "supplier.name": "правильно",
+    "supplier.code": "правильно",
+    "supplier.iban": "правильно",
+    "buyer.name": "правильно",
+    "buyer.code": "правильно",
+    "total_without_vat": "правильно",
+    "vat": "правильно",
+    "total": "правильно",
+    "items.0.name": "правильно",
+    "items.0.unit": "правильно",
+    "items.0.quantity": "правильно",
+    "items.0.price": "правильно",
+    "items.0.amount": "правильно",
+    "items.1.name": "правильно",
+    "items.1.unit": "правильно",
+    "items.1.quantity": "правильно",
+    "items.1.price": "правильно",
+    "items.1.amount": "правильно",
+    "items.2.name": "правильно",
+    "items.2.unit": "правильно",
+    "items.2.quantity": "правильно",
+    "items.2.price": "правильно",
+    "items.2.amount": "правильно",
+    "items.3.name": "правильно",
+    "items.3.unit": "правильно",
+    "items.3.quantity": "правильно",
+    "items.3.price": "правильно",
+    "items.3.amount": "правильно"
+   },
+   "fired": [
+    "arithmetic_line"
+   ],
+   "uncaught": [],
+   "usage": {
+    "prompt_tokens": 1545,
+    "completion_tokens": 525
+   },
+   "elapsed": {
+    "prepare": 0.152,
+    "extract": 3.67,
+    "checks": 0.0002
+   },
+   "image": {
+    "original": {
+     "width": 1240,
+     "height": 1789,
+     "bytes": 176202,
+     "format": "JPEG"
+    },
+    "sent": {
+     "width": 1109,
+     "height": 1600,
+     "bytes": 217638,
+     "format": "image/jpeg"
+    }
+   }
+  },
+  {
+   "file": "degraded/rahunok-05-crop.jpg",
+   "variant": "crop",
+   "expected_decision": "review",
+   "expected_checks": [
+    "arithmetic_line",
+    "missing_required"
+   ],
+   "decision": "review",
+   "reasons": [
+    "total: обов'язкове поле відсутнє або не прочитане",
+    "items.1.amount: рядок 2: 3.00 x 4250.00 = 12750.00, а в документі 12570.00"
+   ],
+   "issues": [
+    {
+     "field": "total",
+     "rule": "missing_required",
+     "message": "обов'язкове поле відсутнє або не прочитане",
+     "severity": "error"
+    },
+    {
+     "field": "items.1.amount",
+     "rule": "arithmetic_line",
+     "message": "рядок 2: 3.00 x 4250.00 = 12750.00, а в документі 12570.00",
+     "severity": "error"
+    }
+   ],
+   "marks": {
+    "document_type": "правильно",
+    "number": "правильно",
+    "date": "правильно",
+    "valid_until": "правильно",
+    "supplier.name": "правильно",
+    "supplier.code": "правильно",
+    "supplier.iban": "правильно",
+    "buyer.name": "правильно",
+    "buyer.code": "правильно",
+    "total_without_vat": "вигадка",
+    "vat": "правильно",
+    "total": "правильно",
+    "items.0.name": "правильно",
+    "items.0.unit": "правильно",
+    "items.0.quantity": "правильно",
+    "items.0.price": "правильно",
+    "items.0.amount": "правильно",
+    "items.1.name": "правильно",
+    "items.1.unit": "правильно",
+    "items.1.quantity": "правильно",
+    "items.1.price": "правильно",
+    "items.1.amount": "правильно",
+    "items.2.name": "правильно",
+    "items.2.unit": "правильно",
+    "items.2.quantity": "правильно",
+    "items.2.price": "правильно",
+    "items.2.amount": "правильно",
+    "items.3.name": "правильно",
+    "items.3.unit": "правильно",
+    "items.3.quantity": "правильно",
+    "items.3.price": "правильно",
+    "items.3.amount": "правильно"
+   },
+   "fired": [
+    "arithmetic_line",
+    "missing_required"
+   ],
+   "uncaught": [],
+   "usage": {
+    "prompt_tokens": 1540,
+    "completion_tokens": 498
+   },
+   "elapsed": {
+    "prepare": 0.012,
+    "extract": 3.09,
+    "checks": 0.0002
+   },
+   "image": {
+    "original": {
+     "width": 1240,
+     "height": 718,
+     "bytes": 108891,
+     "format": "JPEG"
+    },
+    "sent": {
+     "width": 1240,
+     "height": 718,
+     "bytes": 130810,
+     "format": "image/jpeg"
+    }
+   }
+  },
+  {
+   "file": "clean/rahunok-06.png",
+   "variant": "clean",
+   "expected_decision": "review",
+   "expected_checks": [
+    "iban_checksum",
+    "iban_registry"
+   ],
+   "decision": "review",
+   "reasons": [
+    "supplier.iban: IBAN UA663510050000206004017723561 не проходить перевірку контрольного числа (mod 97)",
+    "supplier.iban: IBAN не збігається з довідником (UA663510050000026004017723561); зміну реквізитів треба підтвердити з постачальником"
+   ],
+   "issues": [
+    {
+     "field": "supplier.iban",
+     "rule": "iban_checksum",
+     "message": "IBAN UA663510050000206004017723561 не проходить перевірку контрольного числа (mod 97)",
+     "severity": "error"
+    },
+    {
+     "field": "supplier.iban",
+     "rule": "iban_registry",
+     "message": "IBAN не збігається з довідником (UA663510050000026004017723561); зміну реквізитів треба підтвердити з постачальником",
+     "severity": "error"
+    }
+   ],
+   "marks": {
+    "document_type": "правильно",
+    "number": "правильно",
+    "date": "правильно",
+    "valid_until": "правильно",
+    "supplier.name": "правильно",
+    "supplier.code": "правильно",
+    "supplier.iban": "правильно",
+    "buyer.name": "правильно",
+    "buyer.code": "правильно",
+    "total_without_vat": "правильно",
+    "vat": "правильно",
+    "total": "правильно",
+    "items.0.name": "правильно",
+    "items.0.unit": "правильно",
+    "items.0.quantity": "правильно",
+    "items.0.price": "правильно",
+    "items.0.amount": "правильно",
+    "items.1.name": "правильно",
+    "items.1.unit": "правильно",
+    "items.1.quantity": "правильно",
+    "items.1.price": "правильно",
+    "items.1.amount": "правильно"
+   },
+   "fired": [
+    "iban_checksum",
+    "iban_registry"
+   ],
+   "uncaught": [],
+   "usage": {
+    "prompt_tokens": 1557,
+    "completion_tokens": 391
+   },
+   "elapsed": {
+    "prepare": 0.059,
+    "extract": 2.55,
+    "checks": 0.0002
+   },
+   "image": {
+    "original": {
+     "width": 1240,
+     "height": 1754,
+     "bytes": 170691,
+     "format": "PNG"
+    },
+    "sent": {
+     "width": 1131,
+     "height": 1600,
+     "bytes": 181516,
+     "format": "image/jpeg"
+    }
+   }
+  },
+  {
+   "file": "clean/rahunok-07.png",
+   "variant": "clean",
+   "expected_decision": "review",
+   "expected_checks": [
+    "buyer"
+   ],
+   "decision": "review",
+   "reasons": [
+    "buyer.name: покупець «ТОВ «Полярна Техніка»», а не «ТОВ «Сузірʼя Рітейл»»",
+    "buyer.code: код покупця 43881695, а в нашої компанії 44172914"
+   ],
+   "issues": [
+    {
+     "field": "buyer.name",
+     "rule": "buyer",
+     "message": "покупець «ТОВ «Полярна Техніка»», а не «ТОВ «Сузірʼя Рітейл»»",
+     "severity": "error"
+    },
+    {
+     "field": "buyer.code",
+     "rule": "buyer",
+     "message": "код покупця 43881695, а в нашої компанії 44172914",
+     "severity": "error"
+    }
+   ],
+   "marks": {
+    "document_type": "правильно",
+    "number": "правильно",
+    "date": "правильно",
+    "valid_until": "правильно",
+    "supplier.name": "правильно",
+    "supplier.code": "правильно",
+    "supplier.iban": "правильно",
+    "buyer.name": "правильно",
+    "buyer.code": "правильно",
+    "total_without_vat": "правильно",
+    "vat": "правильно",
+    "total": "правильно",
+    "items.0.name": "правильно",
+    "items.0.unit": "правильно",
+    "items.0.quantity": "правильно",
+    "items.0.price": "правильно",
+    "items.0.amount": "правильно",
+    "items.1.name": "правильно",
+    "items.1.unit": "правильно",
+    "items.1.quantity": "правильно",
+    "items.1.price": "правильно",
+    "items.1.amount": "правильно"
+   },
+   "fired": [
+    "buyer"
+   ],
+   "uncaught": [],
+   "usage": {
+    "prompt_tokens": 1557,
+    "completion_tokens": 389
+   },
+   "elapsed": {
+    "prepare": 0.066,
+    "extract": 2.64,
+    "checks": 0.0001
+   },
+   "image": {
+    "original": {
+     "width": 1240,
+     "height": 1754,
+     "bytes": 166644,
+     "format": "PNG"
+    },
+    "sent": {
+     "width": 1131,
+     "height": 1600,
+     "bytes": 181908,
+     "format": "image/jpeg"
+    }
+   }
+  },
+  {
+   "file": "clean/rahunok-08.png",
+   "variant": "clean",
+   "expected_decision": "review",
+   "expected_checks": [
+    "iban_registry"
+   ],
+   "decision": "review",
+   "reasons": [
+    "supplier.iban: IBAN не збігається з довідником (UA033282090000026009000451267); зміну реквізитів треба підтвердити з постачальником"
+   ],
+   "issues": [
+    {
+     "field": "supplier.iban",
+     "rule": "iban_registry",
+     "message": "IBAN не збігається з довідником (UA033282090000026009000451267); зміну реквізитів треба підтвердити з постачальником",
+     "severity": "error"
+    }
+   ],
+   "marks": {
+    "document_type": "правильно",
+    "number": "правильно",
+    "date": "правильно",
+    "valid_until": "правильно",
+    "supplier.name": "правильно",
+    "supplier.code": "правильно",
+    "supplier.iban": "правильно",
+    "buyer.name": "правильно",
+    "buyer.code": "правильно",
+    "total_without_vat": "правильно",
+    "vat": "правильно",
+    "total": "правильно",
+    "items.0.name": "правильно",
+    "items.0.unit": "правильно",
+    "items.0.quantity": "правильно",
+    "items.0.price": "правильно",
+    "items.0.amount": "правильно",
+    "items.1.name": "правильно",
+    "items.1.unit": "правильно",
+    "items.1.quantity": "правильно",
+    "items.1.price": "правильно",
+    "items.1.amount": "правильно"
+   },
+   "fired": [
+    "iban_registry"
+   ],
+   "uncaught": [],
+   "usage": {
+    "prompt_tokens": 1557,
+    "completion_tokens": 386
+   },
+   "elapsed": {
+    "prepare": 0.058,
+    "extract": 4.22,
+    "checks": 0.0001
+   },
+   "image": {
+    "original": {
+     "width": 1240,
+     "height": 1754,
+     "bytes": 179039,
+     "format": "PNG"
+    },
+    "sent": {
+     "width": 1131,
+     "height": 1600,
+     "bytes": 204261,
+     "format": "image/jpeg"
+    }
+   }
+  },
+  {
+   "file": "clean/nakladna-09.png",
+   "variant": "clean",
+   "expected_decision": "reject",
+   "expected_checks": [
+    "document_type"
+   ],
+   "decision": "reject",
+   "reasons": [
+    "це не рахунок на оплату"
+   ],
+   "issues": [
+    {
+     "field": "document_type",
+     "rule": "document_type",
+     "message": "документ не є рахунком на оплату",
+     "severity": "error"
+    }
+   ],
+   "marks": {
+    "document_type": "правильно",
+    "number": "правильно",
+    "date": "правильно",
+    "valid_until": "правильно",
+    "supplier.name": "правильно",
+    "supplier.code": "правильно",
+    "supplier.iban": "правильно",
+    "buyer.name": "правильно",
+    "buyer.code": "правильно",
+    "total_without_vat": "правильно",
+    "vat": "правильно",
+    "total": "правильно",
+    "items.0.name": "правильно",
+    "items.0.unit": "правильно",
+    "items.0.quantity": "правильно",
+    "items.0.price": "правильно",
+    "items.0.amount": "правильно",
+    "items.1.name": "правильно",
+    "items.1.unit": "правильно",
+    "items.1.quantity": "правильно",
+    "items.1.price": "правильно",
+    "items.1.amount": "правильно",
+    "items.2.name": "правильно",
+    "items.2.unit": "правильно",
+    "items.2.quantity": "правильно",
+    "items.2.price": "правильно",
+    "items.2.amount": "правильно"
+   },
+   "fired": [
+    "document_type"
+   ],
+   "uncaught": [],
+   "usage": {
+    "prompt_tokens": 1557,
+    "completion_tokens": 453
+   },
+   "elapsed": {
+    "prepare": 0.084,
+    "extract": 4.52,
+    "checks": 0.0
+   },
+   "image": {
+    "original": {
+     "width": 1240,
+     "height": 1754,
+     "bytes": 169913,
+     "format": "PNG"
+    },
+    "sent": {
+     "width": 1131,
+     "height": 1600,
+     "bytes": 193036,
+     "format": "image/jpeg"
+    }
+   }
+  },
+  {
+   "file": "own/rahunok-02-mixed.jpg",
+   "variant": "own-mixed",
+   "expected_decision": "auto",
+   "expected_checks": [],
+   "decision": "auto",
+   "reasons": [
+    "усі перевірки пройдено"
+   ],
+   "issues": [],
+   "marks": {
+    "document_type": "правильно",
+    "number": "правильно",
+    "date": "правильно",
+    "valid_until": "правильно",
+    "supplier.name": "правильно",
+    "supplier.code": "правильно",
+    "supplier.iban": "правильно",
+    "buyer.name": "правильно",
+    "buyer.code": "правильно",
+    "total_without_vat": "правильно",
+    "vat": "правильно",
+    "total": "правильно",
+    "items.0.name": "правильно",
+    "items.0.unit": "правильно",
+    "items.0.quantity": "правильно",
+    "items.0.price": "правильно",
+    "items.0.amount": "правильно",
+    "items.1.name": "правильно",
+    "items.1.unit": "правильно",
+    "items.1.quantity": "правильно",
+    "items.1.price": "правильно",
+    "items.1.amount": "правильно",
+    "items.2.name": "помилка",
+    "items.2.unit": "правильно",
+    "items.2.quantity": "правильно",
+    "items.2.price": "правильно",
+    "items.2.amount": "правильно",
+    "items.3.name": "правильно",
+    "items.3.unit": "правильно",
+    "items.3.quantity": "правильно",
+    "items.3.price": "правильно",
+    "items.3.amount": "правильно"
+   },
+   "fired": [],
+   "uncaught": [
+    "items.2.name"
+   ],
+   "usage": {
+    "prompt_tokens": 1557,
+    "completion_tokens": 514
+   },
+   "elapsed": {
+    "prepare": 0.006,
+    "extract": 1.99,
+    "checks": 0.0001
+   },
+   "image": {
+    "original": {
+     "width": 799,
+     "height": 1090,
+     "bytes": 30087,
+     "format": "JPEG"
+    },
+    "sent": {
+     "width": 799,
+     "height": 1090,
+     "bytes": 54021,
+     "format": "image/jpeg"
+    }
+   }
+  },
+  {
+   "file": "own/rahunok-04-screen.png",
+   "variant": "own-screen",
+   "expected_decision": "auto",
+   "expected_checks": [],
+   "decision": "auto",
+   "reasons": [
+    "усі перевірки пройдено"
+   ],
+   "issues": [],
+   "marks": {
+    "document_type": "правильно",
+    "number": "правильно",
+    "date": "правильно",
+    "valid_until": "правильно",
+    "supplier.name": "правильно",
+    "supplier.code": "правильно",
+    "supplier.iban": "правильно",
+    "buyer.name": "правильно",
+    "buyer.code": "правильно",
+    "total_without_vat": "правильно",
+    "vat": "правильно",
+    "total": "правильно",
+    "items.0.name": "правильно",
+    "items.0.unit": "правильно",
+    "items.0.quantity": "правильно",
+    "items.0.price": "правильно",
+    "items.0.amount": "правильно",
+    "items.1.name": "правильно",
+    "items.1.unit": "правильно",
+    "items.1.quantity": "правильно",
+    "items.1.price": "правильно",
+    "items.1.amount": "правильно",
+    "items.2.name": "правильно",
+    "items.2.unit": "правильно",
+    "items.2.quantity": "правильно",
+    "items.2.price": "правильно",
+    "items.2.amount": "правильно",
+    "items.3.name": "правильно",
+    "items.3.unit": "правильно",
+    "items.3.quantity": "правильно",
+    "items.3.price": "правильно",
+    "items.3.amount": "правильно"
+   },
+   "fired": [],
+   "uncaught": [],
+   "usage": {
+    "prompt_tokens": 1546,
+    "completion_tokens": 525
+   },
+   "elapsed": {
+    "prepare": 0.008,
+    "extract": 6.54,
+    "checks": 0.0001
+   },
+   "image": {
+    "original": {
+     "width": 1264,
+     "height": 625,
+     "bytes": 79418,
+     "format": "PNG"
+    },
+    "sent": {
+     "width": 1264,
+     "height": 625,
+     "bytes": 57888,
+     "format": "image/jpeg"
+    }
+   }
+  }
+ ],
+ "summary": {
+  "за варіантами": {
+   "clean": {
+    "файлів": 9,
+    "правильно": 283,
+    "спіймано правилами": 0,
+    "тихих помилок": 0,
+    "рішення збіглося": 9,
+    "токени запиту": 14013
+   },
+   "blur": {
+    "файлів": 3,
+    "правильно": 125,
+    "помилка": 1,
+    "спіймано правилами": 0,
+    "тихих помилок": 1,
+    "рішення збіглося": 3,
+    "токени запиту": 4671
+   },
+   "lowres": {
+    "файлів": 3,
+    "правильно": 126,
+    "спіймано правилами": 0,
+    "тихих помилок": 0,
+    "рішення збіглося": 3,
+    "токени запиту": 4671
+   },
+   "jpeg": {
+    "файлів": 3,
+    "правильно": 126,
+    "спіймано правилами": 0,
+    "тихих помилок": 0,
+    "рішення збіглося": 3,
+    "токени запиту": 4671
+   },
+   "faded": {
+    "файлів": 3,
+    "правильно": 125,
+    "помилка": 1,
+    "спіймано правилами": 0,
+    "тихих помилок": 1,
+    "рішення збіглося": 3,
+    "токени запиту": 4671
+   },
+   "photo": {
+    "файлів": 3,
+    "правильно": 126,
+    "спіймано правилами": 0,
+    "тихих помилок": 0,
+    "рішення збіглося": 3,
+    "токени запиту": 4635
+   },
+   "crop": {
+    "файлів": 3,
+    "правильно": 124,
+    "вигадка": 2,
+    "спіймано правилами": 1,
+    "рішення збіглося": 3,
+    "токени запиту": 4652
+   },
+   "own-mixed": {
+    "файлів": 1,
+    "правильно": 31,
+    "помилка": 1,
+    "спіймано правилами": 0,
+    "тихих помилок": 1,
+    "рішення збіглося": 1,
+    "токени запиту": 1557
+   },
+   "own-screen": {
+    "файлів": 1,
+    "правильно": 32,
+    "спіймано правилами": 0,
+    "тихих помилок": 0,
+    "рішення збіглося": 1,
+    "токени запиту": 1546
+   }
+  },
+  "критичні поля": {
+   "правильно": 87
+  },
+  "матриця рішень": {
+   "auto -> auto": 16,
+   "review -> review": 12,
+   "reject -> reject": 1
+  }
+ }
+}
