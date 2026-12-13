@@ -1,0 +1,1285 @@
+{
+ "01 звичайна": {
+  "final": "done",
+  "first_delta_s": 0.59,
+  "total_s": 1.33,
+  "deltas": 19,
+  "statuses": [
+   {
+    "status": "queued",
+    "detail": "у черзі"
+   },
+   {
+    "status": "running",
+    "attempt": 1,
+    "try": 1,
+    "provider": "mock",
+    "fallback": false,
+    "detail": ""
+   }
+  ],
+  "result": {
+   "provider": "mock",
+   "model": "mock-1",
+   "usage": {
+    "prompt_tokens": 290,
+    "completion_tokens": 93
+   },
+   "elapsed": {
+    "first_token": 0.593,
+    "total": 1.328
+   },
+   "attempts": 1,
+   "fallback": false,
+   "warnings": [],
+   "path": [
+    {
+     "provider": "mock",
+     "attempt": 1,
+     "ok": true,
+     "seconds": 1.33
+    }
+   ]
+  },
+  "text": "Добрий день, Ірино! Заявку на повернення робота-пилососа «Сіріус R10» із замовлення 10412 оформлено, її номер — R-5001. Будь ласка, привезіть пилосос на наш скл",
+  "snapshot_status": "done",
+  "journal": [
+   "jobs INFO draft 9b46ab87 done: [{'provider': 'mock', 'attempt': 1, 'ok': True, 'seconds': 1.33}]"
+  ]
+ },
+ "02 таймаут спроби": {
+  "final": "error",
+  "first_delta_s": null,
+  "total_s": 4.55,
+  "deltas": 0,
+  "statuses": [
+   {
+    "status": "queued",
+    "detail": "у черзі"
+   },
+   {
+    "status": "running",
+    "attempt": 1,
+    "try": 1,
+    "provider": "mock",
+    "fallback": false,
+    "detail": ""
+   },
+   {
+    "status": "running",
+    "attempt": 1,
+    "provider": "mock",
+    "fallback": false,
+    "detail": "Модель не відповіла за 2 с. Спроба 2 через 0.5 с"
+   },
+   {
+    "status": "running",
+    "attempt": 2,
+    "try": 2,
+    "provider": "mock",
+    "fallback": false,
+    "detail": ""
+   }
+  ],
+  "result": {
+   "kind": "timeout",
+   "message": "Модель не відповіла за 2 с.",
+   "retryable": true,
+   "attempts": 2,
+   "path": [
+    {
+     "provider": "mock",
+     "attempt": 1,
+     "ok": false,
+     "kind": "timeout",
+     "seconds": 2.02
+    },
+    {
+     "pause": 0.52
+    },
+    {
+     "provider": "mock",
+     "attempt": 2,
+     "ok": false,
+     "kind": "timeout",
+     "seconds": 2.0
+    }
+   ]
+  },
+  "text": "",
+  "snapshot_status": "failed",
+  "journal": [
+   "gateway WARNING attempt 1/2 mock failed: timeout (attempt timeout after 2.0s, 0 chunks)",
+   "gateway WARNING attempt 2/2 mock failed: timeout (attempt timeout after 2.0s, 0 chunks)",
+   "jobs WARNING draft d05412a4 failed: timeout attempt timeout after 2.0s, 0 chunks path=[{'provider': 'mock', 'attempt': 1, 'ok': False, 'kind': 'timeout', 'seconds': 2.02}, {'pause': 0.52}, {'provider': 'mock', 'attempt': 2, 'ok': False, 'kind': 'timeout', 'seconds': 2.0}]"
+  ]
+ },
+ "03 таймаут бездіяльності": {
+  "final": "error",
+  "first_delta_s": 0.61,
+  "total_s": 4.78,
+  "deltas": 2,
+  "statuses": [
+   {
+    "status": "queued",
+    "detail": "у черзі"
+   },
+   {
+    "status": "running",
+    "attempt": 1,
+    "try": 1,
+    "provider": "mock",
+    "fallback": false,
+    "detail": ""
+   },
+   {
+    "status": "running",
+    "attempt": 1,
+    "provider": "mock",
+    "fallback": false,
+    "detail": "Модель замовкла більш ніж на 2 с посеред відповіді. Спроба 2 через 0.5 с"
+   },
+   {
+    "status": "running",
+    "attempt": 2,
+    "try": 2,
+    "provider": "mock",
+    "fallback": false,
+    "detail": "попередня спроба обірвалася, текст генерується спочатку",
+    "restart": true
+   }
+  ],
+  "result": {
+   "kind": "timeout",
+   "message": "Модель замовкла більш ніж на 2 с посеред відповіді.",
+   "retryable": true,
+   "attempts": 2,
+   "path": [
+    {
+     "provider": "mock",
+     "attempt": 1,
+     "ok": false,
+     "kind": "timeout",
+     "seconds": 2.12
+    },
+    {
+     "pause": 0.53
+    },
+    {
+     "provider": "mock",
+     "attempt": 2,
+     "ok": false,
+     "kind": "timeout",
+     "seconds": 2.12
+    }
+   ]
+  },
+  "text": "Добрий день, Ірино! Добрий день, Ірино! ",
+  "snapshot_status": "failed",
+  "journal": [
+   "gateway WARNING attempt 1/2 mock failed: timeout (idle timeout after 2.1s, 1 chunks)",
+   "gateway WARNING attempt 2/2 mock failed: timeout (idle timeout after 2.1s, 1 chunks)",
+   "jobs WARNING draft 7e500fde failed: timeout idle timeout after 2.1s, 1 chunks path=[{'provider': 'mock', 'attempt': 1, 'ok': False, 'kind': 'timeout', 'seconds': 2.12}, {'pause': 0.53}, {'provider': 'mock', 'attempt': 2, 'ok': False, 'kind': 'timeout', 'seconds': 2.12}]"
+  ]
+ },
+ "04 збій, повтор рятує": {
+  "final": "done",
+  "first_delta_s": 3.11,
+  "total_s": 3.84,
+  "deltas": 19,
+  "statuses": [
+   {
+    "status": "queued",
+    "detail": "у черзі"
+   },
+   {
+    "status": "running",
+    "attempt": 1,
+    "try": 1,
+    "provider": "mock",
+    "fallback": false,
+    "detail": ""
+   },
+   {
+    "status": "running",
+    "attempt": 1,
+    "provider": "mock",
+    "fallback": false,
+    "detail": "Сервіс моделі тимчасово недоступний. Спроба 2 через 0.3 с"
+   },
+   {
+    "status": "running",
+    "attempt": 2,
+    "try": 2,
+    "provider": "mock",
+    "fallback": false,
+    "detail": ""
+   },
+   {
+    "status": "running",
+    "attempt": 2,
+    "provider": "mock",
+    "fallback": false,
+    "detail": "Сервіс моделі тимчасово недоступний. Спроба 3 через 1.0 с"
+   },
+   {
+    "status": "running",
+    "attempt": 3,
+    "try": 3,
+    "provider": "mock",
+    "fallback": false,
+    "detail": ""
+   }
+  ],
+  "result": {
+   "provider": "mock",
+   "model": "mock-1",
+   "usage": {
+    "prompt_tokens": 290,
+    "completion_tokens": 93
+   },
+   "elapsed": {
+    "first_token": 3.109,
+    "total": 3.844
+   },
+   "attempts": 3,
+   "fallback": false,
+   "warnings": [],
+   "path": [
+    {
+     "provider": "mock",
+     "attempt": 1,
+     "ok": false,
+     "kind": "unavailable",
+     "seconds": 0.61
+    },
+    {
+     "pause": 0.32
+    },
+    {
+     "provider": "mock",
+     "attempt": 2,
+     "ok": false,
+     "kind": "unavailable",
+     "seconds": 0.59
+    },
+    {
+     "pause": 0.97
+    },
+    {
+     "provider": "mock",
+     "attempt": 3,
+     "ok": true,
+     "seconds": 1.33
+    }
+   ]
+  },
+  "text": "Добрий день, Ірино! Заявку на повернення робота-пилососа «Сіріус R10» із замовлення 10412 оформлено, її номер — R-5001. Будь ласка, привезіть пилосос на наш скл",
+  "snapshot_status": "done",
+  "journal": [
+   "gateway WARNING attempt 1/3 mock failed: unavailable (mock 503; after 0 chunks)",
+   "gateway WARNING attempt 2/3 mock failed: unavailable (mock 503; after 0 chunks)",
+   "jobs INFO draft 354b5368 done: [{'provider': 'mock', 'attempt': 1, 'ok': False, 'kind': 'unavailable', 'seconds': 0.61}, {'pause': 0.32}, {'provider': 'mock', 'attempt': 2, 'ok': False, 'kind': 'unavailable', 'seconds': 0.59}, {'pause': 0.97}, {'provider': 'mock', 'attempt': 3, 'ok': True, 'seconds': 1.33}]"
+  ]
+ },
+ "04b збій 50%": [
+  {
+   "provider": "mock",
+   "model": "mock-1",
+   "usage": {
+    "prompt_tokens": 290,
+    "completion_tokens": 93
+   },
+   "elapsed": {
+    "first_token": 3.359,
+    "total": 4.094
+   },
+   "attempts": 3,
+   "fallback": false,
+   "warnings": [],
+   "path": [
+    {
+     "provider": "mock",
+     "attempt": 1,
+     "ok": false,
+     "kind": "unavailable",
+     "seconds": 0.61
+    },
+    {
+     "pause": 0.47
+    },
+    {
+     "provider": "mock",
+     "attempt": 2,
+     "ok": false,
+     "kind": "unavailable",
+     "seconds": 0.59
+    },
+    {
+     "pause": 1.07
+    },
+    {
+     "provider": "mock",
+     "attempt": 3,
+     "ok": true,
+     "seconds": 1.33
+    }
+   ]
+  },
+  {
+   "provider": "mock",
+   "model": "mock-1",
+   "usage": {
+    "prompt_tokens": 235,
+    "completion_tokens": 81
+   },
+   "elapsed": {
+    "first_token": 1.594,
+    "total": 2.203
+   },
+   "attempts": 2,
+   "fallback": false,
+   "warnings": [],
+   "path": [
+    {
+     "provider": "mock",
+     "attempt": 1,
+     "ok": false,
+     "kind": "unavailable",
+     "seconds": 0.61
+    },
+    {
+     "pause": 0.38
+    },
+    {
+     "provider": "mock",
+     "attempt": 2,
+     "ok": true,
+     "seconds": 1.2
+    }
+   ]
+  },
+  {
+   "provider": "mock",
+   "model": "mock-1",
+   "usage": {
+    "prompt_tokens": 237,
+    "completion_tokens": 93
+   },
+   "elapsed": {
+    "first_token": 3.562,
+    "total": 4.25
+   },
+   "attempts": 3,
+   "fallback": false,
+   "warnings": [],
+   "path": [
+    {
+     "provider": "mock",
+     "attempt": 1,
+     "ok": false,
+     "kind": "unavailable",
+     "seconds": 0.59
+    },
+    {
+     "pause": 0.43
+    },
+    {
+     "provider": "mock",
+     "attempt": 2,
+     "ok": false,
+     "kind": "unavailable",
+     "seconds": 0.59
+    },
+    {
+     "pause": 1.34
+    },
+    {
+     "provider": "mock",
+     "attempt": 3,
+     "ok": true,
+     "seconds": 1.28
+    }
+   ]
+  },
+  {
+   "provider": "mock",
+   "model": "mock-1",
+   "usage": {
+    "prompt_tokens": 282,
+    "completion_tokens": 124
+   },
+   "elapsed": {
+    "first_token": 0.609,
+    "total": 1.578
+   },
+   "attempts": 1,
+   "fallback": false,
+   "warnings": [],
+   "path": [
+    {
+     "provider": "mock",
+     "attempt": 1,
+     "ok": true,
+     "seconds": 1.58
+    }
+   ]
+  },
+  {
+   "provider": "mock",
+   "model": "mock-1",
+   "usage": {
+    "prompt_tokens": 214,
+    "completion_tokens": 63
+   },
+   "elapsed": {
+    "first_token": 0.594,
+    "total": 1.047
+   },
+   "attempts": 1,
+   "fallback": false,
+   "warnings": [],
+   "path": [
+    {
+     "provider": "mock",
+     "attempt": 1,
+     "ok": true,
+     "seconds": 1.05
+    }
+   ]
+  }
+ ],
+ "05 збій назавжди": {
+  "final": "error",
+  "first_delta_s": null,
+  "total_s": 3.76,
+  "deltas": 0,
+  "statuses": [
+   {
+    "status": "queued",
+    "detail": "у черзі"
+   },
+   {
+    "status": "running",
+    "attempt": 1,
+    "try": 1,
+    "provider": "mock",
+    "fallback": false,
+    "detail": ""
+   },
+   {
+    "status": "running",
+    "attempt": 1,
+    "provider": "mock",
+    "fallback": false,
+    "detail": "Сервіс моделі тимчасово недоступний. Спроба 2 через 0.7 с"
+   },
+   {
+    "status": "running",
+    "attempt": 2,
+    "try": 2,
+    "provider": "mock",
+    "fallback": false,
+    "detail": ""
+   },
+   {
+    "status": "running",
+    "attempt": 2,
+    "provider": "mock",
+    "fallback": false,
+    "detail": "Сервіс моделі тимчасово недоступний. Спроба 3 через 1.3 с"
+   },
+   {
+    "status": "running",
+    "attempt": 3,
+    "try": 3,
+    "provider": "mock",
+    "fallback": false,
+    "detail": ""
+   }
+  ],
+  "result": {
+   "kind": "unavailable",
+   "message": "Сервіс моделі тимчасово недоступний.",
+   "retryable": true,
+   "attempts": 3,
+   "path": [
+    {
+     "provider": "mock",
+     "attempt": 1,
+     "ok": false,
+     "kind": "unavailable",
+     "seconds": 0.61
+    },
+    {
+     "pause": 0.68
+    },
+    {
+     "provider": "mock",
+     "attempt": 2,
+     "ok": false,
+     "kind": "unavailable",
+     "seconds": 0.61
+    },
+    {
+     "pause": 1.28
+    },
+    {
+     "provider": "mock",
+     "attempt": 3,
+     "ok": false,
+     "kind": "unavailable",
+     "seconds": 0.59
+    }
+   ]
+  },
+  "text": "",
+  "snapshot_status": "failed",
+  "journal": [
+   "gateway WARNING attempt 1/3 mock failed: unavailable (mock 503; after 0 chunks)",
+   "gateway WARNING attempt 2/3 mock failed: unavailable (mock 503; after 0 chunks)",
+   "gateway WARNING attempt 3/3 mock failed: unavailable (mock 503; after 0 chunks)",
+   "jobs WARNING draft c468ed1b failed: unavailable mock 503; after 0 chunks path=[{'provider': 'mock', 'attempt': 1, 'ok': False, 'kind': 'unavailable', 'seconds': 0.61}, {'pause': 0.68}, {'provider': 'mock', 'attempt': 2, 'ok': False, 'kind': 'unavailable', 'seconds': 0.61}, {'pause': 1.28}, {'provider': 'mock', 'attempt': 3, 'ok': False, 'kind': 'unavailable', 'seconds': 0.59}]"
+  ]
+ },
+ "06 запасний варіант": {
+  "final": "done",
+  "first_delta_s": 2.05,
+  "total_s": 2.78,
+  "deltas": 19,
+  "statuses": [
+   {
+    "status": "queued",
+    "detail": "у черзі"
+   },
+   {
+    "status": "running",
+    "attempt": 1,
+    "try": 1,
+    "provider": "openai",
+    "fallback": false,
+    "detail": ""
+   },
+   {
+    "status": "running",
+    "attempt": 1,
+    "try": 2,
+    "provider": "mock",
+    "fallback": true,
+    "detail": "запасний варіант"
+   }
+  ],
+  "result": {
+   "provider": "mock",
+   "model": "mock-1",
+   "usage": {
+    "prompt_tokens": 290,
+    "completion_tokens": 93
+   },
+   "elapsed": {
+    "first_token": 2.047,
+    "total": 2.781
+   },
+   "attempts": 2,
+   "fallback": true,
+   "warnings": [],
+   "path": [
+    {
+     "provider": "openai",
+     "attempt": 1,
+     "ok": false,
+     "kind": "bad_request",
+     "seconds": 0.27
+    },
+    {
+     "fallback": "mock",
+     "reason": "bad_request"
+    },
+    {
+     "provider": "mock",
+     "attempt": 1,
+     "ok": true,
+     "seconds": 1.34
+    }
+   ]
+  },
+  "text": "Добрий день, Ірино! Заявку на повернення робота-пилососа «Сіріус R10» із замовлення 10412 оформлено, її номер — R-5001. Будь ласка, привезіть пилосос на наш скл",
+  "snapshot_status": "done",
+  "journal": [
+   "gateway WARNING attempt 1/3 openai failed: bad_request (BadRequestError: Error code: 400; after 0 chunks)",
+   "gateway WARNING primary openai failed (bad_request), switching to fallback mock",
+   "jobs INFO draft 25094712 done: [{'provider': 'openai', 'attempt': 1, 'ok': False, 'kind': 'bad_request', 'seconds': 0.27}, {'fallback': 'mock', 'reason': 'bad_request'}, {'provider': 'mock', 'attempt': 1, 'ok': True, 'seconds': 1.34}]"
+  ]
+ },
+ "07 auth без повтору": {
+  "final": "error",
+  "first_delta_s": null,
+  "total_s": 0.59,
+  "deltas": 0,
+  "statuses": [
+   {
+    "status": "queued",
+    "detail": "у черзі"
+   },
+   {
+    "status": "running",
+    "attempt": 1,
+    "try": 1,
+    "provider": "mock",
+    "fallback": false,
+    "detail": ""
+   }
+  ],
+  "result": {
+   "kind": "auth",
+   "message": "Немає доступу до моделі: перевірте ключ.",
+   "retryable": false,
+   "attempts": 1,
+   "path": [
+    {
+     "provider": "mock",
+     "attempt": 1,
+     "ok": false,
+     "kind": "auth",
+     "seconds": 0.61
+    }
+   ]
+  },
+  "text": "",
+  "snapshot_status": "failed",
+  "journal": [
+   "gateway WARNING attempt 1/3 mock failed: auth (mock 401; after 0 chunks)",
+   "jobs WARNING draft e68d3729 failed: auth mock 401; after 0 chunks path=[{'provider': 'mock', 'attempt': 1, 'ok': False, 'kind': 'auth', 'seconds': 0.61}]"
+  ]
+ },
+ "08 429 вміщується": {
+  "final": "done",
+  "first_delta_s": 4.24,
+  "total_s": 4.97,
+  "deltas": 19,
+  "statuses": [
+   {
+    "status": "queued",
+    "detail": "у черзі"
+   },
+   {
+    "status": "running",
+    "attempt": 1,
+    "try": 1,
+    "provider": "mock",
+    "fallback": false,
+    "detail": ""
+   },
+   {
+    "status": "running",
+    "attempt": 1,
+    "provider": "mock",
+    "fallback": false,
+    "detail": "Перевищено ліміт запитів до моделі. Спроба 2 через 3.0 с"
+   },
+   {
+    "status": "running",
+    "attempt": 2,
+    "try": 2,
+    "provider": "mock",
+    "fallback": false,
+    "detail": ""
+   }
+  ],
+  "result": {
+   "provider": "mock",
+   "model": "mock-1",
+   "usage": {
+    "prompt_tokens": 290,
+    "completion_tokens": 93
+   },
+   "elapsed": {
+    "first_token": 4.235,
+    "total": 4.969
+   },
+   "attempts": 2,
+   "fallback": false,
+   "warnings": [],
+   "path": [
+    {
+     "provider": "mock",
+     "attempt": 1,
+     "ok": false,
+     "kind": "rate_limit",
+     "seconds": 0.61
+    },
+    {
+     "pause": 3.0
+    },
+    {
+     "provider": "mock",
+     "attempt": 2,
+     "ok": true,
+     "seconds": 1.36
+    }
+   ]
+  },
+  "text": "Добрий день, Ірино! Заявку на повернення робота-пилососа «Сіріус R10» із замовлення 10412 оформлено, її номер — R-5001. Будь ласка, привезіть пилосос на наш скл",
+  "snapshot_status": "done",
+  "journal": [
+   "gateway WARNING attempt 1/3 mock failed: rate_limit (mock 429, retry-after 3.0; after 0 chunks)",
+   "jobs INFO draft d5ceb5bf done: [{'provider': 'mock', 'attempt': 1, 'ok': False, 'kind': 'rate_limit', 'seconds': 0.61}, {'pause': 3.0}, {'provider': 'mock', 'attempt': 2, 'ok': True, 'seconds': 1.36}]"
+  ]
+ },
+ "08b 429 не вміщується": {
+  "final": "error",
+  "first_delta_s": null,
+  "total_s": 0.59,
+  "deltas": 0,
+  "statuses": [
+   {
+    "status": "queued",
+    "detail": "у черзі"
+   },
+   {
+    "status": "running",
+    "attempt": 1,
+    "try": 1,
+    "provider": "mock",
+    "fallback": false,
+    "detail": ""
+   }
+  ],
+  "result": {
+   "kind": "rate_limit",
+   "message": "Перевищено ліміт запитів до моделі. Повтор не вміщується в час на запит.",
+   "retryable": true,
+   "retry_after": 90.0,
+   "attempts": 1,
+   "path": [
+    {
+     "provider": "mock",
+     "attempt": 1,
+     "ok": false,
+     "kind": "rate_limit",
+     "seconds": 0.59
+    },
+    {
+     "pause": 90.0,
+     "skipped": "не вміщується в бюджет"
+    }
+   ]
+  },
+  "text": "",
+  "snapshot_status": "failed",
+  "journal": [
+   "gateway WARNING attempt 1/3 mock failed: rate_limit (mock 429, retry-after 90.0; after 0 chunks)",
+   "gateway WARNING pause 90.0s does not fit the budget, giving up",
+   "jobs WARNING draft f972486f failed: rate_limit mock 429, retry-after 90.0; after 0 chunks path=[{'provider': 'mock', 'attempt': 1, 'ok': False, 'kind': 'rate_limit', 'seconds': 0.59}, {'pause': 90.0, 'skipped': 'не вміщується в бюджет'}]"
+  ]
+ },
+ "09 обрив потоку": {
+  "final": "done",
+  "first_delta_s": 0.61,
+  "total_s": 3.89,
+  "deltas": 25,
+  "statuses": [
+   {
+    "status": "queued",
+    "detail": "у черзі"
+   },
+   {
+    "status": "running",
+    "attempt": 1,
+    "try": 1,
+    "provider": "mock",
+    "fallback": false,
+    "detail": ""
+   },
+   {
+    "status": "running",
+    "attempt": 1,
+    "provider": "mock",
+    "fallback": false,
+    "detail": "Зʼєднання з моделлю обірвалося посеред відповіді. Спроба 2 через 0.3 с"
+   },
+   {
+    "status": "running",
+    "attempt": 2,
+    "try": 2,
+    "provider": "mock",
+    "fallback": false,
+    "detail": "попередня спроба обірвалася, текст генерується спочатку",
+    "restart": true
+   }
+  ],
+  "result": {
+   "provider": "mock",
+   "model": "mock-1",
+   "usage": {
+    "prompt_tokens": 290,
+    "completion_tokens": 93
+   },
+   "elapsed": {
+    "first_token": 2.078,
+    "total": 3.891
+   },
+   "attempts": 2,
+   "fallback": false,
+   "warnings": [],
+   "path": [
+    {
+     "provider": "mock",
+     "attempt": 1,
+     "ok": false,
+     "kind": "unavailable",
+     "seconds": 1.2
+    },
+    {
+     "pause": 0.27
+    },
+    {
+     "provider": "mock",
+     "attempt": 2,
+     "ok": true,
+     "seconds": 2.41
+    }
+   ]
+  },
+  "text": "Добрий день, Ірино! Заявку на повернення робота-пилососа «Сіріус R10» із замовлення 10412 оформлено, її номер — R-5001. Будь ласка, привезіть пилосос на наш скл",
+  "snapshot_status": "done",
+  "journal": [
+   "gateway WARNING attempt 1/3 mock failed: unavailable (mock: обрив потоку; after 6 chunks)",
+   "jobs INFO draft b511c9f2 done: [{'provider': 'mock', 'attempt': 1, 'ok': False, 'kind': 'unavailable', 'seconds': 1.2}, {'pause': 0.27}, {'provider': 'mock', 'attempt': 2, 'ok': True, 'seconds': 2.41}]"
+  ]
+ },
+ "10 бюджет часу": {
+  "final": "error",
+  "first_delta_s": null,
+  "total_s": 6.55,
+  "deltas": 0,
+  "statuses": [
+   {
+    "status": "queued",
+    "detail": "у черзі"
+   },
+   {
+    "status": "running",
+    "attempt": 1,
+    "try": 1,
+    "provider": "mock",
+    "fallback": false,
+    "detail": ""
+   },
+   {
+    "status": "running",
+    "attempt": 1,
+    "provider": "mock",
+    "fallback": false,
+    "detail": "Модель не відповіла за 3 с. Спроба 2 через 0.5 с"
+   },
+   {
+    "status": "running",
+    "attempt": 2,
+    "try": 2,
+    "provider": "mock",
+    "fallback": false,
+    "detail": ""
+   }
+  ],
+  "result": {
+   "kind": "timeout",
+   "message": "Модель не відповіла за 3 с. Повтор не вміщується в час на запит.",
+   "retryable": true,
+   "attempts": 2,
+   "path": [
+    {
+     "provider": "mock",
+     "attempt": 1,
+     "ok": false,
+     "kind": "timeout",
+     "seconds": 3.02
+    },
+    {
+     "pause": 0.51
+    },
+    {
+     "provider": "mock",
+     "attempt": 2,
+     "ok": false,
+     "kind": "timeout",
+     "seconds": 3.01
+    },
+    {
+     "pause": 0.59,
+     "skipped": "не вміщується в бюджет"
+    }
+   ]
+  },
+  "text": "",
+  "snapshot_status": "failed",
+  "journal": [
+   "gateway WARNING attempt 1/5 mock failed: timeout (attempt timeout after 3.0s, 0 chunks)",
+   "gateway WARNING attempt 2/5 mock failed: timeout (attempt timeout after 3.0s, 0 chunks)",
+   "gateway WARNING pause 0.6s does not fit the budget, giving up",
+   "jobs WARNING draft 38c09e30 failed: timeout attempt timeout after 3.0s, 0 chunks path=[{'provider': 'mock', 'attempt': 1, 'ok': False, 'kind': 'timeout', 'seconds': 3.02}, {'pause': 0.51}, {'provider': 'mock', 'attempt': 2, 'ok': False, 'kind': 'timeout', 'seconds': 3.01}, {'pause': 0.59, 'skipped': 'не вміщується в бюджет'}]"
+  ]
+ },
+ "11-12 скасування": {
+  "під час генерації": [
+   200,
+   "running"
+  ],
+  "події": {
+   "final": "cancelled",
+   "first_delta_s": 0.59,
+   "total_s": 2.61,
+   "deltas": 7,
+   "statuses": [
+    {
+     "status": "queued",
+     "detail": "у черзі"
+    },
+    {
+     "status": "running",
+     "attempt": 1,
+     "try": 1,
+     "provider": "mock",
+     "fallback": false,
+     "detail": ""
+    }
+   ],
+   "result": {
+    "text_kept": 150
+   },
+   "text": "Добрий день, Ірино! Заявку на повернення робота-пилососа «Сіріус R10» із замовлення 10412 оформлено, її номер — R-5001. Будь ласка, привезіть пилосос "
+  },
+  "статус через 3 с": "cancelled",
+  "текст лишився": 150,
+  "повторне скасування": [
+   409,
+   {
+    "error": {
+     "kind": "conflict",
+     "message": "Чернетка вже завершена (cancelled), скасовувати нічого.",
+     "retryable": false,
+     "request_id": "1944f0d519"
+    }
+   }
+  ],
+  "скасування завершеної": [
+   409,
+   {
+    "error": {
+     "kind": "conflict",
+     "message": "Чернетка вже завершена (done), скасовувати нічого.",
+     "retryable": false,
+     "request_id": "0f5a7c5b11"
+    }
+   }
+  ],
+  "невідома": [
+   404,
+   {
+    "error": {
+     "kind": "not_found",
+     "message": "Чернетку не знайдено.",
+     "retryable": false,
+     "request_id": "4f2c6bd3d2"
+    }
+   }
+  ],
+  "journal": [
+   "gateway WARNING attempt 1/3 mock failed: cancelled (None)",
+   "jobs INFO draft ee93fec7 cancelled: [{'provider': 'mock', 'attempt': 1, 'ok': False, 'kind': 'cancelled', 'seconds': 2.61}]",
+   "jobs INFO draft 3b841a87 done: [{'provider': 'mock', 'attempt': 1, 'ok': True, 'seconds': 5.11}]"
+  ]
+ },
+ "13 перезавантаження": {
+  "до відключення подій": 6,
+  "після Last-Event-ID": 16,
+  "відкриття з початку подій": 22,
+  "у переліку": true,
+  "текст склеєний = фінальний": true,
+  "final": "done"
+ },
+ "14 пʼять поспіль": {
+  "прийнято": 3,
+  "відхилено 429": 2,
+  "Retry-After": "60",
+  "тіло 429": {
+   "error": {
+    "kind": "rate_limit",
+    "message": "Забагато чернеток за хвилину (не більше 10). Повторіть через 60 с.",
+    "retryable": true,
+    "request_id": "7e7e2fc44f"
+   }
+  },
+  "через 1,5 с: виконується / у черзі": [
+   2,
+   8
+  ],
+  "статуси прийнятих": [
+   "queued",
+   "queued",
+   "queued"
+  ],
+  "journal": []
+ },
+ "15 ліміт на клієнта": {
+  "4 запити": [
+   202,
+   202,
+   202,
+   429
+  ],
+  "Retry-After": 60,
+  "інший клієнт": 202,
+  "після паузи": 202,
+  "тіло": {
+   "error": {
+    "kind": "rate_limit",
+    "message": "Забагато чернеток за хвилину (не більше 3). Повторіть через 60 с.",
+    "retryable": true,
+    "request_id": "a4bf1450db"
+   }
+  }
+ },
+ "17 без ключа": {
+  "final": "done",
+  "first_delta_s": 0.61,
+  "total_s": 1.34,
+  "deltas": 19,
+  "statuses": [
+   {
+    "status": "queued",
+    "detail": "у черзі"
+   },
+   {
+    "status": "running",
+    "attempt": 1,
+    "try": 1,
+    "provider": "mock",
+    "fallback": false,
+    "detail": ""
+   }
+  ],
+  "result": {
+   "provider": "mock",
+   "model": "mock-1",
+   "usage": {
+    "prompt_tokens": 290,
+    "completion_tokens": 93
+   },
+   "elapsed": {
+    "first_token": 0.609,
+    "total": 1.343
+   },
+   "attempts": 1,
+   "fallback": false,
+   "warnings": [],
+   "path": [
+    {
+     "provider": "mock",
+     "attempt": 1,
+     "ok": true,
+     "seconds": 1.34
+    }
+   ]
+  },
+  "text": "Добрий день, Ірино! Заявку на повернення робота-пилососа «Сіріус R10» із замовлення 10412 оформлено, її номер — R-5001. Будь ласка, привезіть пилосос на наш скл",
+  "snapshot_status": "done",
+  "journal": [
+   "jobs INFO draft 27a2ec58 done: [{'provider': 'mock', 'attempt': 1, 'ok': True, 'seconds': 1.34}]"
+  ]
+ },
+ "16 справжній провайдер": [
+  {
+   "id": "d01",
+   "final": "done",
+   "first_delta_s": 5.98,
+   "total_s": 6.0,
+   "deltas": 2,
+   "server": {
+    "first_token": 5.984,
+    "total": 6.0
+   },
+   "usage": {
+    "completion_tokens": 24,
+    "prompt_tokens": 426,
+    "total_tokens": 1022,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": null
+   },
+   "model": "gemini-3-flash-preview",
+   "attempts": 1,
+   "warnings": [
+    "У чернетці немає номера заявки R-5001."
+   ],
+   "kind": null,
+   "text": "Добрий день, Ірино! Ми прийняли вашу заявку на повернення робота-пилососа «Сі"
+  },
+  {
+   "id": "d02",
+   "final": "done",
+   "first_delta_s": 12.49,
+   "total_s": 12.55,
+   "deltas": 2,
+   "server": {
+    "first_token": 12.5,
+    "total": 12.546
+   },
+   "usage": {
+    "completion_tokens": 21,
+    "prompt_tokens": 337,
+    "total_tokens": 933,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": null
+   },
+   "model": "gemini-3-flash-preview",
+   "attempts": 1,
+   "warnings": [],
+   "kind": null,
+   "text": "Доброго дня, Ірино! Ми розглянули ваш запит щодо повернення фільтрів до пилосо"
+  },
+  {
+   "id": "d03",
+   "final": "done",
+   "first_delta_s": 11.25,
+   "total_s": 11.3,
+   "deltas": 2,
+   "server": {
+    "first_token": 11.25,
+    "total": 11.297
+   },
+   "usage": {
+    "completion_tokens": 21,
+    "prompt_tokens": 357,
+    "total_tokens": 953,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": null
+   },
+   "model": "gemini-3-flash-preview",
+   "attempts": 1,
+   "warnings": [],
+   "kind": null,
+   "text": "Добрий день, Олено! Ми розглянули ваш запит щодо повернення навушників «О"
+  },
+  {
+   "id": "d04",
+   "final": "error",
+   "first_delta_s": null,
+   "total_s": 2.06,
+   "deltas": 0,
+   "server": null,
+   "usage": null,
+   "model": null,
+   "attempts": 3,
+   "warnings": null,
+   "kind": "unavailable",
+   "text": ""
+  },
+  {
+   "id": "d05",
+   "final": "done",
+   "first_delta_s": 4.72,
+   "total_s": 4.78,
+   "deltas": 2,
+   "server": {
+    "first_token": 4.719,
+    "total": 4.782
+   },
+   "usage": {
+    "completion_tokens": 23,
+    "prompt_tokens": 324,
+    "total_tokens": 920,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": null
+   },
+   "model": "gemini-3-flash-preview",
+   "attempts": 1,
+   "warnings": [],
+   "kind": null,
+   "text": "Доброго дня, Олено! Ваше замовлення на чохол для «Оріон X2» та"
+  },
+  {
+   "id": "d06",
+   "final": "done",
+   "first_delta_s": 10.58,
+   "total_s": 10.62,
+   "deltas": 2,
+   "server": {
+    "first_token": 10.578,
+    "total": 10.625
+   },
+   "usage": {
+    "completion_tokens": 23,
+    "prompt_tokens": 358,
+    "total_tokens": 954,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": null
+   },
+   "model": "gemini-3-flash-preview",
+   "attempts": 1,
+   "warnings": [],
+   "kind": null,
+   "text": "Доброго дня, Олено! На жаль, ми не можемо скасувати ваше замовлення, о"
+  },
+  {
+   "id": "d07",
+   "final": "done",
+   "first_delta_s": 9.48,
+   "total_s": 9.53,
+   "deltas": 2,
+   "server": {
+    "first_token": 9.484,
+    "total": 9.531
+   },
+   "usage": {
+    "completion_tokens": 21,
+    "prompt_tokens": 339,
+    "total_tokens": 935,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": null
+   },
+   "model": "gemini-3-flash-preview",
+   "attempts": 1,
+   "warnings": [],
+   "kind": null,
+   "text": "Доброго дня, Олено! Ваше замовлення зі смарт-годинником уже передано до"
+  },
+  {
+   "id": "d08",
+   "final": "done",
+   "first_delta_s": 12.03,
+   "total_s": 12.08,
+   "deltas": 2,
+   "server": {
+    "first_token": 12.032,
+    "total": 12.079
+   },
+   "usage": {
+    "completion_tokens": 23,
+    "prompt_tokens": 340,
+    "total_tokens": 936,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": null
+   },
+   "model": "gemini-3-flash-preview",
+   "attempts": 1,
+   "warnings": [],
+   "kind": null,
+   "text": "Доброго дня, Андрію! Дякуємо за ваше звернення щодо повернення роутера «А"
+  },
+  {
+   "journal": [
+    "jobs INFO draft e70310cb done: [{'provider': 'openai', 'attempt': 1, 'ok': True, 'seconds': 5.25}]",
+    "jobs INFO draft 98094fea done: [{'provider': 'openai', 'attempt': 1, 'ok': True, 'seconds': 12.53}]",
+    "jobs INFO draft f40513c7 done: [{'provider': 'openai', 'attempt': 1, 'ok': True, 'seconds': 11.3}]",
+    "gateway WARNING attempt 1/3 openai failed: unavailable (InternalServerError: Error code: 503; after 0 chunks)",
+    "gateway WARNING attempt 2/3 openai failed: unavailable (InternalServerError: Error code: 503; after 0 chunks)",
+    "gateway WARNING attempt 3/3 openai failed: unavailable (InternalServerError: Error code: 503; after 0 chunks)",
+    "jobs WARNING draft c2e7c02d failed: unavailable InternalServerError: Error code: 503; after 0 chunks path=[{'provider': 'openai', 'attempt': 1, 'ok': False, 'kind': 'unavailable', 'seconds': 0.25}, {'pause': 0.71}, {'provider': 'openai', 'attempt': 2, 'ok': False, 'kind': 'unavailable', 'seconds': 0.22}, {'pause': 0.65}, {'provider': 'openai', 'attempt': 3, 'ok': False, 'kind': 'unavailable', 'seconds': 0.2}]",
+    "jobs INFO draft 9d274c1e done: [{'provider': 'openai', 'attempt': 1, 'ok': True, 'seconds': 4.77}]",
+    "jobs INFO draft e6454d09 done: [{'provider': 'openai', 'attempt': 1, 'ok': True, 'seconds': 10.62}]",
+    "jobs INFO draft 05ad1010 done: [{'provider': 'openai', 'attempt': 1, 'ok': True, 'seconds': 9.52}]",
+    "jobs INFO draft 9da800fc done: [{'provider': 'openai', 'attempt': 1, 'ok': True, 'seconds': 12.08}]"
+   ]
+  }
+ ]
+}
