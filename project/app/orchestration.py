@@ -1,35 +1,149 @@
 import datetime
+import logging
+import re
 
 from pydantic import ValidationError
 
-from . import dates
+from . import dates, prompts
 from .errors import AppError
-from .models import Extraction, LLMRequest, ModelExtraction, TaskCard
+from .gateway import Gateway
+from .models import Extraction, LLMRequest, ModelExtraction, ModelTask, TaskCard, TEXT_MAX
+from .providers.mock import WORK
+from .schema import strict_schema
+from .telemetry import mask
 
-PROMPT_VERSION = "stub-0"
-SCHEMA_NAME = "ModelExtraction@1"
+log = logging.getLogger("app.orchestration")
+
+TEMPLATE = "extract"
+SCHEMA = strict_schema(ModelExtraction)
+BUDGET_CHARS = {"subject_name": 60, "input_text": TEXT_MAX}
+FORBIDDEN = re.compile(r"парол|password|логін від|номер картки|cvv|код з смс", re.I)
+FAR_DAYS = 200
 
 
-def build_request(text: str, posted: datetime.date, request_id: str | None) -> LLMRequest:
-    messages = [
-        {"role": "system", "content": "Розбери оголошення у JSON за схемою."},
-        {"role": "user", "content": f"Дата публікації: {posted.isoformat()}\n<<< {text} >>>"},
-    ]
-    return LLMRequest(messages=messages, schema_name=SCHEMA_NAME, json_schema=ModelExtraction.model_json_schema(),
-                      metadata={"request_id": request_id, "prompt_version": PROMPT_VERSION})
+def trim(value: str, limit: int) -> tuple[str, bool]:
+    if len(value) <= limit:
+        return value, False
+    cut = value[:limit]
+    boundary = max(cut.rfind(". "), cut.rfind("\n"))
+    return (cut[: boundary + 1] if boundary > limit // 2 else cut).rstrip(), True
+
+
+def build_request(text: str, subject_name: str, version: str, request_id: str | None,
+                  feedback: tuple[str, str] | None = None) -> LLMRequest:
+    template = prompts.load(TEMPLATE, version)
+    subject, subject_cut = trim(subject_name, BUDGET_CHARS["subject_name"])
+    body, text_cut = trim(text, BUDGET_CHARS["input_text"])
+    messages = template.render(subject_name=subject, input_text=body)
+    if feedback:
+        raw, problem = feedback
+        messages += [{"role": "assistant", "content": raw[:1500]},
+                     {"role": "user", "content": "Попередня відповідь не пройшла перевірку: " + problem
+                                                 + ". Поверни виправлений JSON за тією самою схемою."}]
+    context = [{"source": "instruction", "version": template.version, "digest": template.digest,
+                "chars": len(messages[0]["content"])},
+               {"source": "subject", "origin": "storage", "chars": len(subject), "trimmed": subject_cut},
+               {"source": "announcement", "origin": "user", "chars": len(body), "trimmed": text_cut}]
+    if feedback:
+        context.append({"source": "feedback", "chars": len(messages[-1]["content"])})
+    log.info("context.built", extra={"layer": "orchestration", "prompt_version": template.version,
+                                     "context": context, "schema": template.schema})
+    return LLMRequest(messages=messages, schema_name=template.schema, json_schema=SCHEMA,
+                      temperature=template.temperature, max_tokens=template.max_tokens,
+                      metadata={"request_id": request_id, "prompt_version": template.version})
+
+
+def normalize(text: str) -> str:
+    return dates.normalize(text).replace("«", '"').replace("»", '"')
+
+
+def number_in_text(number: int, text: str) -> bool:
+    return re.search(rf"(?<!\d){number}(?!\d)", text) is not None
+
+
+def problems(model: ModelExtraction, text: str) -> list[str]:
+    found: list[str] = []
+    plain = normalize(text)
+    if model.status == "not_a_task" and model.tasks:
+        found.append("status not_a_task, але tasks не порожній")
+    if model.status != "not_a_task" and not model.tasks:
+        found.append(f"status {model.status}, але tasks порожній")
+    seen: set[int] = set()
+    for i, task in enumerate(model.tasks, 1):
+        for n in task.work_numbers:
+            if not number_in_text(n, text):
+                found.append(f"картка {i}: номера {n} немає в тексті")
+            if n in seen:
+                found.append(f"картка {i}: номер {n} уже є в іншій картці")
+            seen.add(n)
+        if task.deadline_quote and normalize(task.deadline_quote) not in plain:
+            found.append(f"картка {i}: deadline_quote «{task.deadline_quote[:60]}» не є дослівним фрагментом тексту")
+    return found
 
 
 def parse(raw: str) -> ModelExtraction:
-    try:
-        return ModelExtraction.model_validate_json(raw)
-    except ValidationError as exc:
-        raise AppError("invalid_output", detail=str(exc)[:300]) from None
+    return ModelExtraction.model_validate_json(raw)
 
 
-def to_extraction(model: ModelExtraction, posted: datetime.date, today: datetime.date | None = None) -> Extraction:
-    cards = []
-    for task in model.tasks:
-        deadline = dates.resolve(task.deadline_quote, posted)
-        cards.append(TaskCard(**task.model_dump(), deadline_date=deadline,
-                              days_left=dates.days_left(deadline, today)))
-    return Extraction(status=model.status, tasks=cards)
+def card_from(task: ModelTask, posted: datetime.date, today: datetime.date | None) -> TaskCard:
+    flags: list[str] = []
+    requirements = [r for r in task.requirements if not FORBIDDEN.search(r)]
+    if len(requirements) < len(task.requirements):
+        flags.append("forbidden_requirement_dropped")
+    deadline = dates.resolve(task.deadline_quote, posted)
+    if task.deadline_quote and deadline is None:
+        flags.append("date_unresolved")
+    if deadline and (deadline - posted).days > FAR_DAYS:
+        flags.append("date_too_far")
+        deadline = None
+    if deadline and deadline < posted:
+        flags.append("date_before_posted")
+    missing = [m for m, absent in (("deadline", deadline is None), ("deliverable", not task.deliverables),
+                                   ("work_number", not task.work_numbers)) if absent]
+    data = {**task.model_dump(), "requirements": requirements, "missing": missing}
+    return TaskCard(**data, deadline_date=deadline, days_left=dates.days_left(deadline, today), flags=flags)
+
+
+def to_extraction(model: ModelExtraction, text: str, posted: datetime.date,
+                  today: datetime.date | None = None) -> Extraction:
+    cards = [card_from(t, posted, today) for t in model.tasks]
+    if not cards:
+        status = "not_a_task"
+    elif any({"deadline", "deliverable"} & set(c.missing) for c in cards):
+        status = "insufficient"
+    else:
+        status = "ok"
+    warnings = []
+    covered = {n for c in cards for n in c.work_numbers}
+    mentioned = sorted({int(n) for n in WORK.findall(text) if 0 < int(n) < 100} - covered)
+    if cards and mentioned:
+        warnings.append("У тексті згадано роботи без картки: " + ", ".join(map(str, mentioned)))
+    return Extraction(status=status, tasks=cards, warnings=warnings)
+
+
+def extract(gateway: Gateway, text: str, subject_name: str, posted: datetime.date, version: str,
+            request_id: str | None, is_cancelled=lambda: False) -> tuple[Extraction, str]:
+    feedback = None
+    for attempt in (1, 2):
+        request = build_request(text, subject_name, version, request_id, feedback)
+        try:
+            result = gateway.call(request, attempt=attempt)
+            raw = result.text
+        except AppError as exc:
+            if exc.kind != "invalid_output" or attempt == 2:
+                raise
+            raw, problem = "", exc.message
+        else:
+            try:
+                model = parse(raw)
+                problem = "; ".join(problems(model, text))
+            except ValidationError as exc:
+                problem = "; ".join(f"{'.'.join(map(str, e['loc']))}: {e['msg']}" for e in exc.errors()[:5])
+            if not problem:
+                return to_extraction(model, text, posted), result.provider
+        log.warning("output.invalid", extra={"layer": "orchestration", "attempt": attempt, "reason": problem[:300],
+                                             "raw_head": mask(raw[:200])})
+        if is_cancelled():
+            break
+        feedback = (raw, problem)
+    raise AppError("invalid_output", "Модель двічі повернула результат, що не пройшов перевірку. Спробуйте ще раз.")

@@ -94,6 +94,7 @@ def create_app(service: Service | None = None) -> FastAPI:
         s = svc().settings
         return {"status": "ok" if svc().store.ping() else "degraded", "version": s.app_version,
                 "provider": s.llm_provider, "model": svc().provider.model, "mode": s.mode,
+                "prompt_version": s.prompt_version,
                 "storage": "ok" if svc().store.ping() else "error",
                 "extra": {"similar": "planned"}, "uptime_s": round(time.monotonic() - STARTED)}
 

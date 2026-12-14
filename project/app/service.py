@@ -2,9 +2,11 @@ import datetime
 import logging
 import time
 
-from . import dates, gateway, jobs, orchestration, storage
+from . import dates, jobs, orchestration, storage
+from .budget import Budget
+from .gateway import Gateway
 from .errors import AppError
-from .models import (Analysis, AnalyzeIn, CardEdits, ErrorInfo, Extraction, Subject, Task, TaskCard, TaskConfirm,
+from .models import (Analysis, AnalyzeIn, CardEdits, Extraction, Subject, Task, TaskCard, TaskConfirm,
                      UiConfig, TEXT_MAX, TEXT_MIN, MAX_TASKS)
 from .providers import factory
 from .providers.base import Provider
@@ -25,6 +27,9 @@ class Service:
         self.settings = settings
         self.store = store or storage.Storage(settings.db_path)
         self.provider = provider or factory.make(settings)
+        self.budget = Budget(settings.budget_file, settings.budget_daily_usd, settings.price_input_per_1m,
+                             settings.price_output_per_1m)
+        self.gateway = Gateway(self.provider, self.budget)
         self.hub = jobs.Hub()
         self.store.seed_subjects(sorted(set(settings.access_tokens.values())))
         interrupted = self.store.interrupt_unfinished(
@@ -46,27 +51,29 @@ class Service:
                         deliverables=list(get_args(Deliverable)), missing=list(get_args(Missing)),
                         mode=self.settings.mode)
 
-    def _check_subject(self, owner: str, subject: str) -> None:
-        if subject not in {s["id"] for s in self.store.subjects(owner)}:
+    def subject_name(self, owner: str, subject: str) -> str:
+        names = {s["id"]: s["name"] for s in self.store.subjects(owner)}
+        if subject not in names:
             raise AppError("validation", fields=[{"field": "subject", "message": "Такого предмета немає у вашому списку."}])
+        return names[subject]
 
-    def process(self, payload: AnalyzeIn, request_id: str | None, on_stage=lambda stage: None,
+    def process(self, owner: str, payload: AnalyzeIn, request_id: str | None, on_stage=lambda stage: None,
                 is_cancelled=lambda: False) -> tuple[Extraction, str]:
+        subject_name = self.subject_name(owner, payload.subject)
         on_stage("extract")
-        request = orchestration.build_request(payload.text, payload.posted, request_id)
-        result = gateway.call(self.provider, request)
+        extraction, provider = orchestration.extract(self.gateway, payload.text, subject_name, payload.posted,
+                                                     self.settings.prompt_version, request_id, is_cancelled)
         if is_cancelled():
             raise Cancelled()
         on_stage("resolve")
-        extraction = orchestration.to_extraction(orchestration.parse(result.text), payload.posted)
         if is_cancelled():
             raise Cancelled()
         on_stage("similar")
-        origin = "main" if result.provider == "openai" else result.provider
+        origin = "main" if provider == "openai" else provider
         return extraction, origin
 
     def start_analysis(self, owner: str, payload: AnalyzeIn, request_id: str, idem_key: str | None) -> dict:
-        self._check_subject(owner, payload.subject)
+        self.subject_name(owner, payload.subject)
         row, created = self.store.create_analysis(owner, request_id, payload.subject, payload.posted.isoformat(),
                                                   payload.text, idem_key)
         if created:
@@ -84,7 +91,7 @@ class Service:
             log.info("analysis.stage", extra={"layer": "service", "analysis_id": analysis_id, "stage": name})
 
         try:
-            extraction, origin = self.process(payload, request_id, stage, lambda: self.hub.is_cancelled(analysis_id))
+            extraction, origin = self.process(owner, payload, request_id, stage, lambda: self.hub.is_cancelled(analysis_id))
             self.store.update_analysis(analysis_id, status="done", stage=None, origin=origin,
                                        result=extraction.model_dump(mode="json"))
             self.hub.emit(analysis_id, "result", self.get_analysis(owner, analysis_id).model_dump(mode="json"),

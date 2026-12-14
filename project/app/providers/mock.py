@@ -61,7 +61,7 @@ class MockProvider:
             return ProviderError("unavailable", "Сервіс моделі тимчасово недоступний.", retryable=True)
         return None
 
-    def complete(self, request: LLMRequest) -> LLMResult:
+    def complete(self, request: LLMRequest, timeout: float | None = None) -> LLMResult:
         started = time.monotonic()
         time.sleep(self.delay_ms / 1000)
         failure = self._failure()

@@ -24,6 +24,10 @@ def env(tmp_path, monkeypatch):
     monkeypatch.setenv("MOCK_FAILURE_RATE", "0")
     monkeypatch.setenv("MOCK_FAILURE_KIND", "none")
     monkeypatch.setenv("APP_VERSION", "test")
+    monkeypatch.setenv("BUDGET_FILE", str(tmp_path / "state" / "budget.json"))
+    monkeypatch.setenv("RECORD_MODE", "replay")
+    monkeypatch.setenv("LLM_MODEL", "gemini-3.5-flash-lite")
+    monkeypatch.setenv("PROMPT_VERSION", "v1")
     return tmp_path
 
 

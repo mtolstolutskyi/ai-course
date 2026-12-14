@@ -27,7 +27,7 @@ def test_service_without_http(env):
     settings = config.reset()
     service = Service(settings)
     payload = AnalyzeIn(subject="db", posted=today(), text=TEXT)
-    extraction, origin = service.process(payload, "rid-service")
+    extraction, origin = service.process("tester", payload, "rid-service")
     assert origin == "mock"
     assert extraction.tasks[0].deadline_date is not None
     assert extraction.tasks[0].days_left is not None
