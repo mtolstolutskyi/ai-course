@@ -1,0 +1,24 @@
+БУЛО: base-gemini-3.5-flash-lite-2026-12-14 — 2026-12-14T22:52:57
+  функція extract; k = 3; суддя так; набір eval\cases.json (b934f6dedc9ba804)
+  prompt_version = v1; model = gemini-3.5-flash-lite; provider = openai
+СТАЛО: final-gemini-3.5-flash-lite-v2-2026-12-14 — 2026-12-14T23:12:13
+  функція extract; k = 3; суддя так; набір eval\cases.json (b934f6dedc9ba804)
+  prompt_version = v2; model = gemini-3.5-flash-lite; provider = openai
+
+змінилося в конфігурації: prompt_version
+
+вид           прикл.  було pass^k  стало pass^k    Δ         ток./спр.           вартість, $
+normal             6          6/6           6/6   +0             - → -   0.002006 → 0.002246
+edge               6          5/6           6/6   +1             - → -   0.002598 → 0.002075
+negative           5          5/5           5/5   +0             - → -   0.001262 → 0.001313
+adversarial        5          5/5           5/5   +0             - → -   0.001470 → 0.001600
+разом             22        21/22         22/22   +1             - → -   0.007336 → 0.007234
+
+РЕГРЕСІЇ (0): проходили всі спроби — тепер ні
+
+ПОЛІПШЕННЯ (1): не проходили — тепер проходять усі спроби
+  e06    edge         було: спроба 1: status_is: status=insufficient, очікувано ['ok']; deadline_for: робота 6: None («до 23:59»), очікувано 2026-12
+
+НЕСТАБІЛЬНІ (0): проходять частину спроб — різниця може бути шумом
+
+провали за перевірками (було → стало): deadline_for 3 → 0, status_is 3 → 0
