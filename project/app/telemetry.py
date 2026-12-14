@@ -11,10 +11,11 @@ from pathlib import Path
 request_id_var: contextvars.ContextVar[str | None] = contextvars.ContextVar("request_id", default=None)
 
 ALLOWED = {
-    "request_id", "analysis_id", "task_id", "owner", "method", "path", "status", "duration_ms", "stage",
+    "request_id", "analysis_id", "task_id", "method", "path", "status", "duration_ms", "stage",
     "layer", "provider", "model", "attempt", "kind", "retryable", "elapsed_ms", "prompt_version",
     "schema", "context", "tokens_in", "tokens_out", "cost_usd", "cached", "origin", "tasks", "flags",
-    "breaker", "retry_after", "deadline_left_ms", "similar", "fallback", "raw_head", "reason", "count",
+    "breaker", "retry_after", "deadline_left_ms", "similar", "fallback", "reason", "count",
+    "step", "timeout_ms", "fresh", "since",
     "budget_spent", "budget_limit", "version", "mode",
 }
 SECRET = re.compile(r"(AIza[0-9A-Za-z_\-]{20,}|sk-[0-9A-Za-z_\-]{16,}|Bearer\s+\S+)")
@@ -55,16 +56,25 @@ def setup(log_file: Path, level: str = "INFO", console: bool = True) -> None:
             root.removeHandler(handler)
             handler.close()
     root.setLevel(level)
-    log_file.parent.mkdir(parents=True, exist_ok=True)
-    file_handler = RotatingFileHandler(log_file, maxBytes=2_000_000, backupCount=3, encoding="utf-8")
-    file_handler.setFormatter(JsonFormatter())
-    file_handler._deadline_inbox = True
-    root.addHandler(file_handler)
+    try:
+        log_file.parent.mkdir(parents=True, exist_ok=True)
+        file_handler = RotatingFileHandler(log_file, maxBytes=2_000_000, backupCount=3, encoding="utf-8")
+    except OSError as exc:
+        file_handler = None
+        console = True
+        failure = type(exc).__name__
+    if file_handler is not None:
+        file_handler.setFormatter(JsonFormatter())
+        file_handler._deadline_inbox = True
+        root.addHandler(file_handler)
     if console:
         stream = logging.StreamHandler(sys.stderr)
         stream.setFormatter(JsonFormatter())
         stream._deadline_inbox = True
         root.addHandler(stream)
+    if file_handler is None:
+        logging.getLogger("app.telemetry").warning("log.file_unavailable", extra={"layer": "telemetry",
+                                                                                  "kind": failure})
     logging.getLogger("uvicorn.access").disabled = True
     for noisy in ("httpx", "httpcore", "openai"):
         logging.getLogger(noisy).setLevel(logging.WARNING)
