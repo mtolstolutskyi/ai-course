@@ -10,3 +10,5 @@ pr2/eval/expected.json
 index/
 pr7/samples/own/
 runs/
+logs/
+state/
