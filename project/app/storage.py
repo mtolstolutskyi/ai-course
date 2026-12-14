@@ -2,6 +2,7 @@ import datetime
 import json
 import sqlite3
 import threading
+import time
 import uuid
 from pathlib import Path
 
@@ -30,6 +31,8 @@ CREATE INDEX IF NOT EXISTS tasks_owner ON tasks(owner, done, deadline_date);
 CREATE TABLE IF NOT EXISTS vectors (
     task_id TEXT PRIMARY KEY, owner TEXT NOT NULL, model TEXT NOT NULL, text_hash TEXT NOT NULL,
     vector TEXT NOT NULL, created_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS llm_cache (
+    key TEXT PRIMARY KEY, owner TEXT NOT NULL, model TEXT NOT NULL, value TEXT NOT NULL, created REAL NOT NULL);
 """
 
 JSON_FIELDS = {"result", "error", "work_numbers", "deliverables", "requirements", "original"}
@@ -136,9 +139,15 @@ class Storage:
         self._exec(f"UPDATE analyses SET {assignments} WHERE id = ?", (*fields.values(), analysis_id))
 
     def interrupt_unfinished(self, error: dict) -> int:
-        cur = self._exec("UPDATE analyses SET status = 'failed', stage = NULL, error = ?, updated_at = ?"
-                         " WHERE status IN ('queued', 'running')", (json.dumps(error, ensure_ascii=False), now()))
-        return cur.rowcount
+        with self._lock:
+            rows = self._db.execute("SELECT id, request_id FROM analyses WHERE status IN ('queued', 'running')"
+                                    ).fetchall()
+            for row in rows:
+                body = json.dumps({**error, "request_id": row["request_id"]}, ensure_ascii=False)
+                self._db.execute("UPDATE analyses SET status = 'failed', stage = NULL, error = ?, updated_at = ?"
+                                 " WHERE id = ?", (body, now(), row["id"]))
+            self._db.commit()
+        return len(rows)
 
     def task_by_idem(self, owner: str, idem_key: str) -> dict | None:
         with self._lock:
@@ -209,3 +218,26 @@ class Storage:
     def count_vectors(self) -> int:
         with self._lock:
             return self._db.execute("SELECT COUNT(*) FROM vectors").fetchone()[0]
+
+    def cache_get(self, key: str, ttl_s: float) -> dict | None:
+        with self._lock:
+            row = self._db.execute("SELECT value, created FROM llm_cache WHERE key = ?", (key,)).fetchone()
+        if row is None:
+            return None
+        if time.time() - row["created"] > ttl_s:
+            self._exec("DELETE FROM llm_cache WHERE key = ?", (key,))
+            return None
+        return json.loads(row["value"])
+
+    def cache_put(self, key: str, owner: str, model: str, value: dict) -> None:
+        self._exec("INSERT OR REPLACE INTO llm_cache VALUES (?, ?, ?, ?, ?)",
+                   (key, owner, model, json.dumps(value, ensure_ascii=False), time.time()))
+
+    def cache_clear(self, owner: str | None = None) -> int:
+        if owner is None:
+            return self._exec("DELETE FROM llm_cache").rowcount
+        return self._exec("DELETE FROM llm_cache WHERE owner = ?", (owner,)).rowcount
+
+    def cache_count(self) -> int:
+        with self._lock:
+            return self._db.execute("SELECT COUNT(*) FROM llm_cache").fetchone()[0]

@@ -28,7 +28,10 @@ class Budget:
         day = datetime.date.today().isoformat()
         try:
             data = json.loads(self.path.read_text(encoding="utf-8"))
-        except (OSError, ValueError):
+        except FileNotFoundError:
+            data = {}
+        except (OSError, ValueError) as exc:
+            log.warning("budget.unreadable", extra={"layer": "budget", "kind": type(exc).__name__})
             data = {}
         return data if data.get("day") == day else {"day": day, "spent": 0.0, "calls": 0}
 
@@ -45,7 +48,8 @@ class Budget:
         if data["spent"] + expected > self.daily_usd:
             midnight = (datetime.datetime.now() + datetime.timedelta(days=1)).replace(hour=0, minute=0, second=0)
             raise AppError("budget", f"Денний ліміт витрат на модель ({self.daily_usd:g} $) вичерпано. "
-                                     f"Відновиться {midnight:%d.%m о %H:%M}.")
+                                     f"Відновиться {midnight:%d.%m о %H:%M}.",
+                           retry_after=(midnight - datetime.datetime.now()).total_seconds())
 
     def record(self, cost: float) -> dict:
         with self._lock:

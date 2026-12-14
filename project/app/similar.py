@@ -11,6 +11,7 @@ import openai
 from .errors import AppError
 from .models import Similar, TaskCard
 from .providers.openai_compat import to_provider_error
+from .reliability import Breaker
 
 log = logging.getLogger("app.similar")
 TOKEN = re.compile(r"\w+", re.U)
@@ -20,7 +21,7 @@ class Embedder(Protocol):
     name: str
     model: str
 
-    def embed(self, texts: list[str]) -> list[list[float]]:
+    def embed(self, texts: list[str], timeout: float | None = None) -> list[list[float]]:
         ...
 
 
@@ -44,12 +45,15 @@ class HashEmbedder:
     name = "lexical"
     model = "trigram-hash-256"
 
-    def __init__(self, fail: bool = False) -> None:
+    def __init__(self, fail: bool = False, fail_kind: str = "unavailable") -> None:
         self.fail = fail
+        self.fail_kind = fail_kind
 
-    def embed(self, texts: list[str]) -> list[list[float]]:
+    def embed(self, texts: list[str], timeout: float | None = None) -> list[list[float]]:
         if self.fail:
-            raise EmbedError("unavailable", "mock embedder failure")
+            if self.fail_kind == "timeout":
+                time.sleep(timeout or 0)
+            raise EmbedError(self.fail_kind, "mock embedder failure")
         vectors = []
         for text in texts:
             vector = [0.0] * 256
@@ -70,9 +74,11 @@ class ApiEmbedder:
         self.client = openai.OpenAI(base_url=base_url, api_key=api_key or "no-key", max_retries=0,
                                     timeout=httpx.Timeout(timeout, connect=5.0))
 
-    def embed(self, texts: list[str]) -> list[list[float]]:
+    def embed(self, texts: list[str], timeout: float | None = None) -> list[list[float]]:
         try:
-            response = self.client.embeddings.create(model=self.model, input=texts, dimensions=self.dimensions)
+            client = self.client.with_options(timeout=httpx.Timeout(timeout, connect=min(3.0, timeout))) \
+                if timeout else self.client
+            response = client.embeddings.create(model=self.model, input=texts, dimensions=self.dimensions)
         except Exception as error:
             mapped = to_provider_error(error)
             raise EmbedError(mapped.kind, mapped.detail or "") from None
@@ -87,8 +93,11 @@ def card_text(subject_name: str, title: str, numbers: list[int], requirements: l
 
 
 class SimilarFinder:
-    def __init__(self, embedder: Embedder, threshold: float, top_k: int) -> None:
+    def __init__(self, embedder: Embedder, threshold: float, top_k: int, breaker: Breaker | None = None,
+                 timeout_s: float = 8.0) -> None:
         self.embedder = embedder
+        self.breaker = breaker or Breaker("embed", 3, 60, 30)
+        self.timeout_s = timeout_s
         self.threshold = threshold
         self.top_k = top_k
         self.state = "ok"
@@ -96,20 +105,29 @@ class SimilarFinder:
 
     def status(self) -> dict:
         return {"provider": self.embedder.name, "model": self.embedder.model, "state": self.state,
-                "threshold": self.threshold}
+                "threshold": self.threshold, **self.breaker.status()}
 
-    def vectors(self, texts: list[str]) -> list[list[float]] | None:
+    def vectors(self, texts: list[str], left_s: float | None = None) -> list[list[float]] | None:
         if not texts:
             return []
+        timeout = min(self.timeout_s, left_s) if left_s is not None else self.timeout_s
+        if timeout < 0.5 or not self.breaker.allow():
+            self.state = "degraded"
+            log.warning("similar.skip", extra={"layer": "similar", "provider": self.embedder.name,
+                                               "breaker": self.breaker.state,
+                                               "deadline_left_ms": round((left_s or 0) * 1000)})
+            return None
         started = time.monotonic()
         try:
-            result = self.embedder.embed(texts)
+            result = self.embedder.embed(texts, timeout=timeout)
         except EmbedError as exc:
+            self.breaker.failure(exc.kind)
             self.state, self.last_error = "degraded", exc.kind
             log.warning("similar.embed", extra={"layer": "similar", "provider": self.embedder.name,
                                                 "model": self.embedder.model, "status": "error", "kind": exc.kind,
                                                 "elapsed_ms": round((time.monotonic() - started) * 1000)})
             return None
+        self.breaker.success()
         self.state = "ok"
         log.info("similar.embed", extra={"layer": "similar", "provider": self.embedder.name,
                                          "model": self.embedder.model, "status": "ok", "count": len(texts),
@@ -145,5 +163,7 @@ def make(settings) -> SimilarFinder:
         embedder: Embedder = ApiEmbedder(settings.llm_base_url, settings.llm_api_key, settings.embed_model,
                                          settings.embed_dimensions, settings.embed_timeout_s)
     else:
-        embedder = HashEmbedder(fail=settings.embed_fail)
-    return SimilarFinder(embedder, settings.similar_threshold, settings.similar_top_k)
+        embedder = HashEmbedder(fail=settings.embed_fail, fail_kind=settings.embed_fail_kind)
+    breaker = Breaker("embed", settings.breaker_threshold, settings.breaker_window_s, settings.breaker_cooldown_s)
+    return SimilarFinder(embedder, settings.similar_threshold, settings.similar_top_k, breaker,
+                         settings.embed_timeout_s)

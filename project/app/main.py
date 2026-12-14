@@ -52,7 +52,11 @@ def create_app(service: Service | None = None) -> FastAPI:
         started = time.perf_counter()
         status = 500
         try:
-            response = await call_next(request)
+            try:
+                response = await call_next(request)
+            except Exception as exc:
+                log.error("http.unhandled", extra={"layer": "http", "path": request.url.path}, exc_info=exc)
+                response = respond(AppError("internal"))
             status = response.status_code
             response.headers["X-Request-ID"] = request_id
             return response
@@ -91,12 +95,21 @@ def create_app(service: Service | None = None) -> FastAPI:
 
     @app.get("/api/health")
     def health() -> dict:
-        s = svc().settings
-        return {"status": "ok" if svc().store.ping() else "degraded", "version": s.app_version,
-                "provider": s.llm_provider, "model": svc().provider.model, "mode": s.mode,
-                "prompt_version": s.prompt_version,
-                "storage": "ok" if svc().store.ping() else "error",
-                "extra": {"similar": {**svc().similar.status(), "vectors": svc().store.count_vectors()}}, "uptime_s": round(time.monotonic() - STARTED)}
+        service = svc()
+        s = service.settings
+        storage_ok = service.store.ping()
+        routes = service.gateway.status()
+        main_open = routes[0]["breaker"] == "open"
+        status = "ok" if storage_ok and not main_open and s.ai_enabled else "degraded"
+        cache_entries = service.store.cache_count() if storage_ok else None
+        vectors = service.store.count_vectors() if storage_ok else None
+        return {"status": status, "version": s.app_version, "provider": s.llm_provider,
+                "model": service.provider.model, "mode": s.mode, "prompt_version": s.prompt_version,
+                "storage": "ok" if storage_ok else "error",
+                "extra": {"llm": {"enabled": s.ai_enabled, "degraded_rules": s.degraded_rules, "routes": routes,
+                                  "budget": service.budget.status(), "cache_entries": cache_entries},
+                          "similar": {**service.similar.status(), "vectors": vectors}},
+                "uptime_s": round(time.monotonic() - STARTED)}
 
     @app.get("/api/ui-config")
     def ui_config(user: str = Depends(owner)):

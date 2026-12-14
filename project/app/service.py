@@ -1,13 +1,13 @@
 import datetime
+import hashlib
 import logging
 import time
 
-import hashlib
-
 from . import dates, jobs, orchestration, similar, storage
 from .budget import Budget
-from .gateway import Gateway
 from .errors import AppError
+from .gateway import Gateway, Policy, Route
+from .reliability import Breaker, Deadline, UserLimiter
 from .models import (Analysis, AnalyzeIn, CardEdits, Extraction, Subject, Task, TaskCard, TaskConfirm,
                      UiConfig, TEXT_MAX, TEXT_MIN, MAX_TASKS)
 from .providers import factory
@@ -17,10 +17,24 @@ from .settings import Settings
 log = logging.getLogger("app.service")
 
 STAGES = ("extract", "resolve", "similar")
+DEGRADABLE = {"unavailable", "timeout", "rate_limit", "busy", "budget"}
 
 
 class Cancelled(Exception):
     pass
+
+
+class OwnerCache:
+    def __init__(self, store: storage.Storage, owner: str, ttl_s: float) -> None:
+        self.store = store
+        self.owner = owner
+        self.ttl_s = ttl_s
+
+    def get(self, key: str) -> dict | None:
+        return self.store.cache_get(key, self.ttl_s)
+
+    def put(self, key: str, model: str, value: dict) -> None:
+        self.store.cache_put(key, self.owner, model, value)
 
 
 class Service:
@@ -28,10 +42,16 @@ class Service:
                  provider: Provider | None = None) -> None:
         self.settings = settings
         self.store = store or storage.Storage(settings.db_path)
-        self.provider = provider or factory.make(settings)
+        chain = [(provider, "main")] if provider else factory.make_chain(settings)
+        self.provider = chain[0][0]
         self.budget = Budget(settings.budget_file, settings.budget_daily_usd, settings.price_input_per_1m,
                              settings.price_output_per_1m)
-        self.gateway = Gateway(self.provider, self.budget)
+        routes = [Route(p, Breaker(f"{origin}:{p.model}", settings.breaker_threshold, settings.breaker_window_s,
+                                   settings.breaker_cooldown_s), origin) for p, origin in chain]
+        policy = Policy(settings.llm_timeout_s, settings.llm_max_attempts, settings.backoff_base_s,
+                        settings.backoff_cap_s, settings.llm_max_concurrency, settings.concurrency_wait_s)
+        self.gateway = Gateway(routes, self.budget, policy)
+        self.limiter = UserLimiter(settings.user_rate_per_min)
         self.similar = similar.make(settings)
         self.hub = jobs.Hub()
         self.store.seed_subjects(sorted(set(settings.access_tokens.values())))
@@ -65,20 +85,39 @@ class Service:
     def process(self, owner: str, payload: AnalyzeIn, request_id: str | None, on_stage=lambda stage: None,
                 is_cancelled=lambda: False) -> tuple[Extraction, str]:
         subject_name = self.subject_name(owner, payload.subject)
+        deadline = Deadline(self.settings.request_timeout_s, self.settings.max_model_calls)
         on_stage("extract")
-        extraction, provider = orchestration.extract(self.gateway, payload.text, subject_name, payload.posted,
-                                                     self.settings.prompt_version, request_id, is_cancelled)
+        extraction, origin = self.extract(owner, payload, subject_name, request_id, is_cancelled, deadline)
         if is_cancelled():
             raise Cancelled()
         on_stage("resolve")
         if is_cancelled():
             raise Cancelled()
         on_stage("similar")
-        self.attach_similar(owner, payload.subject, extraction)
-        origin = "main" if provider == "openai" else provider
+        self.attach_similar(owner, payload.subject, extraction, deadline)
         return extraction, origin
 
-    def attach_similar(self, owner: str, subject: str, extraction: Extraction) -> None:
+    def extract(self, owner: str, payload: AnalyzeIn, subject_name: str, request_id: str | None, is_cancelled,
+                deadline: Deadline) -> tuple[Extraction, str]:
+        if not self.settings.ai_enabled:
+            if not self.settings.degraded_rules:
+                raise AppError("disabled")
+            log.warning("degraded.ai_disabled", extra={"layer": "service", "fallback": "degraded"})
+            return orchestration.extract_rules(payload.text, payload.posted), "degraded"
+        cache = OwnerCache(self.store, owner, self.settings.cache_ttl_s) if self.settings.cache_ttl_s > 0 else None
+        try:
+            extraction, origin = orchestration.extract(
+                self.gateway, payload.text, subject_name, payload.posted, self.settings.prompt_version, request_id,
+                is_cancelled, deadline=deadline, owner=owner, cache=cache, fresh=payload.fresh)
+        except AppError as exc:
+            if exc.kind not in DEGRADABLE or not self.settings.degraded_rules or is_cancelled():
+                raise
+            log.warning("degraded.rules_after_error", extra={"layer": "service", "kind": exc.kind,
+                                                             "fallback": "degraded"})
+            return orchestration.extract_rules(payload.text, payload.posted), "degraded"
+        return extraction, origin
+
+    def attach_similar(self, owner: str, subject: str, extraction: Extraction, deadline: Deadline | None = None) -> None:
         if not extraction.tasks:
             return
         names = {s["id"]: s["name"] for s in self.store.subjects(owner)}
@@ -89,7 +128,7 @@ class Service:
                  for c in extraction.tasks]
         texts += [similar.card_text(names.get(t["subject"], t["subject"]), t["title"], t["work_numbers"],
                                     t["requirements"]) for t in unindexed]
-        vectors = self.similar.vectors(texts)
+        vectors = self.similar.vectors(texts, deadline.left() if deadline else None)
         if vectors is not None:
             for task, text, vector in zip(unindexed, texts[len(extraction.tasks):], vectors[len(extraction.tasks):]):
                 self.store.save_vector(owner, task["id"], model, digest(text), vector)
@@ -104,6 +143,7 @@ class Service:
 
     def start_analysis(self, owner: str, payload: AnalyzeIn, request_id: str, idem_key: str | None) -> dict:
         self.subject_name(owner, payload.subject)
+        self.limiter.check(owner)
         row, created = self.store.create_analysis(owner, request_id, payload.subject, payload.posted.isoformat(),
                                                   payload.text, idem_key)
         if created:
