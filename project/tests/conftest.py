@@ -30,17 +30,30 @@ def env(tmp_path, monkeypatch):
     monkeypatch.setenv("PROMPT_VERSION", "v1")
     monkeypatch.setenv("EMBED_PROVIDER", "mock")
     monkeypatch.setenv("EMBED_FAIL", "0")
+    monkeypatch.setenv("EMBED_FAIL_KIND", "unavailable")
+    monkeypatch.setenv("LLM_TIMEOUT_S", "12")
+    monkeypatch.setenv("REQUEST_TIMEOUT_S", "25")
+    monkeypatch.setenv("LLM_FALLBACK_MODELS", "")
+    monkeypatch.setenv("LLM_MAX_ATTEMPTS", "2")
+    monkeypatch.setenv("BACKOFF_BASE_S", "0.01")
+    monkeypatch.setenv("BACKOFF_CAP_S", "0.05")
+    monkeypatch.setenv("MAX_MODEL_CALLS", "6")
+    monkeypatch.setenv("BREAKER_THRESHOLD", "3")
+    monkeypatch.setenv("BREAKER_COOLDOWN_S", "30")
+    monkeypatch.setenv("USER_RATE_PER_MIN", "100")
+    monkeypatch.setenv("AI_ENABLED", "1")
+    monkeypatch.setenv("DEGRADED_RULES", "0")
+    monkeypatch.setenv("CACHE_TTL_S", "604800")
     return tmp_path
 
 
 @pytest.fixture
-def make_client(env):
+def make_client(env, monkeypatch):
     created = []
 
     def make(**overrides):
         for key, value in overrides.items():
-            import os
-            os.environ[key] = str(value)
+            monkeypatch.setenv(key, str(value))
         settings = config.reset()
         telemetry.setup(settings.log_file, console=False)
         service = Service(settings)

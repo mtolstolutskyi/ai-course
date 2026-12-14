@@ -19,6 +19,7 @@ class AnalyzeIn(BaseModel):
     subject: str = Field(min_length=1, max_length=40, pattern=r"^[a-z0-9_-]+$")
     posted: datetime.date
     text: str = Field(min_length=TEXT_MIN, max_length=TEXT_MAX)
+    fresh: bool = False
 
     @field_validator("text", mode="before")
     @classmethod
@@ -185,3 +186,4 @@ class LLMResult(BaseModel):
     model: str
     usage: dict | None = None
     elapsed: float | None = None
+    origin: str = "main"

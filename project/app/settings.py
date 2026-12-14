@@ -7,7 +7,8 @@ from dotenv import load_dotenv
 
 ROOT = Path(__file__).resolve().parent.parent
 PROVIDERS = ("mock", "openai", "recorded")
-FAILURE_KINDS = ("none", "timeout", "rate_limit", "unavailable", "auth", "invalid_json", "bad_request")
+FAILURE_KINDS = ("none", "timeout", "rate_limit", "rate_limit_day", "unavailable", "auth", "invalid_json",
+                 "bad_request")
 
 
 class ConfigError(Exception):
@@ -61,6 +62,22 @@ class Settings:
     embed_fail: bool
     similar_threshold: float
     similar_top_k: int
+    request_timeout_s: float = 25.0
+    llm_fallback_models: tuple[str, ...] = ()
+    llm_max_attempts: int = 2
+    backoff_base_s: float = 0.5
+    backoff_cap_s: float = 4.0
+    max_model_calls: int = 6
+    llm_max_concurrency: int = 2
+    concurrency_wait_s: float = 5.0
+    breaker_threshold: int = 3
+    breaker_window_s: float = 60.0
+    breaker_cooldown_s: float = 30.0
+    user_rate_per_min: int = 6
+    ai_enabled: bool = True
+    degraded_rules: bool = True
+    cache_ttl_s: float = 604800.0
+    embed_fail_kind: str = "unavailable"
 
     @property
     def mode(self) -> str:
@@ -105,6 +122,14 @@ def load() -> Settings:
     threshold = _float("SIMILAR_THRESHOLD", "0.80")
     if not 0 < threshold < 1:
         raise ConfigError("SIMILAR_THRESHOLD має бути між 0 і 1")
+    attempt_s = _float("LLM_TIMEOUT_S", "12")
+    request_s = _float("REQUEST_TIMEOUT_S", "25")
+    if not 0 < attempt_s <= request_s:
+        raise ConfigError("LLM_TIMEOUT_S має бути більшим за 0 і не більшим за REQUEST_TIMEOUT_S")
+    attempts = int(_float("LLM_MAX_ATTEMPTS", "2"))
+    if not 1 <= attempts <= 3:
+        raise ConfigError("LLM_MAX_ATTEMPTS має бути від 1 до 3")
+    fallback = tuple(m.strip() for m in os.getenv("LLM_FALLBACK_MODELS", "").split(",") if m.strip())
     tokens = _tokens(os.getenv("ACCESS_TOKENS", ""))
     if not tokens:
         raise ConfigError("ACCESS_TOKENS порожній: задайте хоча б один запис ім'я:токен")
@@ -114,7 +139,7 @@ def load() -> Settings:
         llm_model=os.getenv("LLM_MODEL", "gemini-3.5-flash-lite").strip(),
         llm_base_url=os.getenv("LLM_BASE_URL", "https://generativelanguage.googleapis.com/v1beta/openai/").strip(),
         llm_api_key=key,
-        llm_timeout_s=_float("LLM_TIMEOUT_S", "15"),
+        llm_timeout_s=attempt_s,
         db_path=ROOT / os.getenv("DB_PATH", "data/app.db"),
         log_file=ROOT / os.getenv("LOG_FILE", "logs/app.jsonl"),
         access_tokens=tokens,
@@ -135,6 +160,22 @@ def load() -> Settings:
         embed_fail=os.getenv("EMBED_FAIL", "0") == "1",
         similar_threshold=threshold,
         similar_top_k=int(_float("SIMILAR_TOP_K", "3")),
+        request_timeout_s=request_s,
+        llm_fallback_models=fallback,
+        llm_max_attempts=attempts,
+        backoff_base_s=_float("BACKOFF_BASE_S", "0.5"),
+        backoff_cap_s=_float("BACKOFF_CAP_S", "4"),
+        max_model_calls=int(_float("MAX_MODEL_CALLS", "6")),
+        llm_max_concurrency=max(1, int(_float("LLM_MAX_CONCURRENCY", "2"))),
+        concurrency_wait_s=_float("CONCURRENCY_WAIT_S", "5"),
+        breaker_threshold=max(1, int(_float("BREAKER_THRESHOLD", "3"))),
+        breaker_window_s=_float("BREAKER_WINDOW_S", "60"),
+        breaker_cooldown_s=_float("BREAKER_COOLDOWN_S", "30"),
+        user_rate_per_min=int(_float("USER_RATE_PER_MIN", "6")),
+        ai_enabled=os.getenv("AI_ENABLED", "1") != "0",
+        degraded_rules=os.getenv("DEGRADED_RULES", "1") != "0",
+        cache_ttl_s=_float("CACHE_TTL_S", "604800"),
+        embed_fail_kind=os.getenv("EMBED_FAIL_KIND", "unavailable").strip(),
     )
 
 

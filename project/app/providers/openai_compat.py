@@ -8,6 +8,9 @@ from ..models import LLMRequest, LLMResult
 from .base import ProviderError
 
 
+KEY_MESSAGES = ("API_KEY_INVALID", "valid API key", "API key not valid")
+
+
 def _retry_after(error: openai.APIStatusError) -> float | None:
     value = error.response.headers.get("retry-after") if error.response is not None else None
     try:
@@ -23,7 +26,8 @@ def to_provider_error(error: Exception) -> ProviderError:
     if isinstance(error, openai.RateLimitError):
         return ProviderError("rate_limit", "Перевищено ліміт запитів до моделі.", retryable="PerDay" not in str(error),
                              retry_after=_retry_after(error), detail=detail)
-    if isinstance(error, (openai.AuthenticationError, openai.PermissionDeniedError)):
+    if isinstance(error, (openai.AuthenticationError, openai.PermissionDeniedError)) or (
+            isinstance(error, openai.BadRequestError) and any(m in str(error) for m in KEY_MESSAGES)):
         return ProviderError("auth", "Сервер не має доступу до моделі.", detail=detail)
     if isinstance(error, (openai.BadRequestError, openai.NotFoundError, openai.UnprocessableEntityError)):
         return ProviderError("bad_request", "Модель не прийняла запит.", detail=detail)
@@ -43,7 +47,7 @@ class OpenAICompatProvider:
         self.model = model
         self.timeout = timeout
         self.client = openai.OpenAI(base_url=base_url, api_key=api_key or "no-key", max_retries=0,
-                                    timeout=httpx.Timeout(timeout, connect=5.0))
+                                    timeout=httpx.Timeout(timeout, connect=3.0))
 
     def params(self, request: LLMRequest) -> dict:
         return {"model": self.model, "messages": request.messages, "temperature": request.temperature,
@@ -55,8 +59,9 @@ class OpenAICompatProvider:
     def complete(self, request: LLMRequest, timeout: float | None = None) -> LLMResult:
         started = time.monotonic()
         try:
-            response = self.client.with_options(timeout=timeout or self.timeout).chat.completions.create(
-                **self.params(request))
+            limit = timeout or self.timeout
+            client = self.client.with_options(timeout=httpx.Timeout(limit, connect=min(3.0, limit)))
+            response = client.chat.completions.create(**self.params(request))
         except Exception as error:
             raise to_provider_error(error) from None
         if not response.choices:

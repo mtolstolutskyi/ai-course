@@ -6,7 +6,8 @@ import pytest
 from app import orchestration, prompts
 from app.budget import Budget
 from app.errors import AppError
-from app.gateway import Gateway
+from app.gateway import Gateway, Policy, Route
+from app.reliability import Breaker
 from app.models import LLMResult
 from app.providers.base import ProviderError
 
@@ -33,8 +34,10 @@ class Scripted:
                          usage={"prompt_tokens": 700, "completion_tokens": 100})
 
 
-def gateway(provider, tmp_path, limit=1.0):
-    return Gateway(provider, Budget(tmp_path / "budget.json", limit, 0.10, 0.40))
+def gateway(provider, tmp_path, limit=1.0, attempts=1):
+    route = Route(provider, Breaker("main", 3, 60, 30), "main")
+    return Gateway([route], Budget(tmp_path / "budget.json", limit, 0.10, 0.40),
+                   Policy(max_attempts=attempts, backoff_base_s=0.01, backoff_cap_s=0.02))
 
 
 def card(**over):
