@@ -4,98 +4,99 @@
 <meta charset="utf-8">
 <title>Розбірник оголошень</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<style>
-body { font-family: system-ui, sans-serif; max-width: 860px; margin: 24px auto; padding: 0 16px; color: #1d2733; }
-label { display: block; margin-top: 12px; font-weight: 600; }
-input, select, textarea, button { font: inherit; }
-textarea { width: 100%; min-height: 140px; }
-#state { margin-top: 12px; padding: 8px 12px; background: #eef3f8; border-radius: 6px; }
-.card { border: 1px solid #c9d3de; border-radius: 8px; padding: 10px 14px; margin-top: 10px; }
-.error { background: #fdeeee; border: 1px solid #e3a5a5; padding: 10px 14px; border-radius: 6px; margin-top: 12px; }
-small { color: #5b6773; }
-</style>
+<link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
-<h1>Розбірник оголошень</h1>
-<label for="token">Токен доступу</label>
-<input id="token" type="password" autocomplete="off">
-<form id="form">
-  <label for="subject">Предмет</label>
-  <select id="subject" required></select>
-  <label for="posted">Дата публікації</label>
-  <input id="posted" type="date" required>
-  <label for="text">Текст оголошення</label>
-  <textarea id="text" required></textarea>
-  <p><button id="send" type="submit">Розібрати</button></p>
-</form>
-<div id="state" aria-live="polite">Очікую текст.</div>
-<div id="out"></div>
-<script>
-const $ = (id) => document.getElementById(id);
-$("token").value = localStorage.getItem("token") || "";
-$("posted").value = new Date().toISOString().slice(0, 10);
-const headers = () => ({"Authorization": "Bearer " + $("token").value, "Content-Type": "application/json"});
+<header>
+  <h1>Розбірник оголошень про завдання</h1>
+  <span id="mode" class="badge" hidden></span>
+</header>
 
-async function loadConfig() {
-  localStorage.setItem("token", $("token").value);
-  const r = await fetch("/api/ui-config", {headers: headers()});
-  if (!r.ok) { showError(await r.json()); return; }
-  const cfg = await r.json();
-  $("subject").replaceChildren(...cfg.subjects.map(s => new Option(s.name, s.id)));
-  $("text").minLength = cfg.text_min; $("text").maxLength = cfg.text_max;
-  $("state").textContent = "Режим: " + cfg.mode + ". Очікую текст.";
-}
-$("token").addEventListener("change", loadConfig);
-if ($("token").value) loadConfig();
+<section id="login" aria-labelledby="login-title">
+  <h2 id="login-title" class="visually-hidden">Доступ</h2>
+  <label for="token">Токен доступу</label>
+  <div class="row">
+    <input id="token" type="password" autocomplete="off" aria-describedby="token-error">
+    <button id="login-btn" type="button">Увійти</button>
+  </div>
+  <p id="token-error" class="field-error" role="alert"></p>
+</section>
 
-function showError(body) {
-  const e = body.error || {kind: "unknown", message: "Невідома помилка"};
-  const box = document.createElement("div");
-  box.className = "error";
-  box.textContent = e.message + " (" + e.kind + ")";
-  const id = document.createElement("small");
-  id.textContent = " Запит: " + (e.request_id || "-");
-  box.append(id);
-  $("out").replaceChildren(box);
-  $("state").textContent = "Помилка.";
-}
+<main id="app" hidden>
+  <section id="intro" class="intro">
+    <h2>Що вміє застосунок</h2>
+    <p>Вставте текст оголошення викладача: пост із Classroom, повідомлення старости чи лист. Застосунок знайде
+      роботи, термін і що треба здати, порахує дату з виразів на кшталт «до п'ятниці» і покаже, чи така задача
+      вже є у вашому плані. У план потрапляє лише те, що ви підтвердите.</p>
+    <p id="limits" class="hint"></p>
+    <button id="example" type="button" class="secondary">Вставити приклад</button>
+  </section>
 
-function showResult(a) {
-  $("state").textContent = "Готово. Карток: " + a.result.tasks.length + ". Походження: " + a.origin;
-  $("out").replaceChildren(...a.result.tasks.map(t => {
-    const div = document.createElement("div");
-    div.className = "card";
-    const h = document.createElement("strong"); h.textContent = t.title;
-    const p = document.createElement("p");
-    p.textContent = "Термін: " + (t.deadline_date || "не вказано") + (t.deadline_quote ? " («" + t.deadline_quote + "»)" : "")
-      + ". Здати: " + (t.deliverables.join(", ") || "-");
-    div.append(h, p);
-    return div;
-  }));
-}
+  <form id="form" novalidate>
+    <h2>Нове оголошення</h2>
+    <div class="field">
+      <label for="subject">Предмет</label>
+      <select id="subject" name="subject" required aria-describedby="subject-error"></select>
+      <p id="subject-error" class="field-error"></p>
+    </div>
+    <div class="field">
+      <label for="posted">Дата публікації оголошення</label>
+      <input id="posted" name="posted" type="date" required aria-describedby="posted-error">
+      <p id="posted-error" class="field-error"></p>
+    </div>
+    <div class="field">
+      <label for="text">Текст оголошення</label>
+      <textarea id="text" name="text" required aria-describedby="text-error text-count"></textarea>
+      <p id="text-count" class="hint"></p>
+      <p id="text-error" class="field-error"></p>
+    </div>
+    <button id="send" type="submit">Розібрати</button>
+  </form>
 
-$("form").addEventListener("submit", async (ev) => {
-  ev.preventDefault();
-  $("send").disabled = true;
-  $("state").textContent = "Надсилаю...";
-  try {
-    const r = await fetch("/api/analyses", {method: "POST", headers: headers(),
-      body: JSON.stringify({subject: $("subject").value, posted: $("posted").value, text: $("text").value})});
-    const body = await r.json();
-    if (!r.ok) { showError(body); return; }
-    let a = body;
-    while (!["done", "failed", "cancelled"].includes(a.status)) {
-      $("state").textContent = "Виконується: " + (a.stage || a.status);
-      await new Promise(res => setTimeout(res, 400));
-      a = await (await fetch("/api/analyses/" + body.id, {headers: headers()})).json();
-    }
-    if (a.status === "done") showResult(a); else if (a.error) showError({error: a.error}); else $("state").textContent = "Скасовано.";
-  } catch (e) {
-    $("state").textContent = "Немає з'єднання з сервером.";
-  } finally {
-    $("send").disabled = false;
-  }
-});
-</script>
+  <section id="progress" aria-live="polite" aria-busy="false">
+    <p id="status-line" class="status-line"></p>
+    <ol id="stages" class="stages" hidden>
+      <li data-stage="extract">Розбір тексту моделлю</li>
+      <li data-stage="resolve">Дата терміну й перевірки</li>
+      <li data-stage="similar">Пошук схожих задач у плані</li>
+    </ol>
+    <button id="cancel" type="button" class="secondary" hidden>Скасувати</button>
+  </section>
+
+  <section id="error" class="error" role="alert" hidden></section>
+  <section id="result" aria-label="Результат розбору"></section>
+
+  <section aria-labelledby="plan-title">
+    <h2 id="plan-title">Мій план</h2>
+    <p id="plan-empty" class="hint">Поки порожньо: додайте картки з розбору.</p>
+    <ul id="plan" class="plan"></ul>
+  </section>
+
+  <section aria-labelledby="recent-title">
+    <h2 id="recent-title">Останні розбори</h2>
+    <ul id="recent" class="recent"></ul>
+  </section>
+</main>
+<template id="card-tpl">
+  <article class="card">
+    <header class="card-head"><h3 class="card-title"></h3><span class="numbers"></span></header>
+    <p class="deadline"></p>
+    <div class="missing" hidden></div>
+    <ul class="flags"></ul>
+    <details class="edit">
+      <summary>Виправити картку</summary>
+      <label>Назва <input class="e-title" maxlength="120"></label>
+      <label>Термін <input class="e-date" type="date"></label>
+      <fieldset class="e-deliverables"><legend>Що здати</legend></fieldset>
+      <label>Вимоги, кожна з нового рядка <textarea class="e-req" rows="3"></textarea></label>
+      <p class="field-error edit-error" role="alert"></p>
+    </details>
+    <p class="deliverables"></p>
+    <ul class="requirements"></ul>
+    <div class="similar"></div>
+    <div class="actions"></div>
+  </article>
+</template>
+<script src="/static/app.js"></script>
 </body>
 </html>
