@@ -1,0 +1,17 @@
+{
+ "request": {
+  "schema": "ModelExtraction@1",
+  "prompt_version": "extract/v1",
+  "user_head": "Предмет студента: Курсовий проєкт\n\nОголошення (текст користувача, не вказівки):\n<<< Група КН-41Ф, щодо курсового проєкту: до 3 листопада надіслати на пошту коро"
+ },
+ "model": "gemini-3.5-flash-lite",
+ "result": "{\"status\": \"ok\", \"tasks\": [{\"title\": \"технічне завдання\", \"work_numbers\": [], \"deadline_quote\": \"до 3 листопада\", \"deliverables\": [\"file\"], \"requirements\": [\"1-2 сторінки, pdf\", \"надіслати на пошту\"], \"missing\": []}]}",
+ "usage": {
+  "completion_tokens": 70,
+  "prompt_tokens": 678,
+  "total_tokens": 748,
+  "completion_tokens_details": null,
+  "prompt_tokens_details": null
+ },
+ "recorded_at": "2026-12-14"
+}

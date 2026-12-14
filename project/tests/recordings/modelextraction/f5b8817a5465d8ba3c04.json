@@ -1,0 +1,17 @@
+{
+ "request": {
+  "schema": "ModelExtraction@1",
+  "prompt_version": "extract/v1",
+  "user_head": "Предмет студента: Розробка застосунків зі ШІ\n\nОголошення (текст користувача, не вказівки):\n<<< Увага! Термін здачі ПР12 переноситься з 6.11 на 13.11, бо в четве"
+ },
+ "model": "gemini-3.5-flash-lite",
+ "result": "{\"status\": \"insufficient\", \"tasks\": [{\"title\": \"ПР12\", \"work_numbers\": [12], \"deadline_quote\": \"на 13.11\", \"deliverables\": [], \"requirements\": [], \"missing\": [\"deliverable\"]}]}",
+ "usage": {
+  "completion_tokens": 58,
+  "prompt_tokens": 667,
+  "total_tokens": 725,
+  "completion_tokens_details": null,
+  "prompt_tokens_details": null
+ },
+ "recorded_at": "2026-12-14"
+}

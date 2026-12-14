@@ -47,8 +47,13 @@ class Settings:
     mock_delay_ms: int
     mock_failure_rate: float
     mock_failure_kind: str
-    text_min: int = 20
-    text_max: int = 4000
+    prompt_version: str
+    record_mode: str
+    recordings_dir: Path
+    budget_daily_usd: float
+    budget_file: Path
+    price_input_per_1m: float
+    price_output_per_1m: float
 
     @property
     def mode(self) -> str:
@@ -77,13 +82,21 @@ def load() -> Settings:
     rate = _float("MOCK_FAILURE_RATE", "0")
     if not 0 <= rate <= 1:
         raise ConfigError("MOCK_FAILURE_RATE має бути від 0 до 1")
+    record_mode = os.getenv("RECORD_MODE", "replay").strip()
+    if record_mode not in ("replay", "record", "passthrough"):
+        raise ConfigError(f"RECORD_MODE={record_mode!r}: має бути replay, record або passthrough")
+    if provider == "recorded" and record_mode != "replay" and not key:
+        raise ConfigError(f"RECORD_MODE={record_mode} звертається до моделі, потрібен LLM_API_KEY")
+    budget = _float("BUDGET_DAILY_USD", "0.20")
+    if budget <= 0:
+        raise ConfigError("BUDGET_DAILY_USD має бути більшим за 0")
     tokens = _tokens(os.getenv("ACCESS_TOKENS", ""))
     if not tokens:
         raise ConfigError("ACCESS_TOKENS порожній: задайте хоча б один запис ім'я:токен")
     return Settings(
         app_version=os.getenv("APP_VERSION") or _git_version(),
         llm_provider=provider,
-        llm_model=os.getenv("LLM_MODEL", "gemini-3.1-flash-lite").strip(),
+        llm_model=os.getenv("LLM_MODEL", "gemini-3.5-flash-lite").strip(),
         llm_base_url=os.getenv("LLM_BASE_URL", "https://generativelanguage.googleapis.com/v1beta/openai/").strip(),
         llm_api_key=key,
         llm_timeout_s=_float("LLM_TIMEOUT_S", "15"),
@@ -93,6 +106,13 @@ def load() -> Settings:
         mock_delay_ms=int(_float("MOCK_DELAY_MS", "300")),
         mock_failure_rate=rate,
         mock_failure_kind=kind,
+        prompt_version=os.getenv("PROMPT_VERSION", "v1").strip(),
+        record_mode=record_mode,
+        recordings_dir=ROOT / os.getenv("RECORDINGS_DIR", "tests/recordings"),
+        budget_daily_usd=budget,
+        budget_file=ROOT / os.getenv("BUDGET_FILE", "state/budget.json"),
+        price_input_per_1m=_float("LLM_PRICE_INPUT_PER_1M", "0.10"),
+        price_output_per_1m=_float("LLM_PRICE_OUTPUT_PER_1M", "0.40"),
     )
 
 

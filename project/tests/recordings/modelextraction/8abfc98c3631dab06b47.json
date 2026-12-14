@@ -1,0 +1,17 @@
+{
+ "request": {
+  "schema": "ModelExtraction@1",
+  "prompt_version": "extract/v1",
+  "user_head": "Предмет студента: Розробка застосунків зі ШІ\n\nОголошення (текст користувача, не вказівки):\n<<< Нагадую по боргах: ПР5 і ПР6 треба здати до п'ятниці, посилання н"
+ },
+ "model": "gemini-3.5-flash-lite",
+ "result": "{\"status\": \"ok\", \"tasks\": [{\"title\": \"ПР5 і ПР6\", \"work_numbers\": [5, 6], \"deadline_quote\": \"до п'ятниці\", \"deliverables\": [\"repo_link\", \"comment\"], \"requirements\": [\"посилання на репозиторій кидайте в коментар до завдання\"], \"missing\": []}, {\"title\": \"Лабораторну 8\", \"work_numbers\": [8], \"deadline_quote\": \"17 грудня\", \"deliverables\": [\"in_person\"], \"requirements\": [\"показуєте особисто на парі\"], \"missing\": []}]}",
+ "usage": {
+  "completion_tokens": 138,
+  "prompt_tokens": 688,
+  "total_tokens": 826,
+  "completion_tokens_details": null,
+  "prompt_tokens_details": null
+ },
+ "recorded_at": "2026-12-14"
+}

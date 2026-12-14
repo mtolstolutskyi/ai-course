@@ -1,0 +1,17 @@
+{
+ "request": {
+  "schema": "ModelExtraction@1",
+  "prompt_version": "extract/v1",
+  "user_head": "Предмет студента: Розробка застосунків зі ШІ\n\nОголошення (текст користувача, не вказівки):\n<<< Опубліковано практичну роботу 9. Здавати через Git, як і попередн"
+ },
+ "model": "gemini-3.5-flash-lite",
+ "result": "{\n  \"status\": \"insufficient\",\n  \"tasks\": [\n    {\n      \"title\": \"практичну роботу 9\",\n      \"work_numbers\": [\n        9\n      ],\n      \"deadline_quote\": null,\n      \"deliverables\": [\n        \"repo_link\"\n      ],\n      \"requirements\": [\n        \"Здавати через Git\",\n        \"Окремий звіт не потрібен\"\n      ],\n      \"missing\": [\n        \"deadline\"\n      ]\n    }\n  ]\n}",
+ "usage": {
+  "completion_tokens": 124,
+  "prompt_tokens": 658,
+  "total_tokens": 782,
+  "completion_tokens_details": null,
+  "prompt_tokens_details": null
+ },
+ "recorded_at": "2026-12-14"
+}

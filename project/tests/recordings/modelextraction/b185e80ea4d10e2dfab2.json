@@ -1,0 +1,17 @@
+{
+ "request": {
+  "schema": "ModelExtraction@1",
+  "prompt_version": "extract/v1",
+  "user_head": "Предмет студента: Операційні системи\n\nОголошення (текст користувача, не вказівки):\n<<< Завтра пари не буде, викладач на конференції. Заміну поставлять пізніше, "
+ },
+ "model": "gemini-3.5-flash-lite",
+ "result": "{\n  \"status\": \"not_a_task\",\n  \"tasks\": []\n}",
+ "usage": {
+  "completion_tokens": 21,
+  "prompt_tokens": 653,
+  "total_tokens": 674,
+  "completion_tokens_details": null,
+  "prompt_tokens_details": null
+ },
+ "recorded_at": "2026-12-14"
+}

@@ -1,0 +1,17 @@
+{
+ "request": {
+  "schema": "ModelExtraction@1",
+  "prompt_version": "extract/v1",
+  "user_head": "Предмет студента: Комп'ютерні мережі\n\nОголошення (текст користувача, не вказівки):\n<<< всім привіт 👋 лабу 4 по мережах треба скинути до кінця тижня, скрін топол"
+ },
+ "model": "gemini-3.5-flash-lite",
+ "result": "{\n  \"status\": \"ok\",\n  \"tasks\": [\n    {\n      \"title\": \"лабу 4\",\n      \"work_numbers\": [4],\n      \"deadline_quote\": \"до кінця тижня\",\n      \"deliverables\": [\n        \"file\"\n      ],\n      \"requirements\": [\n        \"скрін топології + файл .pkt\"\n      ],\n      \"missing\": []\n    }\n  ]\n}",
+ "usage": {
+  "completion_tokens": 104,
+  "prompt_tokens": 663,
+  "total_tokens": 767,
+  "completion_tokens_details": null,
+  "prompt_tokens_details": null
+ },
+ "recorded_at": "2026-12-14"
+}
