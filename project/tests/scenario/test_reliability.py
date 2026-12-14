@@ -14,7 +14,7 @@ from app.providers.base import ProviderError
 from app.reliability import Breaker, Deadline, UserLimiter, backoff
 
 from conftest import AUTH, today, wait
-from test_scenario import POSTED, TEXT, answer, card
+from helpers import POSTED, TEXT, answer, card
 
 class Flaky:
     name = "openai"

@@ -8,7 +8,6 @@ from typing import Protocol
 import httpx
 import openai
 
-from .errors import AppError
 from .models import Similar, TaskCard
 from .providers.openai_compat import to_provider_error
 from .reliability import Breaker

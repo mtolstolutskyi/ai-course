@@ -1,5 +1,4 @@
 import json
-import os
 
 from app import settings as config
 from app.models import AnalyzeIn

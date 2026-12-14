@@ -1,4 +1,5 @@
 import datetime
+import socket
 import time
 
 import pytest
@@ -8,6 +9,33 @@ from app import settings as config
 from app import telemetry
 from app.main import create_app
 from app.service import Service
+
+LOCAL = ("127.0.0.1", "::1", "localhost", "testserver")
+REAL_GETADDRINFO = socket.getaddrinfo
+REAL_CONNECT = socket.socket.connect
+
+
+def offline_only(host):
+    if host not in LOCAL:
+        raise RuntimeError(f"тест звернувся в мережу: {host}")
+
+
+@pytest.fixture(autouse=True)
+def no_network(request, monkeypatch):
+    if request.node.get_closest_marker("live"):
+        return
+
+    def connect(sock, address):
+        offline_only(address[0] if isinstance(address, tuple) else address)
+        return REAL_CONNECT(sock, address)
+
+    def getaddrinfo(host, *args, **kwargs):
+        offline_only(host)
+        return REAL_GETADDRINFO(host, *args, **kwargs)
+
+    monkeypatch.setattr(socket.socket, "connect", connect)
+    monkeypatch.setattr(socket, "getaddrinfo", getaddrinfo)
+
 
 TOKEN = "test-token-123"
 AUTH = {"Authorization": f"Bearer {TOKEN}"}

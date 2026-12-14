@@ -7,7 +7,7 @@ from app.telemetry import ALLOWED
 
 from conftest import AUTH, wait
 
-CASES = json.loads((Path(__file__).parent.parent / "eval" / "cases.json").read_text(encoding="utf-8"))
+CASES = json.loads((Path(__file__).parents[2] / "eval" / "cases.json").read_text(encoding="utf-8"))
 FAKE_KEY = "AIzaSyFAKE0123456789abcdefghijklmnop"
 BASE = {"ts", "level", "logger", "event", "request_id", "dropped", "exc_type"}
 
