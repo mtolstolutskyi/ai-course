@@ -1,0 +1,891 @@
+[
+ {
+  "id": "m-timeout",
+  "row": "модель: не відповідає",
+  "env": {
+   "MOCK_FAILURE_RATE": "1",
+   "MOCK_FAILURE_KIND": "timeout",
+   "LLM_TIMEOUT_S": "1",
+   "REQUEST_TIMEOUT_S": "3"
+  },
+  "steps": [
+   {
+    "http": 202,
+    "status": "failed",
+    "origin": null,
+    "kind": "timeout",
+    "seen": "помилка timeout: Модель не відповіла вчасно.",
+    "seconds": 2.59,
+    "request_id": "b32dad4f65e0",
+    "log": [
+     "cache.miss",
+     "model.call:error:timeout",
+     "model.retry",
+     "model.call:error:timeout",
+     "analysis.failed"
+    ]
+   }
+  ],
+  "health": {
+   "status": "ok",
+   "breaker": "closed",
+   "similar": "ok"
+  }
+ },
+ {
+  "id": "m-429",
+  "row": "модель: 429 за хвилину",
+  "env": {
+   "MOCK_FAILURE_RATE": "1",
+   "MOCK_FAILURE_KIND": "rate_limit"
+  },
+  "steps": [
+   {
+    "http": 202,
+    "status": "failed",
+    "origin": null,
+    "kind": "rate_limit",
+    "seen": "помилка rate_limit: Перевищено ліміт запитів до моделі. (повтор через 1 с)",
+    "seconds": 1.17,
+    "request_id": "039c2c6cd788",
+    "log": [
+     "cache.miss",
+     "model.call:error:rate_limit",
+     "model.retry",
+     "model.call:error:rate_limit",
+     "analysis.failed"
+    ]
+   }
+  ],
+  "health": {
+   "status": "ok",
+   "breaker": "closed",
+   "similar": "ok"
+  }
+ },
+ {
+  "id": "m-429-flaky",
+  "row": "модель: 429 часом, повтор рятує",
+  "env": {
+   "MOCK_FAILURE_RATE": "0.4",
+   "MOCK_FAILURE_KIND": "rate_limit"
+  },
+  "steps": [
+   {
+    "http": 202,
+    "status": "done",
+    "origin": "mock",
+    "kind": null,
+    "seen": "картки, походження mock",
+    "seconds": 0.12,
+    "request_id": "ab029f017f75",
+    "log": [
+     "cache.miss",
+     "model.call:ok",
+     "similar.embed:ok",
+     "analysis.done"
+    ]
+   },
+   {
+    "http": 202,
+    "status": "done",
+    "origin": "mock",
+    "kind": null,
+    "seen": "картки, походження mock",
+    "seconds": 1.2,
+    "request_id": "913a6324b015",
+    "log": [
+     "cache.miss",
+     "model.call:error:rate_limit",
+     "model.retry",
+     "model.call:ok",
+     "similar.embed:ok",
+     "analysis.done"
+    ]
+   },
+   {
+    "http": 202,
+    "status": "done",
+    "origin": "mock",
+    "kind": null,
+    "seen": "картки, походження mock",
+    "seconds": 1.17,
+    "request_id": "f790134a7271",
+    "log": [
+     "cache.miss",
+     "model.call:error:rate_limit",
+     "model.retry",
+     "model.call:ok",
+     "similar.embed:ok",
+     "analysis.done"
+    ]
+   },
+   {
+    "http": 202,
+    "status": "done",
+    "origin": "mock",
+    "kind": null,
+    "seen": "картки, походження mock",
+    "seconds": 1.17,
+    "request_id": "ebfc44407bf3",
+    "log": [
+     "cache.miss",
+     "model.call:error:rate_limit",
+     "model.retry",
+     "model.call:ok",
+     "similar.embed:ok",
+     "analysis.done"
+    ]
+   },
+   {
+    "http": 202,
+    "status": "failed",
+    "origin": null,
+    "kind": "rate_limit",
+    "seen": "помилка rate_limit: Перевищено ліміт запитів до моделі. (повтор через 1 с)",
+    "seconds": 1.17,
+    "request_id": "cb99e804ca52",
+    "log": [
+     "cache.miss",
+     "model.call:error:rate_limit",
+     "model.retry",
+     "model.call:error:rate_limit",
+     "analysis.failed"
+    ]
+   },
+   {
+    "http": 202,
+    "status": "done",
+    "origin": "mock",
+    "kind": null,
+    "seen": "картки, походження mock",
+    "seconds": 0.12,
+    "request_id": "e75205e3d709",
+    "log": [
+     "cache.miss",
+     "model.call:ok",
+     "similar.embed:ok",
+     "analysis.done"
+    ]
+   },
+   {
+    "http": 202,
+    "status": "done",
+    "origin": "mock",
+    "kind": null,
+    "seen": "картки, походження mock",
+    "seconds": 0.12,
+    "request_id": "3fc8dd295243",
+    "log": [
+     "cache.miss",
+     "model.call:ok",
+     "similar.embed:ok",
+     "analysis.done"
+    ]
+   },
+   {
+    "http": 202,
+    "status": "done",
+    "origin": "mock",
+    "kind": null,
+    "seen": "картки, походження mock",
+    "seconds": 0.12,
+    "request_id": "d771d843eafa",
+    "log": [
+     "cache.miss",
+     "model.call:ok",
+     "similar.embed:ok",
+     "analysis.done"
+    ]
+   },
+   {
+    "http": 202,
+    "status": "done",
+    "origin": "mock",
+    "kind": null,
+    "seen": "картки, походження mock",
+    "seconds": 0.12,
+    "request_id": "cf7d43f6a96a",
+    "log": [
+     "cache.miss",
+     "model.call:ok",
+     "similar.embed:ok",
+     "analysis.done"
+    ]
+   },
+   {
+    "http": 202,
+    "status": "done",
+    "origin": "mock",
+    "kind": null,
+    "seen": "картки, походження mock",
+    "seconds": 0.12,
+    "request_id": "2da33cb85ce0",
+    "log": [
+     "cache.miss",
+     "model.call:ok",
+     "similar.embed:ok",
+     "analysis.done"
+    ]
+   }
+  ],
+  "health": {
+   "status": "ok",
+   "breaker": "closed",
+   "similar": "ok"
+  }
+ },
+ {
+  "id": "m-429-day",
+  "row": "модель: денний ліміт, запасна модель",
+  "env": {
+   "MOCK_FAILURE_RATE": "1",
+   "MOCK_FAILURE_KIND": "rate_limit_day",
+   "LLM_FALLBACK_MODELS": "spare"
+  },
+  "steps": [
+   {
+    "http": 202,
+    "status": "done",
+    "origin": "fallback",
+    "kind": null,
+    "seen": "картки, походження fallback",
+    "seconds": 0.19,
+    "request_id": "bcad03e78ab6",
+    "log": [
+     "cache.miss",
+     "model.call:error:rate_limit",
+     "model.call:ok",
+     "similar.embed:ok",
+     "analysis.done"
+    ]
+   }
+  ],
+  "health": {
+   "status": "ok",
+   "breaker": "closed",
+   "similar": "ok"
+  }
+ },
+ {
+  "id": "m-5xx",
+  "row": "модель: 503, усі сходинки вимкнено",
+  "env": {
+   "MOCK_FAILURE_RATE": "1",
+   "MOCK_FAILURE_KIND": "unavailable"
+  },
+  "steps": [
+   {
+    "http": 202,
+    "status": "failed",
+    "origin": null,
+    "kind": "unavailable",
+    "seen": "помилка unavailable: Сервіс моделі тимчасово недоступний.",
+    "seconds": 0.52,
+    "request_id": "3dae990ff80b",
+    "log": [
+     "cache.miss",
+     "model.call:error:unavailable",
+     "model.retry",
+     "model.call:error:unavailable",
+     "analysis.failed"
+    ]
+   }
+  ],
+  "health": {
+   "status": "ok",
+   "breaker": "closed",
+   "similar": "ok"
+  }
+ },
+ {
+  "id": "m-5xx-rules",
+  "row": "модель: 503, розбір правилами",
+  "env": {
+   "MOCK_FAILURE_RATE": "1",
+   "MOCK_FAILURE_KIND": "unavailable",
+   "DEGRADED_RULES": "1"
+  },
+  "steps": [
+   {
+    "http": 202,
+    "status": "done",
+    "origin": "degraded",
+    "kind": null,
+    "seen": "картки, походження degraded; Модель зараз недоступна, оголошення розібрано правилами без моделі. Пе",
+    "seconds": 0.75,
+    "request_id": "f09ac97bc37b",
+    "log": [
+     "cache.miss",
+     "model.call:error:unavailable",
+     "model.retry",
+     "model.call:error:unavailable",
+     "degraded.rules_after_error",
+     "degraded.rules",
+     "similar.embed:ok",
+     "analysis.done"
+    ]
+   }
+  ],
+  "health": {
+   "status": "ok",
+   "breaker": "closed",
+   "similar": "ok"
+  }
+ },
+ {
+  "id": "m-breaker",
+  "row": "модель: довга недоступність, запобіжник",
+  "env": {
+   "MOCK_FAILURE_RATE": "1",
+   "MOCK_FAILURE_KIND": "unavailable",
+   "BREAKER_THRESHOLD": "3"
+  },
+  "steps": [
+   {
+    "http": 202,
+    "status": "failed",
+    "origin": null,
+    "kind": "unavailable",
+    "seen": "помилка unavailable: Сервіс моделі тимчасово недоступний.",
+    "seconds": 0.45,
+    "request_id": "1c150141f3c5",
+    "log": [
+     "cache.miss",
+     "model.call:error:unavailable",
+     "model.retry",
+     "model.call:error:unavailable",
+     "analysis.failed"
+    ]
+   },
+   {
+    "http": 202,
+    "status": "failed",
+    "origin": null,
+    "kind": "unavailable",
+    "seen": "помилка unavailable: Сервіс моделі тимчасово недоступний.",
+    "seconds": 0.08,
+    "request_id": "4ff2edc6a4f3",
+    "log": [
+     "cache.miss",
+     "breaker.change:open",
+     "model.call:error:unavailable",
+     "analysis.failed"
+    ]
+   },
+   {
+    "http": 202,
+    "status": "failed",
+    "origin": null,
+    "kind": "unavailable",
+    "seen": "помилка unavailable: Сервіс моделі тимчасово недоступний, повторіть трохи згодом. (повтор через 30 с)",
+    "seconds": 0.08,
+    "request_id": "d7168796aacf",
+    "log": [
+     "cache.miss",
+     "model.skip",
+     "analysis.failed"
+    ]
+   }
+  ],
+  "health": {
+   "status": "degraded",
+   "breaker": "open",
+   "similar": "ok"
+  }
+ },
+ {
+  "id": "m-auth",
+  "row": "модель: невірний ключ",
+  "env": {
+   "MOCK_FAILURE_RATE": "1",
+   "MOCK_FAILURE_KIND": "auth",
+   "DEGRADED_RULES": "1"
+  },
+  "steps": [
+   {
+    "http": 202,
+    "status": "failed",
+    "origin": null,
+    "kind": "auth",
+    "seen": "помилка auth: Немає доступу до моделі.",
+    "seconds": 0.08,
+    "request_id": "8142efd08abd",
+    "log": [
+     "cache.miss",
+     "model.call:error:auth",
+     "analysis.failed"
+    ]
+   }
+  ],
+  "health": {
+   "status": "ok",
+   "breaker": "closed",
+   "similar": "ok"
+  }
+ },
+ {
+  "id": "m-bad",
+  "row": "модель: запит відхилено",
+  "env": {
+   "MOCK_FAILURE_RATE": "1",
+   "MOCK_FAILURE_KIND": "bad_request"
+  },
+  "steps": [
+   {
+    "http": 202,
+    "status": "failed",
+    "origin": null,
+    "kind": "bad_request",
+    "seen": "помилка bad_request: Модель не прийняла запит.",
+    "seconds": 0.08,
+    "request_id": "0800f87b561c",
+    "log": [
+     "cache.miss",
+     "model.call:error:bad_request",
+     "analysis.failed"
+    ]
+   }
+  ],
+  "health": {
+   "status": "ok",
+   "breaker": "closed",
+   "similar": "ok"
+  }
+ },
+ {
+  "id": "m-invalid",
+  "row": "модель: невалідна відповідь",
+  "env": {
+   "MOCK_FAILURE_RATE": "1",
+   "MOCK_FAILURE_KIND": "invalid_json"
+  },
+  "steps": [
+   {
+    "http": 202,
+    "status": "failed",
+    "origin": null,
+    "kind": "invalid_output",
+    "seen": "помилка invalid_output: Модель двічі повернула результат, що не пройшов перевірку. Спробуйте ще раз.",
+    "seconds": 0.12,
+    "request_id": "66542df53ca3",
+    "log": [
+     "cache.miss",
+     "model.call:ok",
+     "output.invalid",
+     "model.call:ok",
+     "output.invalid",
+     "analysis.failed"
+    ]
+   }
+  ],
+  "health": {
+   "status": "ok",
+   "breaker": "closed",
+   "similar": "ok"
+  }
+ },
+ {
+  "id": "m-budget",
+  "row": "бюджет вичерпано",
+  "env": {
+   "LLM_PROVIDER": "recorded",
+   "RECORD_MODE": "replay",
+   "BUDGET_DAILY_USD": "0.0000001"
+  },
+  "steps": [
+   {
+    "http": 202,
+    "status": "failed",
+    "origin": null,
+    "kind": "budget",
+    "seen": "помилка budget: Денний ліміт витрат на модель (1e-07 $) вичерпано. Відновиться 15.12 о 00:00. (повтор через 5593 с)",
+    "seconds": 0.06,
+    "request_id": "20ec8a78a2d6",
+    "log": [
+     "cache.miss",
+     "analysis.failed"
+    ]
+   }
+  ],
+  "health": {
+   "status": "ok",
+   "breaker": "closed",
+   "similar": "ok"
+  }
+ },
+ {
+  "id": "m-busy",
+  "row": "одночасність: усі місця зайнято",
+  "env": {
+   "LLM_MAX_CONCURRENCY": "1",
+   "CONCURRENCY_WAIT_S": "0.2"
+  },
+  "steps": [
+   {
+    "http": 202,
+    "status": "failed",
+    "origin": null,
+    "kind": "busy",
+    "seen": "помилка busy: Сервер зараз обробляє інші розбори, повторіть за кілька секунд. (повтор через 5 с)",
+    "seconds": 0.24,
+    "request_id": "95af091751e3",
+    "log": [
+     "cache.miss",
+     "model.busy",
+     "analysis.failed"
+    ]
+   }
+  ],
+  "health": {
+   "status": "ok",
+   "breaker": "closed",
+   "similar": "ok"
+  }
+ },
+ {
+  "id": "m-user",
+  "row": "ліміт на користувача",
+  "env": {
+   "USER_RATE_PER_MIN": "2"
+  },
+  "steps": [
+   {
+    "http": 202,
+    "status": "done",
+    "origin": "mock",
+    "kind": null,
+    "seen": "картки, походження mock",
+    "seconds": 0.12,
+    "request_id": "4562215d166b",
+    "log": [
+     "cache.miss",
+     "model.call:ok",
+     "similar.embed:ok",
+     "analysis.done"
+    ]
+   },
+   {
+    "http": 202,
+    "status": "done",
+    "origin": "cache",
+    "kind": null,
+    "seen": "картки, походження cache",
+    "seconds": 0.08,
+    "request_id": "c93385f45342",
+    "log": [
+     "cache.hit",
+     "similar.embed:ok",
+     "analysis.done"
+    ]
+   },
+   {
+    "http": 429,
+    "status": "rejected",
+    "origin": null,
+    "kind": "user_limit",
+    "seen": "помилка user_limit: Забагато розборів за хвилину з вашого акаунта, зачекайте трохи. (повтор через 60 с)",
+    "seconds": 0.0,
+    "request_id": "9d9bb0d125ca",
+    "log": [
+     "limit.user"
+    ]
+   }
+  ],
+  "health": {
+   "status": "ok",
+   "breaker": "closed",
+   "similar": "ok"
+  }
+ },
+ {
+  "id": "m-off",
+  "row": "вимикач AI",
+  "env": {
+   "AI_ENABLED": "0",
+   "DEGRADED_RULES": "1"
+  },
+  "steps": [
+   {
+    "http": 202,
+    "status": "done",
+    "origin": "degraded",
+    "kind": null,
+    "seen": "картки, походження degraded; Модель зараз недоступна, оголошення розібрано правилами без моделі. Пе",
+    "seconds": 0.08,
+    "request_id": "478599ea720e",
+    "log": [
+     "degraded.ai_disabled",
+     "degraded.rules",
+     "similar.embed:ok",
+     "analysis.done"
+    ]
+   }
+  ],
+  "health": {
+   "status": "degraded",
+   "breaker": "closed",
+   "similar": "ok"
+  }
+ },
+ {
+  "id": "m-embed",
+  "row": "компонент ембедінгів недоступний",
+  "env": {
+   "EMBED_FAIL": "1"
+  },
+  "steps": [
+   {
+    "http": 202,
+    "status": "done",
+    "origin": "mock",
+    "kind": null,
+    "seen": "картки, походження mock; Схожі задачі перевірено лише за предметом і номерами робіт: пошук за з",
+    "seconds": 0.14,
+    "request_id": "1172026b1ba4",
+    "log": [
+     "cache.miss",
+     "model.call:ok",
+     "similar.embed:error:unavailable",
+     "analysis.done"
+    ]
+   }
+  ],
+  "health": {
+   "status": "ok",
+   "breaker": "closed",
+   "similar": "degraded"
+  }
+ },
+ {
+  "id": "m-embed-slow",
+  "row": "компонент ембедінгів не відповідає",
+  "env": {
+   "EMBED_FAIL": "1",
+   "EMBED_FAIL_KIND": "timeout",
+   "EMBED_TIMEOUT_S": "1"
+  },
+  "steps": [
+   {
+    "http": 202,
+    "status": "done",
+    "origin": "mock",
+    "kind": null,
+    "seen": "картки, походження mock; Схожі задачі перевірено лише за предметом і номерами робіт: пошук за з",
+    "seconds": 1.12,
+    "request_id": "17168a0130f9",
+    "log": [
+     "cache.miss",
+     "model.call:ok",
+     "similar.embed:error:timeout",
+     "analysis.done"
+    ]
+   }
+  ],
+  "health": {
+   "status": "ok",
+   "breaker": "closed",
+   "similar": "degraded"
+  }
+ },
+ {
+  "id": "m-cache",
+  "row": "кеш: повтор того самого тексту",
+  "env": {},
+  "steps": [
+   {
+    "http": 202,
+    "status": "done",
+    "origin": "mock",
+    "kind": null,
+    "seen": "картки, походження mock",
+    "seconds": 0.12,
+    "request_id": "87b455256479",
+    "log": [
+     "cache.miss",
+     "model.call:ok",
+     "similar.embed:ok",
+     "analysis.done"
+    ]
+   },
+   {
+    "http": 202,
+    "status": "done",
+    "origin": "cache",
+    "kind": null,
+    "seen": "картки, походження cache",
+    "seconds": 0.06,
+    "request_id": "cde4791d29d8",
+    "log": [
+     "cache.hit",
+     "similar.embed:ok",
+     "analysis.done"
+    ]
+   },
+   {
+    "http": 202,
+    "status": "done",
+    "origin": "mock",
+    "kind": null,
+    "seen": "картки, походження mock",
+    "seconds": 0.12,
+    "request_id": "78abc9613849",
+    "log": [
+     "cache.miss",
+     "model.call:ok",
+     "similar.embed:ok",
+     "analysis.done"
+    ]
+   }
+  ],
+  "health": {
+   "status": "ok",
+   "breaker": "closed",
+   "similar": "ok"
+  }
+ },
+ {
+  "id": "m-restart",
+  "row": "перезапуск сервера під час розбору",
+  "env": {},
+  "steps": [
+   {
+    "http": 202,
+    "status": "done",
+    "origin": "mock",
+    "kind": null,
+    "seen": "картки, походження mock",
+    "seconds": 0.12,
+    "request_id": "9d6a291d32f9",
+    "log": [
+     "cache.miss",
+     "model.call:ok",
+     "similar.embed:ok",
+     "analysis.done"
+    ]
+   },
+   {
+    "http": 200,
+    "status": "failed",
+    "origin": null,
+    "kind": "interrupted",
+    "seen": "помилка interrupted: Розбір перервано перезапуском сервера.",
+    "seconds": 0,
+    "request_id": "restart-rid",
+    "log": [
+     "analysis.interrupted:1"
+    ]
+   }
+  ],
+  "health": {
+   "status": "ok",
+   "breaker": "closed",
+   "similar": "ok"
+  }
+ },
+ {
+  "id": "m-recorded",
+  "row": "немає записаної відповіді",
+  "env": {
+   "LLM_PROVIDER": "recorded",
+   "RECORD_MODE": "replay"
+  },
+  "steps": [
+   {
+    "http": 202,
+    "status": "failed",
+    "origin": null,
+    "kind": "unavailable",
+    "seen": "помилка unavailable: Для цього запиту немає записаної відповіді.",
+    "seconds": 0.09,
+    "request_id": "9cf6c58ec669",
+    "log": [
+     "cache.miss",
+     "model.call:error:unavailable",
+     "analysis.failed"
+    ]
+   }
+  ],
+  "health": {
+   "status": "ok",
+   "breaker": "closed",
+   "similar": "ok"
+  }
+ },
+ {
+  "id": "m-db",
+  "row": "SQLite недоступна під час роботи",
+  "env": {},
+  "steps": [
+   {
+    "http": 500,
+    "status": "rejected",
+    "origin": null,
+    "kind": "internal",
+    "seen": "помилка internal: Внутрішній збій застосунку. (health storage: error)",
+    "seconds": 0.0,
+    "request_id": "9e1690d56d7e",
+    "log": [
+     "http.unhandled"
+    ]
+   }
+  ],
+  "health": {
+   "status": "n/a",
+   "breaker": "closed",
+   "similar": "ok"
+  }
+ },
+ {
+  "id": "m-budget-file",
+  "row": "файл бюджету пошкоджено",
+  "env": {
+   "BUDGET_DAILY_USD": "0.01"
+  },
+  "steps": [
+   {
+    "http": 202,
+    "status": "done",
+    "origin": "mock",
+    "kind": null,
+    "seen": "картки, походження mock",
+    "seconds": 0.12,
+    "request_id": "45f20fa78efa",
+    "log": [
+     "cache.miss",
+     "budget.unreadable",
+     "model.call:ok",
+     "similar.embed:ok",
+     "analysis.done"
+    ]
+   }
+  ],
+  "health": {
+   "status": "ok",
+   "breaker": "closed",
+   "similar": "ok"
+  }
+ },
+ {
+  "id": "m-logfile",
+  "row": "файл журналу недоступний",
+  "env": {},
+  "steps": [
+   {
+    "http": 202,
+    "status": "done",
+    "origin": "mock",
+    "kind": null,
+    "seen": "картки, походження mock",
+    "seconds": 0.12,
+    "request_id": "26fa016bfea3",
+    "log": []
+   }
+  ],
+  "health": {
+   "status": "ok",
+   "breaker": "closed",
+   "similar": "ok"
+  }
+ }
+]

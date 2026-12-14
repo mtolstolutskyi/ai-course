@@ -1,0 +1,287 @@
+[
+ {
+  "id": "l-ok",
+  "row": "модель: звичайний виклик",
+  "env": {},
+  "steps": [
+   {
+    "http": 202,
+    "status": "done",
+    "origin": "main",
+    "kind": null,
+    "seen": "картки, походження main",
+    "seconds": 1.69,
+    "request_id": "e93078628443",
+    "log": [
+     "cache.miss",
+     "model.call:ok",
+     "similar.embed:ok",
+     "analysis.done"
+    ]
+   }
+  ],
+  "health": {
+   "status": "ok",
+   "breaker": "closed",
+   "similar": "ok"
+  }
+ },
+ {
+  "id": "l-timeout",
+  "row": "модель: таймаут спроби",
+  "env": {
+   "LLM_TIMEOUT_S": "0.4",
+   "REQUEST_TIMEOUT_S": "2",
+   "LLM_FALLBACK_MODELS": ""
+  },
+  "steps": [
+   {
+    "http": 202,
+    "status": "failed",
+    "origin": null,
+    "kind": "timeout",
+    "seen": "помилка timeout: Модель не відповіла вчасно.",
+    "seconds": 1.45,
+    "request_id": "7be72dc34008",
+    "log": [
+     "cache.miss",
+     "model.call:error:timeout",
+     "model.retry",
+     "model.call:error:timeout",
+     "analysis.failed"
+    ]
+   }
+  ],
+  "health": {
+   "status": "ok",
+   "breaker": "closed",
+   "similar": "ok"
+  }
+ },
+ {
+  "id": "l-fallback",
+  "row": "модель: відхилено, запасна модель",
+  "env": {
+   "LLM_MODEL": "gemini-no-such-model"
+  },
+  "steps": [
+   {
+    "http": 202,
+    "status": "done",
+    "origin": "fallback",
+    "kind": null,
+    "seen": "картки, походження fallback",
+    "seconds": 5.3,
+    "request_id": "9dc4f653a35e",
+    "log": [
+     "cache.miss",
+     "model.call:error:bad_request",
+     "model.call:ok",
+     "similar.embed:ok",
+     "analysis.done"
+    ]
+   }
+  ],
+  "health": {
+   "status": "ok",
+   "breaker": "closed",
+   "similar": "ok"
+  }
+ },
+ {
+  "id": "l-unavailable",
+  "row": "модель: немає з'єднання, правила",
+  "env": {
+   "LLM_BASE_URL": "http://127.0.0.1:9/v1/",
+   "LLM_FALLBACK_MODELS": "",
+   "DEGRADED_RULES": "1"
+  },
+  "steps": [
+   {
+    "http": 202,
+    "status": "done",
+    "origin": "degraded",
+    "kind": null,
+    "seen": "картки, походження degraded; Модель зараз недоступна, оголошення розібрано правилами без моделі. Пе",
+    "seconds": 6.62,
+    "request_id": "38d2a21864f8",
+    "log": [
+     "cache.miss",
+     "model.call:error:unavailable",
+     "model.retry",
+     "model.call:error:unavailable",
+     "degraded.rules_after_error",
+     "degraded.rules",
+     "similar.embed:error:unavailable",
+     "analysis.done"
+    ]
+   }
+  ],
+  "health": {
+   "status": "ok",
+   "breaker": "closed",
+   "similar": "degraded"
+  }
+ },
+ {
+  "id": "l-breaker",
+  "row": "модель: немає з'єднання, запобіжник",
+  "env": {
+   "LLM_BASE_URL": "http://127.0.0.1:9/v1/",
+   "LLM_FALLBACK_MODELS": "",
+   "BREAKER_THRESHOLD": "3"
+  },
+  "steps": [
+   {
+    "http": 202,
+    "status": "failed",
+    "origin": null,
+    "kind": "unavailable",
+    "seen": "помилка unavailable: Сервіс моделі тимчасово недоступний.",
+    "seconds": 4.59,
+    "request_id": "0743dc8e217f",
+    "log": [
+     "cache.miss",
+     "model.call:error:unavailable",
+     "model.retry",
+     "model.call:error:unavailable",
+     "analysis.failed"
+    ]
+   },
+   {
+    "http": 202,
+    "status": "failed",
+    "origin": null,
+    "kind": "unavailable",
+    "seen": "помилка unavailable: Сервіс моделі тимчасово недоступний.",
+    "seconds": 2.06,
+    "request_id": "60cbc22c77c5",
+    "log": [
+     "cache.miss",
+     "breaker.change:open",
+     "model.call:error:unavailable",
+     "analysis.failed"
+    ]
+   },
+   {
+    "http": 202,
+    "status": "failed",
+    "origin": null,
+    "kind": "unavailable",
+    "seen": "помилка unavailable: Сервіс моделі тимчасово недоступний, повторіть трохи згодом. (повтор через 30 с)",
+    "seconds": 0.06,
+    "request_id": "06de9941d278",
+    "log": [
+     "cache.miss",
+     "model.skip",
+     "analysis.failed"
+    ]
+   }
+  ],
+  "health": {
+   "status": "degraded",
+   "breaker": "open",
+   "similar": "ok"
+  }
+ },
+ {
+  "id": "l-auth",
+  "row": "модель: невірний ключ",
+  "env": {
+   "LLM_API_KEY": "AIzaSyInvalidKeyForScenario000000000000",
+   "LLM_FALLBACK_MODELS": ""
+  },
+  "steps": [
+   {
+    "http": 202,
+    "status": "failed",
+    "origin": null,
+    "kind": "auth",
+    "seen": "помилка auth: Сервер не має доступу до моделі.",
+    "seconds": 0.12,
+    "request_id": "d2eacf28449f",
+    "log": [
+     "cache.miss",
+     "model.call:error:auth",
+     "analysis.failed"
+    ]
+   }
+  ],
+  "health": {
+   "status": "ok",
+   "breaker": "closed",
+   "similar": "ok"
+  }
+ },
+ {
+  "id": "l-embed",
+  "row": "ембедінги: модель не існує",
+  "env": {
+   "EMBED_PROVIDER": "openai",
+   "EMBED_MODEL": "no-such-embedding"
+  },
+  "steps": [
+   {
+    "http": 202,
+    "status": "done",
+    "origin": "main",
+    "kind": null,
+    "seen": "картки, походження main; Схожі задачі перевірено лише за предметом і номерами робіт: пошук за з",
+    "seconds": 5.2,
+    "request_id": "4c3ec14b8e96",
+    "log": [
+     "cache.miss",
+     "model.call:ok",
+     "similar.embed:error:bad_request",
+     "analysis.done"
+    ]
+   }
+  ],
+  "health": {
+   "status": "ok",
+   "breaker": "closed",
+   "similar": "degraded"
+  }
+ },
+ {
+  "id": "l-cache",
+  "row": "кеш на справжній моделі",
+  "env": {},
+  "steps": [
+   {
+    "http": 202,
+    "status": "done",
+    "origin": "main",
+    "kind": null,
+    "seen": "картки, походження main",
+    "seconds": 2.09,
+    "request_id": "af0f56e8772f",
+    "log": [
+     "cache.miss",
+     "model.call:ok",
+     "similar.embed:ok",
+     "analysis.done"
+    ]
+   },
+   {
+    "http": 202,
+    "status": "done",
+    "origin": "cache",
+    "kind": null,
+    "seen": "картки, походження cache",
+    "seconds": 0.34,
+    "request_id": "04729396e995",
+    "log": [
+     "cache.hit",
+     "similar.embed:ok",
+     "analysis.done"
+    ]
+   }
+  ],
+  "health": {
+   "status": "ok",
+   "breaker": "closed",
+   "similar": "ok"
+  }
+ }
+]

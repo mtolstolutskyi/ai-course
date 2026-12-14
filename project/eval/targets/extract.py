@@ -14,6 +14,9 @@ def setup() -> dict:
     global _service
     sys.path.insert(0, str(PROJECT))
     os.environ.setdefault("ACCESS_TOKENS", "eval:eval-token-0000")
+    os.environ["CACHE_TTL_S"] = "0"
+    os.environ["DEGRADED_RULES"] = "0"
+    os.environ["LLM_FALLBACK_MODELS"] = ""
     tokens = os.environ["ACCESS_TOKENS"]
     if "eval:" not in tokens:
         os.environ["ACCESS_TOKENS"] = tokens + ",eval:eval-token-0000"

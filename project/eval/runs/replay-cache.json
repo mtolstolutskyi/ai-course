@@ -1,0 +1,32 @@
+{
+ "seed": 18,
+ "size": 40,
+ "delay_ms": "300",
+ "distinct_texts": 8,
+ "results": [
+  {
+   "mode": "cache",
+   "requests": 40,
+   "model_calls": 8,
+   "cache_hits": 32,
+   "total_s": 5.08,
+   "p50_ms": 78,
+   "max_ms": 360,
+   "tokens_in": 5369,
+   "tokens_out": 440,
+   "cost_usd_at_prices": 0.000713
+  },
+  {
+   "mode": "nocache",
+   "requests": 40,
+   "model_calls": 40,
+   "cache_hits": 0,
+   "total_s": 13.84,
+   "p50_ms": 344,
+   "max_ms": 360,
+   "tokens_in": 26760,
+   "tokens_out": 2335,
+   "cost_usd_at_prices": 0.00361
+  }
+ ]
+}

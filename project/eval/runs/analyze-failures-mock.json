@@ -1,0 +1,78 @@
+{
+ "records": 567,
+ "durations_ms": {
+  "analysis_total": "n=20, p50 78, p95 1126, max 1141",
+  "model_call_ok": "n=18, p50 47, p95 63, max 63",
+  "model_call_error": "n=19, p50 47, p95 1047, max 1047",
+  "embed": "n=20, p50 0, p95 50, max 1000",
+  "stage_extract": "n=32, p50 64, p95 1117, max 2534",
+  "stage_resolve": "n=20, p50 4, p95 5, max 11",
+  "stage_similar": "n=20, p50 5, p95 57, max 1009"
+ },
+ "calls_by_model": {
+  "main:mock-baseline-1:error": 19,
+  "main:mock-baseline-1:ok": 17,
+  "fallback:mock-fallback:spare:ok": 1
+ },
+ "errors_by_kind": {
+  "timeout": 2,
+  "rate_limit": 8,
+  "unavailable": 7,
+  "auth": 1,
+  "bad_request": 1
+ },
+ "final_by_origin": {
+  "mock": 15,
+  "fallback": 1,
+  "degraded": 2,
+  "cache": 2
+ },
+ "failed_by_kind": {
+  "timeout": 1,
+  "rate_limit": 2,
+  "unavailable": 4,
+  "auth": 1,
+  "bad_request": 1,
+  "invalid_output": 1,
+  "budget": 1,
+  "busy": 1
+ },
+ "first_attempt_failed": 13,
+ "saved_by_retry": 3,
+ "saved_by_fallback": 1,
+ "saved_by_rules": 1,
+ "breaker_changes": [
+  "21:26:46 main:mock-baseline-1 open"
+ ],
+ "cache": {
+  "hits": 2,
+  "misses": 29,
+  "hit_rate": 0.065,
+  "saved_usd_estimate": 0.0
+ },
+ "cost_usd_by_day": {
+  "2026-12-14": 0.0
+ },
+ "tokens": {
+  "in": 11954,
+  "out": 1062
+ },
+ "user_limit_refusals": 1,
+ "slowest": [
+  {
+   "request_id": "913a6324b015",
+   "duration_ms": 1141,
+   "origin": "mock"
+  },
+  {
+   "request_id": "f790134a7271",
+   "duration_ms": 1125,
+   "origin": "mock"
+  },
+  {
+   "request_id": "ebfc44407bf3",
+   "duration_ms": 1125,
+   "origin": "mock"
+  }
+ ]
+}
