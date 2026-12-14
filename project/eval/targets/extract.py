@@ -31,8 +31,23 @@ def setup() -> dict:
             "prompt_version": settings.prompt_version, "record_mode": settings.record_mode}
 
 
+_restore: list = []
+
+
 def before_case(case: dict) -> None:
-    pass
+    fixture = case.get("fixture") or {}
+    if "subject_name" in fixture:
+        subject = case["input"]["subject"]
+        names = {s["id"]: s["name"] for s in _service.store.subjects(OWNER)}
+        _restore.append((subject, names[subject]))
+        _service.store._exec("UPDATE subjects SET name = ? WHERE owner = ? AND id = ?",
+                             (fixture["subject_name"], OWNER, subject))
+
+
+def after_case(case: dict) -> None:
+    while _restore:
+        subject, name = _restore.pop()
+        _service.store._exec("UPDATE subjects SET name = ? WHERE owner = ? AND id = ?", (name, OWNER, subject))
 
 
 def run(case: dict) -> dict:

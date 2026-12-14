@@ -94,6 +94,9 @@ def main() -> int:
                     raise SystemExit(f'функція ще заготовка: {exc}') from exc
                 except Exception as exc:
                     output = {'text': None, 'status': 'error', 'calls': [], 'error': {'kind': 'exception', 'message': f'{type(exc).__name__}: {exc}'}}
+                finally:
+                    if hasattr(target, 'after_case'):
+                        target.after_case(case)
                 verdicts = checks.run_checks(case, output, skip=skip)
                 passed = all((v.passed for v in verdicts))
                 results.append({'id': case['id'], 'kind': case['kind'], 'attempt': attempt, 'output': slim(output), 'checks': [{'name': v.name, 'passed': v.passed, 'detail': v.detail, 'data': v.data} for v in verdicts], 'passed': passed})
