@@ -27,6 +27,9 @@ CREATE TABLE IF NOT EXISTS tasks (
     created_at TEXT NOT NULL, updated_at TEXT NOT NULL);
 CREATE UNIQUE INDEX IF NOT EXISTS tasks_idem ON tasks(owner, idem_key);
 CREATE INDEX IF NOT EXISTS tasks_owner ON tasks(owner, done, deadline_date);
+CREATE TABLE IF NOT EXISTS vectors (
+    task_id TEXT PRIMARY KEY, owner TEXT NOT NULL, model TEXT NOT NULL, text_hash TEXT NOT NULL,
+    vector TEXT NOT NULL, created_at TEXT NOT NULL);
 """
 
 JSON_FIELDS = {"result", "error", "work_numbers", "deliverables", "requirements", "original"}
@@ -186,3 +189,23 @@ class Storage:
         self._exec("UPDATE tasks SET done = ?, updated_at = ? WHERE id = ? AND owner = ?",
                    (int(done), now(), task_id, owner))
         return self.get_task(owner, task_id)
+
+    def tasks_with_vectors(self, owner: str, model: str) -> list[dict]:
+        with self._lock:
+            rows = self._db.execute(
+                "SELECT t.*, v.vector AS vector, v.text_hash AS text_hash FROM tasks t LEFT JOIN vectors v"
+                " ON v.task_id = t.id AND v.model = ? WHERE t.owner = ? AND t.done = 0", (model, owner)).fetchall()
+        result = []
+        for row in rows:
+            data = self._row(row)
+            data["vector"] = json.loads(data["vector"]) if data.get("vector") else None
+            result.append(data)
+        return result
+
+    def save_vector(self, owner: str, task_id: str, model: str, text_hash: str, vector: list[float]) -> None:
+        self._exec("INSERT OR REPLACE INTO vectors VALUES (?, ?, ?, ?, ?, ?)",
+                   (task_id, owner, model, text_hash, json.dumps(vector), now()))
+
+    def count_vectors(self) -> int:
+        with self._lock:
+            return self._db.execute("SELECT COUNT(*) FROM vectors").fetchone()[0]

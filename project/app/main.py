@@ -96,7 +96,7 @@ def create_app(service: Service | None = None) -> FastAPI:
                 "provider": s.llm_provider, "model": svc().provider.model, "mode": s.mode,
                 "prompt_version": s.prompt_version,
                 "storage": "ok" if svc().store.ping() else "error",
-                "extra": {"similar": "planned"}, "uptime_s": round(time.monotonic() - STARTED)}
+                "extra": {"similar": {**svc().similar.status(), "vectors": svc().store.count_vectors()}}, "uptime_s": round(time.monotonic() - STARTED)}
 
     @app.get("/api/ui-config")
     def ui_config(user: str = Depends(owner)):

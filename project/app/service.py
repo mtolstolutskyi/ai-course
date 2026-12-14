@@ -2,7 +2,9 @@ import datetime
 import logging
 import time
 
-from . import dates, jobs, orchestration, storage
+import hashlib
+
+from . import dates, jobs, orchestration, similar, storage
 from .budget import Budget
 from .gateway import Gateway
 from .errors import AppError
@@ -30,6 +32,7 @@ class Service:
         self.budget = Budget(settings.budget_file, settings.budget_daily_usd, settings.price_input_per_1m,
                              settings.price_output_per_1m)
         self.gateway = Gateway(self.provider, self.budget)
+        self.similar = similar.make(settings)
         self.hub = jobs.Hub()
         self.store.seed_subjects(sorted(set(settings.access_tokens.values())))
         interrupted = self.store.interrupt_unfinished(
@@ -69,8 +72,33 @@ class Service:
         if is_cancelled():
             raise Cancelled()
         on_stage("similar")
+        self.attach_similar(owner, payload.subject, extraction)
         origin = "main" if provider == "openai" else provider
         return extraction, origin
+
+    def attach_similar(self, owner: str, subject: str, extraction: Extraction) -> None:
+        if not extraction.tasks:
+            return
+        names = {s["id"]: s["name"] for s in self.store.subjects(owner)}
+        model = self.similar.embedder.model
+        stored = self.store.tasks_with_vectors(owner, model)
+        unindexed = [t for t in stored if t["vector"] is None][:20]
+        texts = [similar.card_text(names.get(subject, subject), c.title, c.work_numbers, c.requirements)
+                 for c in extraction.tasks]
+        texts += [similar.card_text(names.get(t["subject"], t["subject"]), t["title"], t["work_numbers"],
+                                    t["requirements"]) for t in unindexed]
+        vectors = self.similar.vectors(texts)
+        if vectors is not None:
+            for task, text, vector in zip(unindexed, texts[len(extraction.tasks):], vectors[len(extraction.tasks):]):
+                self.store.save_vector(owner, task["id"], model, digest(text), vector)
+                task["vector"] = vector
+        for i, card in enumerate(extraction.tasks):
+            vector = vectors[i] if vectors is not None else None
+            card.similar = self.similar.match(card, subject, vector, stored)
+            card.similar_checked = vectors is not None
+        if vectors is None:
+            extraction.warnings.append("Схожі задачі перевірено лише за предметом і номерами робіт: "
+                                       "пошук за змістом зараз недоступний.")
 
     def start_analysis(self, owner: str, payload: AnalyzeIn, request_id: str, idem_key: str | None) -> dict:
         self.subject_name(owner, payload.subject)
@@ -156,9 +184,18 @@ class Service:
                 "deadline_quote": final.deadline_quote, "analysis_id": analysis.id, "card": body.card,
                 "edited": int(final != card), "original": card.model_dump(mode="json")}
         row, created = self.store.save_task(owner, task, idem_key, body.replace_task_id)
+        self.index_task(owner, row)
         log.info("task.saved", extra={"layer": "service", "task_id": row["id"], "analysis_id": analysis.id,
                                       "status": "created" if created and not body.replace_task_id else "updated"})
         return self._task(row), created and not body.replace_task_id
+
+    def index_task(self, owner: str, row: dict) -> None:
+        names = {s["id"]: s["name"] for s in self.store.subjects(owner)}
+        text = similar.card_text(names.get(row["subject"], row["subject"]), row["title"], row["work_numbers"],
+                                 row["requirements"])
+        vectors = self.similar.vectors([text])
+        if vectors:
+            self.store.save_vector(owner, row["id"], self.similar.embedder.model, digest(text), vectors[0])
 
     def _task(self, row: dict) -> Task:
         deadline = datetime.date.fromisoformat(row["deadline_date"]) if row["deadline_date"] else None
@@ -182,3 +219,7 @@ def apply_edits(card: TaskCard, edits: CardEdits) -> TaskCard:
     if "deadline_date" in changes:
         changes["days_left"] = dates.days_left(changes["deadline_date"])
     return TaskCard(**{**card.model_dump(), **changes})
+
+
+def digest(text: str) -> str:
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()[:16]

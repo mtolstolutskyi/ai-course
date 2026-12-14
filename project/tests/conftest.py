@@ -28,6 +28,8 @@ def env(tmp_path, monkeypatch):
     monkeypatch.setenv("RECORD_MODE", "replay")
     monkeypatch.setenv("LLM_MODEL", "gemini-3.5-flash-lite")
     monkeypatch.setenv("PROMPT_VERSION", "v1")
+    monkeypatch.setenv("EMBED_PROVIDER", "mock")
+    monkeypatch.setenv("EMBED_FAIL", "0")
     return tmp_path
 
 
