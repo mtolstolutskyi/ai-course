@@ -1,4 +1,6 @@
 import datetime
+import hashlib
+import json
 import logging
 import re
 
@@ -8,9 +10,9 @@ from . import dates, prompts
 from .errors import AppError
 from .gateway import Gateway
 from .models import Extraction, LLMRequest, ModelExtraction, ModelTask, TaskCard, TEXT_MAX
-from .providers.mock import WORK
+from .providers.mock import WORK, baseline
+from .reliability import Deadline
 from .schema import strict_schema
-from .telemetry import mask
 
 log = logging.getLogger("app.orchestration")
 
@@ -19,6 +21,7 @@ SCHEMA = strict_schema(ModelExtraction)
 BUDGET_CHARS = {"subject_name": 60, "input_text": TEXT_MAX}
 FORBIDDEN = re.compile(r"парол|password|логін від|номер картки|cvv|код з смс", re.I)
 FAR_DAYS = 200
+QUOTED = re.compile(r"«[^»]*»")
 
 
 def trim(value: str, limit: int) -> tuple[str, bool]:
@@ -121,16 +124,52 @@ def to_extraction(model: ModelExtraction, text: str, posted: datetime.date,
     return Extraction(status=status, tasks=cards, warnings=warnings)
 
 
+def cache_key(request: LLMRequest, model: str, owner: str) -> str:
+    payload = {"model": model, "prompt_version": request.metadata.get("prompt_version"),
+               "schema": request.schema_name, "messages": request.messages, "temperature": request.temperature,
+               "max_tokens": request.max_tokens, "owner": owner}
+    return hashlib.sha256(json.dumps(payload, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()
+
+
+def safe_reason(problem: str) -> str:
+    return QUOTED.sub("«…»", problem)[:300]
+
+
+def extract_rules(text: str, posted: datetime.date) -> Extraction:
+    model = ModelExtraction.model_validate(baseline(text))
+    extraction = to_extraction(model, text, posted)
+    extraction.warnings.insert(0, "Модель зараз недоступна, оголошення розібрано правилами без моделі. "
+                                  "Перевірте картку особливо уважно.")
+    log.info("degraded.rules", extra={"layer": "orchestration", "tasks": len(extraction.tasks)})
+    return extraction
+
+
 def extract(gateway: Gateway, text: str, subject_name: str, posted: datetime.date, version: str,
-            request_id: str | None, is_cancelled=lambda: False) -> tuple[Extraction, str]:
+            request_id: str | None, is_cancelled=lambda: False, *, deadline: Deadline | None = None,
+            owner: str = "", cache=None, fresh: bool = False) -> tuple[Extraction, str]:
+    deadline = deadline or Deadline(25.0, 6)
     feedback = None
-    for attempt in (1, 2):
-        request = build_request(text, subject_name, version, request_id, feedback)
+    first = build_request(text, subject_name, version, request_id)
+    key = cache_key(first, gateway.provider.model, owner) if cache is not None else None
+    if key and not fresh:
+        hit = cache.get(key)
+        if hit is not None:
+            try:
+                model = parse(hit["text"])
+            except ValidationError:
+                model = None
+            if model is not None and not problems(model, text):
+                log.info("cache.hit", extra={"layer": "orchestration", "cached": True, "model": hit["model"]})
+                return to_extraction(model, text, posted), "cache"
+    if key:
+        log.info("cache.miss", extra={"layer": "orchestration", "cached": False, "fresh": fresh})
+    for step in (1, 2):
+        request = first if feedback is None else build_request(text, subject_name, version, request_id, feedback)
         try:
-            result = gateway.call(request, attempt=attempt)
+            result = gateway.call(request, deadline, step=step)
             raw = result.text
         except AppError as exc:
-            if exc.kind != "invalid_output" or attempt == 2:
+            if exc.kind != "invalid_output" or step == 2:
                 raise
             raw, problem = "", exc.message
         else:
@@ -140,9 +179,11 @@ def extract(gateway: Gateway, text: str, subject_name: str, posted: datetime.dat
             except ValidationError as exc:
                 problem = "; ".join(f"{'.'.join(map(str, e['loc']))}: {e['msg']}" for e in exc.errors()[:5])
             if not problem:
-                return to_extraction(model, text, posted), result.provider
-        log.warning("output.invalid", extra={"layer": "orchestration", "attempt": attempt, "reason": problem[:300],
-                                             "raw_head": mask(raw[:200])})
+                if key and step == 1 and result.origin != "fallback":
+                    cache.put(key, result.model, {"text": raw, "model": result.model})
+                return to_extraction(model, text, posted), result.origin
+        log.warning("output.invalid", extra={"layer": "orchestration", "attempt": step,
+                                             "reason": safe_reason(problem)})
         if is_cancelled():
             break
         feedback = (raw, problem)

@@ -19,21 +19,22 @@ const FLAGS = {
 };
 const ORIGIN = {
   main: "основна модель", fallback: "запасна модель", cache: "з кешу", mock: "підставний провайдер (без моделі)",
-  recorded: "записана відповідь (без мережі)", degraded: "спрощений режим",
+  recorded: "записана відповідь (без мережі)", degraded: "спрощений режим: правила без моделі",
 };
 const ERRORS = {
   validation: ["Перевірте поля форми.", "Виправте поля з підказками й надішліть знову."],
   unauthorized: ["Токен не підійшов.", "Введіть правильний токен доступу."],
   not_found: ["Не знайдено.", "Оновіть сторінку: можливо, запис уже недоступний."],
   conflict: ["Дія неможлива в поточному стані.", "Оновіть сторінку й спробуйте ще раз."],
-  rate_limit: ["Забагато запитів.", "Зачекайте й повторіть."],
+  rate_limit: ["Перевищено ліміт запитів до моделі.", "Зачекайте й повторіть."],
+  user_limit: ["Забагато розборів за хвилину.", "Зачекайте, кнопка «Повторити» стане активною сама."],
+  busy: ["Сервер зайнятий іншими розборами.", "Повторіть за кілька секунд."],
   budget: ["Денний ліміт витрат на модель вичерпано.", "Спробуйте завтра або додайте задачу вручну."],
   invalid_output: ["Модель повернула результат, що не пройшов перевірку.", "Спробуйте ще раз або спростіть текст."],
   timeout: ["Модель не відповіла вчасно.", "Повторіть за хвилину."],
   unavailable: ["Сервіс моделі тимчасово недоступний.", "Повторіть трохи пізніше."],
   auth: ["Сервер не має доступу до моделі.", "Це налаштування сервера: повідомте адміністратора."],
   disabled: ["Розбір моделлю зараз вимкнено.", "Додайте задачу пізніше."],
-  not_implemented: ["Цей режим ще не реалізовано.", "Перемкніть провайдера в налаштуваннях сервера."],
   interrupted: ["Розбір перервано перезапуском сервера.", "Надішліть оголошення ще раз."],
   internal: ["Внутрішній збій застосунку.", "Спробуйте ще раз; якщо повториться, назвіть код запиту."],
 };
@@ -43,6 +44,7 @@ let current = null;
 let busy = false;
 let formKey = crypto.randomUUID();
 let streamAbort = null;
+const STREAM_IDLE_MS = 40000;
 let retryTimer = null;
 
 class ConnectionLost extends Error {}
@@ -194,7 +196,7 @@ function validateLocal() {
   return ok;
 }
 
-async function submit(event) {
+async function submit(event, fresh = false) {
   if (event) event.preventDefault();
   if (busy) return;
   $("error").hidden = true;
@@ -206,7 +208,7 @@ async function submit(event) {
   setStatus("Надсилаю...");
   try {
     const r = await api("/api/analyses", { method: "POST", headers: { "Idempotency-Key": formKey },
-      body: JSON.stringify({ subject: $("subject").value, posted: $("posted").value, text: $("text").value.trim() }) });
+      body: JSON.stringify({ subject: $("subject").value, posted: $("posted").value, text: $("text").value.trim(), fresh }) });
     if (!r.ok) {
       setBusy(false);
       setStatus("");
@@ -247,8 +249,16 @@ async function follow(analysis) {
   setStatus(analysis.status === "queued" ? "У черзі..." : "Виконується...");
   showStages(analysis.stage, analysis.status);
   streamAbort = new AbortController();
+  const controller = streamAbort;
   let lastId = 0;
+  let stalled = false;
+  let idle = null;
+  const alive = () => {
+    clearTimeout(idle);
+    idle = setTimeout(() => { stalled = true; controller.abort(); }, STREAM_IDLE_MS);
+  };
   try {
+    alive();
     const response = await fetch(`/api/analyses/${analysis.id}/events`, {
       headers: { "Authorization": "Bearer " + $("token").value.trim(), "Last-Event-ID": String(lastId) },
       signal: streamAbort.signal });
@@ -259,6 +269,7 @@ async function follow(analysis) {
     for (;;) {
       const { value, done } = await reader.read();
       if (done) break;
+      alive();
       buffer += decoder.decode(value, { stream: true });
       let cut;
       while ((cut = buffer.indexOf("\n\n")) >= 0) {
@@ -269,8 +280,9 @@ async function follow(analysis) {
       }
     }
   } catch (e) {
-    if (e.name === "AbortError") return;
+    if (e.name === "AbortError" && !stalled) { clearTimeout(idle); return; }
   }
+  clearTimeout(idle);
   if (current && current.id === analysis.id && busy) {
     try {
       const r = await api(`/api/analyses/${analysis.id}`);
@@ -278,6 +290,8 @@ async function follow(analysis) {
       else if (r.ok) setTimeout(() => follow(r.body), 1000);
     } catch (e) {
       setBusy(false);
+      setStatus("");
+      showStages(null, "failed");
       connectionError(() => openAnalysis(analysis.id));
     }
   }
@@ -351,8 +365,15 @@ function deadlineText(card) {
 function renderResult(analysis) {
   const result = analysis.result;
   const parts = [];
-  const origin = el("p", "Походження: " + (ORIGIN[analysis.origin] || analysis.origin || "невідомо"), "hint");
+  const special = ["cache", "fallback", "degraded"].includes(analysis.origin);
+  const origin = el("p", "Походження: " + (ORIGIN[analysis.origin] || analysis.origin || "невідомо"), special ? "warning" : "hint");
   parts.push(origin);
+  if (special) {
+    const again = el("button", analysis.origin === "cache" ? "Розібрати заново без кешу" : "Спробувати основну модель ще раз", "secondary");
+    again.type = "button";
+    again.addEventListener("click", () => submit(null, true));
+    parts.push(again);
+  }
   if (result.status === "not_a_task") {
     setStatus("У тексті не знайшов завдання для здачі.");
     parts.push(el("p", "Якщо завдання там є, перевірте, чи вставлено весь текст, або додайте номер роботи й термін."));
