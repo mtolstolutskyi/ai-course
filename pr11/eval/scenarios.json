@@ -1,0 +1,1402 @@
+{
+  "01": {
+    "draft": {
+      "draft_id": "60df7aa9",
+      "request_id": "d02",
+      "status": "done",
+      "attempts": 1,
+      "provider": "mock",
+      "cached": false,
+      "cost": 5.59e-05,
+      "cost_estimated": false,
+      "error": null,
+      "elapsed": {
+        "first_token": 0.297,
+        "total": 0.547
+      },
+      "fallback": false
+    },
+    "x_request_id": "743c593e8085",
+    "log": [
+      {
+        "ts": "2026-12-13T20:59:23.581+00:00",
+        "level": "INFO",
+        "event": "draft.created",
+        "request_id": "743c593e8085",
+        "draft_id": "60df7aa9",
+        "fresh": false
+      },
+      {
+        "ts": "2026-12-13T20:59:23.581+00:00",
+        "level": "INFO",
+        "event": "llm.cache",
+        "request_id": "743c593e8085",
+        "draft_id": "60df7aa9",
+        "cache": "miss",
+        "prompt_version": "drafts-v1-64bc08e7"
+      },
+      {
+        "ts": "2026-12-13T20:59:23.586+00:00",
+        "level": "INFO",
+        "event": "http.request",
+        "request_id": "743c593e8085",
+        "status": 202
+      },
+      {
+        "ts": "2026-12-13T20:59:23.587+00:00",
+        "level": "INFO",
+        "event": "llm.attempt.start",
+        "request_id": "743c593e8085",
+        "draft_id": "60df7aa9",
+        "attempt": 1,
+        "provider": "mock",
+        "model": "mock-1",
+        "queue_wait_s": 0.0,
+        "prompt_version": "drafts-v1-64bc08e7"
+      },
+      {
+        "ts": "2026-12-13T20:59:24.131+00:00",
+        "level": "INFO",
+        "event": "llm.attempt.end",
+        "request_id": "743c593e8085",
+        "draft_id": "60df7aa9",
+        "attempt": 1,
+        "status": "ok",
+        "provider": "mock",
+        "model": "mock-1",
+        "queue_wait_s": 0.0,
+        "first_token_s": 0.297,
+        "duration_s": 0.547,
+        "cost_usd": 5.59e-05,
+        "cost_estimated": false,
+        "prompt_tokens": 235,
+        "completion_tokens": 81,
+        "prompt_version": "drafts-v1-64bc08e7"
+      },
+      {
+        "ts": "2026-12-13T20:59:24.136+00:00",
+        "level": "INFO",
+        "event": "llm.request",
+        "request_id": "743c593e8085",
+        "draft_id": "60df7aa9",
+        "status": "ok",
+        "provider": "mock",
+        "model": "mock-1",
+        "first_token_s": 0.297,
+        "duration_s": 0.547,
+        "cost_usd": 5.59e-05,
+        "cost_estimated": false,
+        "cached": false,
+        "attempts": 1,
+        "prompt_version": "drafts-v1-64bc08e7"
+      },
+      {
+        "ts": "2026-12-13T20:59:24.137+00:00",
+        "level": "INFO",
+        "event": "draft.done",
+        "request_id": "743c593e8085",
+        "draft_id": "60df7aa9",
+        "status": "done",
+        "provider": "mock",
+        "model": "mock-1",
+        "first_token_s": 0.297,
+        "duration_s": 0.547,
+        "cost_usd": 5.59e-05,
+        "cost_estimated": false,
+        "cached": false,
+        "attempts": 1
+      }
+    ]
+  },
+  "02": {
+    "draft": {
+      "draft_id": "235e6865",
+      "request_id": "d03",
+      "status": "done",
+      "attempts": 3,
+      "provider": "mock",
+      "cached": false,
+      "cost": 6.09e-05,
+      "cost_estimated": false,
+      "error": null,
+      "elapsed": {
+        "first_token": 1.828,
+        "total": 2.109
+      },
+      "fallback": false
+    },
+    "log": [
+      {
+        "ts": "2026-12-13T21:01:24.539+00:00",
+        "level": "WARNING",
+        "event": "llm.attempt.end",
+        "request_id": "e67bc8997d6b",
+        "draft_id": "235e6865",
+        "attempt": 1,
+        "status": "unavailable",
+        "provider": "mock",
+        "model": "mock-1",
+        "queue_wait_s": 0.0,
+        "duration_s": 0.312,
+        "cost_usd": null,
+        "cost_estimated": false,
+        "prompt_version": "drafts-v1-64bc08e7",
+        "partial_chars": 0,
+        "retryable": true
+      },
+      {
+        "ts": "2026-12-13T21:01:24.539+00:00",
+        "level": "WARNING",
+        "event": "llm.retry",
+        "request_id": "e67bc8997d6b",
+        "draft_id": "235e6865",
+        "attempt": 2,
+        "prompt_version": "drafts-v1-64bc08e7",
+        "pause_s": 0.21,
+        "after": "unavailable"
+      },
+      {
+        "ts": "2026-12-13T21:01:25.060+00:00",
+        "level": "WARNING",
+        "event": "llm.attempt.end",
+        "request_id": "e67bc8997d6b",
+        "draft_id": "235e6865",
+        "attempt": 2,
+        "status": "unavailable",
+        "provider": "mock",
+        "model": "mock-1",
+        "queue_wait_s": 0.0,
+        "duration_s": 0.297,
+        "cost_usd": null,
+        "cost_estimated": false,
+        "prompt_version": "drafts-v1-64bc08e7",
+        "partial_chars": 0,
+        "retryable": true
+      },
+      {
+        "ts": "2026-12-13T21:01:25.060+00:00",
+        "level": "WARNING",
+        "event": "llm.retry",
+        "request_id": "e67bc8997d6b",
+        "draft_id": "235e6865",
+        "attempt": 3,
+        "prompt_version": "drafts-v1-64bc08e7",
+        "pause_s": 0.7,
+        "after": "unavailable"
+      },
+      {
+        "ts": "2026-12-13T21:01:26.331+00:00",
+        "level": "INFO",
+        "event": "llm.attempt.end",
+        "request_id": "e67bc8997d6b",
+        "draft_id": "235e6865",
+        "attempt": 3,
+        "status": "ok",
+        "provider": "mock",
+        "model": "mock-1",
+        "queue_wait_s": 0.0,
+        "first_token_s": 1.828,
+        "duration_s": 0.578,
+        "cost_usd": 6.09e-05,
+        "cost_estimated": false,
+        "prompt_tokens": 237,
+        "completion_tokens": 93,
+        "prompt_version": "drafts-v1-64bc08e7"
+      },
+      {
+        "ts": "2026-12-13T21:01:26.337+00:00",
+        "level": "INFO",
+        "event": "llm.request",
+        "request_id": "e67bc8997d6b",
+        "draft_id": "235e6865",
+        "status": "ok",
+        "provider": "mock",
+        "model": "mock-1",
+        "first_token_s": 1.828,
+        "duration_s": 2.109,
+        "cost_usd": 6.09e-05,
+        "cost_estimated": false,
+        "cached": false,
+        "attempts": 3,
+        "prompt_version": "drafts-v1-64bc08e7"
+      },
+      {
+        "ts": "2026-12-13T21:01:26.338+00:00",
+        "level": "INFO",
+        "event": "draft.done",
+        "request_id": "e67bc8997d6b",
+        "draft_id": "235e6865",
+        "status": "done",
+        "provider": "mock",
+        "model": "mock-1",
+        "first_token_s": 1.828,
+        "duration_s": 2.109,
+        "cost_usd": 6.09e-05,
+        "cost_estimated": false,
+        "cached": false,
+        "attempts": 3
+      }
+    ]
+  },
+  "04": {
+    "unavailable": {
+      "done": 10,
+      "failed": 5,
+      "attempts": [
+        2,
+        1,
+        3,
+        1,
+        3,
+        1,
+        1,
+        1,
+        1,
+        1,
+        3,
+        3,
+        1,
+        3,
+        3
+      ]
+    },
+    "auth": {
+      "drafts": [
+        {
+          "draft_id": "115a29e3",
+          "request_id": "d01",
+          "status": "failed",
+          "attempts": 1,
+          "provider": "mock",
+          "cached": false,
+          "cost": 0.0,
+          "cost_estimated": false,
+          "error": {
+            "kind": "auth",
+            "message": "Немає доступу до моделі: перевірте ключ.",
+            "retryable": false,
+            "request_id": "de3edd155d3a"
+          },
+          "elapsed": {
+            "total": 0.297
+          },
+          "fallback": false
+        },
+        {
+          "draft_id": "0b2f7052",
+          "request_id": "d01",
+          "status": "failed",
+          "attempts": 1,
+          "provider": "mock",
+          "cached": false,
+          "cost": 0.0,
+          "cost_estimated": false,
+          "error": {
+            "kind": "auth",
+            "message": "Немає доступу до моделі: перевірте ключ.",
+            "retryable": false,
+            "request_id": "6ae157f0c795"
+          },
+          "elapsed": {
+            "total": 0.297
+          },
+          "fallback": false
+        },
+        {
+          "draft_id": "3a8e3027",
+          "request_id": "d01",
+          "status": "failed",
+          "attempts": 1,
+          "provider": "mock",
+          "cached": false,
+          "cost": 0.0,
+          "cost_estimated": false,
+          "error": {
+            "kind": "auth",
+            "message": "Немає доступу до моделі: перевірте ключ.",
+            "retryable": false,
+            "request_id": "2aacb87191f2"
+          },
+          "elapsed": {
+            "total": 0.297
+          },
+          "fallback": false
+        }
+      ],
+      "log": [
+        {
+          "ts": "2026-12-13T21:01:56.696+00:00",
+          "level": "WARNING",
+          "event": "llm.attempt.end",
+          "request_id": "de3edd155d3a",
+          "draft_id": "115a29e3",
+          "attempt": 1,
+          "status": "auth",
+          "provider": "mock",
+          "model": "mock-1",
+          "queue_wait_s": 0.0,
+          "duration_s": 0.297,
+          "cost_usd": null,
+          "cost_estimated": false,
+          "prompt_version": "drafts-v1-64bc08e7",
+          "partial_chars": 0,
+          "retryable": false
+        },
+        {
+          "ts": "2026-12-13T21:01:56.697+00:00",
+          "level": "ERROR",
+          "event": "draft.failed",
+          "request_id": "de3edd155d3a",
+          "draft_id": "115a29e3",
+          "kind": "auth",
+          "duration_s": 0.297,
+          "cost_usd": 0.0,
+          "cost_estimated": false,
+          "attempts": 1,
+          "retryable": false
+        },
+        {
+          "ts": "2026-12-13T21:01:57.138+00:00",
+          "level": "WARNING",
+          "event": "llm.attempt.end",
+          "request_id": "6ae157f0c795",
+          "draft_id": "0b2f7052",
+          "attempt": 1,
+          "status": "auth",
+          "provider": "mock",
+          "model": "mock-1",
+          "queue_wait_s": 0.0,
+          "duration_s": 0.297,
+          "cost_usd": null,
+          "cost_estimated": false,
+          "prompt_version": "drafts-v1-64bc08e7",
+          "partial_chars": 0,
+          "retryable": false
+        },
+        {
+          "ts": "2026-12-13T21:01:57.138+00:00",
+          "level": "ERROR",
+          "event": "draft.failed",
+          "request_id": "6ae157f0c795",
+          "draft_id": "0b2f7052",
+          "kind": "auth",
+          "duration_s": 0.297,
+          "cost_usd": 0.0,
+          "cost_estimated": false,
+          "attempts": 1,
+          "retryable": false
+        }
+      ]
+    }
+  },
+  "05": {
+    "slow": [
+      {
+        "first_token": 3.0,
+        "total": 3.282
+      },
+      {
+        "first_token": 3.016,
+        "total": 3.25
+      },
+      {
+        "first_token": 3.0,
+        "total": 3.281
+      }
+    ],
+    "fast": [
+      {
+        "first_token": 0.297,
+        "total": 0.687
+      },
+      {
+        "first_token": 0.313,
+        "total": 0.484
+      },
+      {
+        "first_token": 0.313,
+        "total": 0.563
+      },
+      {
+        "first_token": 0.297,
+        "total": 0.531
+      },
+      {
+        "first_token": 0.296,
+        "total": 0.593
+      },
+      {
+        "first_token": 0.312,
+        "total": 0.593
+      }
+    ]
+  },
+  "06": {
+    "replay": {
+      "cmd": "--orders 6 --concurrency 3 --fresh --seed 2",
+      "stdout": [
+        "",
+        "  # зверн.  чернетка  статус     пров.   спроб кеш          $  перший, с  разом, с",
+        "  1 d01     d091935a  done       mock        1       0.000066       0.30      0.80",
+        "  2 d01     c97edce2  done       mock        1       0.000066       0.89      1.28",
+        "  3 d05     9c612b3c  done       mock        1       0.000047       1.50      1.81",
+        "  4 d01     9cfe4bf4  done       mock        1       0.000066       1.19      1.53",
+        "  5 d03     ced9f329  done       mock        1       0.000061       1.83      2.29",
+        "  6 d07     fc1d9c74  done       mock        1       0.000055       0.75      1.04",
+        "замовлень 6; статуси {'done': 6}; з кешу 0; звертань до провайдера (сума спроб) 6; запасний варіант 0",
+        "токенів: вхід 1543, вихід 516; вартість разом 0.000361 $ (відома для 6 замовлень)",
+        "тривалість, с: медіана 1.28, p95 2.29; до першого фрагмента: медіана 0.89, p95 1.83",
+        "увесь прогін: 3.6 с"
+      ]
+    },
+    "attempts": [
+      {
+        "draft_id": "d091935a",
+        "queue_wait_s": 0.0,
+        "first_token_s": 0.297,
+        "duration_s": 0.578
+      },
+      {
+        "draft_id": "c97edce2",
+        "queue_wait_s": 0.593,
+        "first_token_s": 0.297,
+        "duration_s": 0.61
+      },
+      {
+        "draft_id": "9c612b3c",
+        "queue_wait_s": 1.188,
+        "first_token_s": 0.297,
+        "duration_s": 0.469
+      },
+      {
+        "draft_id": "9cfe4bf4",
+        "queue_wait_s": 0.875,
+        "first_token_s": 0.312,
+        "duration_s": 0.593
+      },
+      {
+        "draft_id": "fc1d9c74",
+        "queue_wait_s": 0.437,
+        "first_token_s": 0.297,
+        "duration_s": 0.532
+      },
+      {
+        "draft_id": "ced9f329",
+        "queue_wait_s": 1.5,
+        "first_token_s": 0.312,
+        "duration_s": 0.593
+      }
+    ]
+  },
+  "07-08": {
+    "nocache": {
+      "cmd": "--orders 20 --seed 1 --out eval/replay-nocache.json",
+      "stdout": [
+        " 14 d07     67d16a96  done       mock        1       0.000055       0.31      0.80",
+        " 15 d07     86949cfe  done       mock        1       0.000055       0.31      0.76",
+        " 16 d04     cc08eada  done       mock        1       0.000078       0.31      0.86",
+        " 17 d08     2534fd7b  done       mock        1       0.000061       0.31      0.77",
+        " 18 d06     f8b8fcf3  done       mock        1       0.000058       0.31      0.80",
+        " 19 d07     9c6de111  done       mock        1       0.000055       0.31      0.76",
+        " 20 d05     db2094c2  done       mock        1       0.000047       0.31      0.53",
+        "замовлень 20; статуси {'done': 20}; з кешу 0; звертань до провайдера (сума спроб) 20; запасний варіант 0",
+        "токенів: вхід 4854, вихід 1792; вартість разом 0.001202 $ (відома для 20 замовлень)",
+        "тривалість, с: медіана 0.78, p95 0.85; до першого фрагмента: медіана 0.31, p95 0.31",
+        "увесь прогін: 15.2 с",
+        "записано eval/replay-nocache.json"
+      ],
+      "stderr": []
+    },
+    "cache": {
+      "cmd": "--orders 20 --seed 1 --out eval/replay-cache.json",
+      "stdout": [
+        " 14 d07     1450cdb0  done       mock        0 так   0.000000       0.00      0.27",
+        " 15 d07     5dbbcc36  done       mock        0 так   0.000000       0.00      0.28",
+        " 16 d04     58c7debc  done       mock        0 так   0.000000       0.00      0.00",
+        " 17 d08     6db78806  done       mock        0 так   0.000000       0.00      0.26",
+        " 18 d06     769b6bff  done       mock        1       0.000058       0.31      0.78",
+        " 19 d07     43b90b30  done       mock        0 так   0.000000       0.00      0.26",
+        " 20 d05     ec6e5325  done       mock        0 так   0.000000       0.00      0.28",
+        "замовлень 20; статуси {'done': 20}; з кешу 12; звертань до провайдера (сума спроб) 8; запасний варіант 0",
+        "токенів: вхід 4854, вихід 1792; вартість разом 0.000481 $ (відома для 20 замовлень)",
+        "тривалість, с: медіана 0.28, p95 0.80; до першого фрагмента: медіана 0.00, p95 0.31",
+        "увесь прогін: 8.5 с",
+        "записано eval/replay-cache.json"
+      ],
+      "stderr": []
+    },
+    "cache_events": {
+      "miss": 8,
+      "bypass": 0,
+      "joined": 0,
+      "hit": 12
+    },
+    "usage": {
+      "hits": 12,
+      "misses": 8,
+      "bypassed": 0,
+      "joined": 0,
+      "stored": 8,
+      "entries": 8,
+      "enabled": true
+    },
+    "compare": {
+      "cmd": "--compare eval/replay-nocache.json eval/replay-cache.json",
+      "stdout": [
+        "                    eval/replay-nocache.json    eval/replay-cache.json",
+        "orders                                    20                        20",
+        "cached_hits                                0                        12",
+        "provider_attempts                         20                         8",
+        "fallbacks                                  0                         0",
+        "tokens_in                               4854                      4854",
+        "tokens_out                              1792                      1792",
+        "cost_total                          0.001202                  0.000481",
+        "wall_p50                                0.78                      0.28",
+        "wall_p95                                0.85                      0.80",
+        "first_token_p50                         0.31                      0.00",
+        "first_token_p95                         0.31                      0.31"
+      ],
+      "stderr": []
+    }
+  },
+  "09": {
+    "drafts": [
+      {
+        "draft_id": "fea6d3ee",
+        "request_id": "d05",
+        "status": "done",
+        "attempts": 1,
+        "provider": "mock",
+        "cached": false,
+        "cost": 4.66e-05,
+        "cost_estimated": false,
+        "error": null,
+        "elapsed": {
+          "first_token": 1.5,
+          "total": 1.687
+        },
+        "fallback": false
+      },
+      {
+        "draft_id": "9a646d5c",
+        "request_id": "d05",
+        "status": "done",
+        "attempts": 0,
+        "provider": "mock",
+        "cached": true,
+        "cost": 0.0,
+        "cost_estimated": false,
+        "error": null,
+        "elapsed": {
+          "first_token": 1.687,
+          "total": 1.687
+        },
+        "fallback": false
+      },
+      {
+        "draft_id": "dcaf877d",
+        "request_id": "d05",
+        "status": "done",
+        "attempts": 0,
+        "provider": "mock",
+        "cached": true,
+        "cost": 0.0,
+        "cost_estimated": false,
+        "error": null,
+        "elapsed": {
+          "first_token": 1.687,
+          "total": 1.687
+        },
+        "fallback": false
+      },
+      {
+        "draft_id": "8f783e9b",
+        "request_id": "d05",
+        "status": "done",
+        "attempts": 0,
+        "provider": "mock",
+        "cached": true,
+        "cost": 0.0,
+        "cost_estimated": false,
+        "error": null,
+        "elapsed": {
+          "first_token": 1.687,
+          "total": 1.687
+        },
+        "fallback": false
+      },
+      {
+        "draft_id": "601fea78",
+        "request_id": "d05",
+        "status": "done",
+        "attempts": 0,
+        "provider": "mock",
+        "cached": true,
+        "cost": 0.0,
+        "cost_estimated": false,
+        "error": null,
+        "elapsed": {
+          "first_token": 1.687,
+          "total": 1.687
+        },
+        "fallback": false
+      }
+    ],
+    "provider_attempts": 1,
+    "cache": [
+      {
+        "ts": "2026-12-13T21:02:37.118+00:00",
+        "level": "INFO",
+        "event": "llm.cache",
+        "request_id": "921232cc9726",
+        "draft_id": "fea6d3ee",
+        "cache": "miss",
+        "prompt_version": "drafts-v1-64bc08e7"
+      },
+      {
+        "ts": "2026-12-13T21:02:38.802+00:00",
+        "level": "INFO",
+        "event": "llm.cache",
+        "request_id": "7a3669bf2036",
+        "draft_id": "dcaf877d",
+        "cache": "joined",
+        "prompt_version": "drafts-v1-64bc08e7"
+      },
+      {
+        "ts": "2026-12-13T21:02:38.802+00:00",
+        "level": "INFO",
+        "event": "llm.cache",
+        "request_id": "c4bc509210fc",
+        "draft_id": "601fea78",
+        "cache": "joined",
+        "prompt_version": "drafts-v1-64bc08e7"
+      },
+      {
+        "ts": "2026-12-13T21:02:38.802+00:00",
+        "level": "INFO",
+        "event": "llm.cache",
+        "request_id": "b19996bffb17",
+        "draft_id": "9a646d5c",
+        "cache": "joined",
+        "prompt_version": "drafts-v1-64bc08e7"
+      },
+      {
+        "ts": "2026-12-13T21:02:38.802+00:00",
+        "level": "INFO",
+        "event": "llm.cache",
+        "request_id": "6f0f7d75befd",
+        "draft_id": "8f783e9b",
+        "cache": "joined",
+        "prompt_version": "drafts-v1-64bc08e7"
+      }
+    ]
+  },
+  "10": {
+    "first": {
+      "draft_id": "5928cb94",
+      "request_id": "d06",
+      "status": "done",
+      "attempts": 1,
+      "provider": "mock",
+      "cached": false,
+      "cost": 5.78e-05,
+      "cost_estimated": false,
+      "error": null,
+      "elapsed": {
+        "first_token": 0.312,
+        "total": 0.562
+      },
+      "fallback": false
+    },
+    "fresh": {
+      "draft_id": "45e79eda",
+      "request_id": "d06",
+      "status": "done",
+      "attempts": 1,
+      "provider": "mock",
+      "cached": false,
+      "cost": 5.78e-05,
+      "cost_estimated": false,
+      "error": null,
+      "elapsed": {
+        "first_token": 0.312,
+        "total": 0.562
+      },
+      "fallback": false
+    },
+    "plain_after_fresh": {
+      "draft_id": "7131378b",
+      "request_id": "d06",
+      "status": "done",
+      "attempts": 0,
+      "provider": "mock",
+      "cached": true,
+      "cost": 0.0,
+      "cost_estimated": false,
+      "error": null,
+      "elapsed": {
+        "first_token": 0.0,
+        "total": 0.0
+      },
+      "fallback": false
+    }
+  },
+  "11": {
+    "before": [
+      "drafts-v1-64bc08e7",
+      {
+        "draft_id": "ba80af0e",
+        "request_id": "d07",
+        "status": "done",
+        "attempts": 1,
+        "provider": "mock",
+        "cached": false,
+        "cost": 5.46e-05,
+        "cost_estimated": false,
+        "error": null,
+        "elapsed": {
+          "first_token": 0.297,
+          "total": 0.531
+        },
+        "fallback": false
+      }
+    ],
+    "after": [
+      "drafts-v1-3a783a2f",
+      {
+        "draft_id": "c4ac1f84",
+        "request_id": "d07",
+        "status": "done",
+        "attempts": 1,
+        "provider": "mock",
+        "cached": false,
+        "cost": 5.48e-05,
+        "cost_estimated": false,
+        "error": null,
+        "elapsed": {
+          "first_token": 0.296,
+          "total": 0.546
+        },
+        "fallback": false
+      }
+    ],
+    "log": [
+      {
+        "ts": "2026-12-14T12:41:16.492+00:00",
+        "level": "INFO",
+        "event": "llm.cache",
+        "request_id": "78b2208fc688",
+        "draft_id": "c4ac1f84",
+        "cache": "miss",
+        "prompt_version": "drafts-v1-3a783a2f"
+      },
+      {
+        "ts": "2026-12-14T12:41:16.494+00:00",
+        "level": "INFO",
+        "event": "llm.attempt.start",
+        "request_id": "78b2208fc688",
+        "draft_id": "c4ac1f84",
+        "attempt": 1,
+        "provider": "mock",
+        "model": "mock-1",
+        "queue_wait_s": 0.0,
+        "prompt_version": "drafts-v1-3a783a2f"
+      }
+    ]
+  },
+  "12": {
+    "first": {
+      "draft_id": "f9a52f5f",
+      "request_id": "d08",
+      "status": "done",
+      "attempts": 1,
+      "provider": "mock",
+      "cached": false,
+      "cost": 6.08e-05,
+      "cost_estimated": false,
+      "error": null,
+      "elapsed": {
+        "first_token": 0.36,
+        "total": 0.985
+      },
+      "fallback": false
+    },
+    "after_2s": {
+      "draft_id": "c43200ab",
+      "request_id": "d08",
+      "status": "done",
+      "attempts": 0,
+      "provider": "mock",
+      "cached": true,
+      "cost": 0.0,
+      "cost_estimated": false,
+      "error": null,
+      "elapsed": {
+        "first_token": 0.0,
+        "total": 0.015
+      },
+      "fallback": false
+    },
+    "after_22s": {
+      "draft_id": "965169cb",
+      "request_id": "d08",
+      "status": "done",
+      "attempts": 1,
+      "provider": "mock",
+      "cached": false,
+      "cost": 6.08e-05,
+      "cost_estimated": false,
+      "error": null,
+      "elapsed": {
+        "first_token": 0.297,
+        "total": 0.594
+      },
+      "fallback": false
+    }
+  },
+  "13-15": {
+    "refused": {
+      "draft_id": "1db96b27",
+      "request_id": "d08",
+      "status": "failed",
+      "attempts": 0,
+      "provider": null,
+      "cached": false,
+      "cost": 0.0,
+      "cost_estimated": false,
+      "error": {
+        "kind": "budget",
+        "message": "Денний ліміт витрат вичерпано (0.0004 $ з 0.00 $). Він відновиться 2026-12-14 00:00; до того чернетку можна написати вручну.",
+        "retryable": false,
+        "request_id": "d8f92cf310ec"
+      },
+      "elapsed": {
+        "total": 0.0
+      },
+      "fallback": false
+    },
+    "steps": [
+      {
+        "draft": "done",
+        "cost": 6.62e-05,
+        "spent": 6.6e-05,
+        "warning": false,
+        "exceeded": false
+      },
+      {
+        "draft": "done",
+        "cost": 5.59e-05,
+        "spent": 0.000122,
+        "warning": false,
+        "exceeded": false
+      },
+      {
+        "draft": "done",
+        "cost": 6.09e-05,
+        "spent": 0.000183,
+        "warning": false,
+        "exceeded": false
+      },
+      {
+        "draft": "done",
+        "cost": 7.78e-05,
+        "spent": 0.000261,
+        "warning": false,
+        "exceeded": false
+      },
+      {
+        "draft": "done",
+        "cost": 4.66e-05,
+        "spent": 0.000307,
+        "warning": false,
+        "exceeded": false
+      },
+      {
+        "draft": "done",
+        "cost": 5.78e-05,
+        "spent": 0.000365,
+        "warning": true,
+        "exceeded": false
+      },
+      {
+        "draft": "done",
+        "cost": 5.46e-05,
+        "spent": 0.00042,
+        "warning": true,
+        "exceeded": true
+      },
+      {
+        "draft": "failed",
+        "cost": 0.0,
+        "spent": 0.00042,
+        "warning": true,
+        "exceeded": true
+      }
+    ],
+    "log": [
+      {
+        "ts": "2026-12-13T21:03:16.258+00:00",
+        "level": "WARNING",
+        "event": "budget.warning",
+        "request_id": "6037e0eacf4e",
+        "spent_usd": 0.0003652
+      },
+      {
+        "ts": "2026-12-13T21:03:16.875+00:00",
+        "level": "ERROR",
+        "event": "budget.exceeded",
+        "request_id": "feb3cc15e3cb",
+        "spent_usd": 0.0004198
+      },
+      {
+        "ts": "2026-12-13T21:03:16.965+00:00",
+        "level": "ERROR",
+        "event": "llm.budget_refused",
+        "request_id": "d8f92cf310ec",
+        "draft_id": "1db96b27",
+        "spent_usd": 0.0004198,
+        "prompt_version": "drafts-v1-64bc08e7"
+      }
+    ],
+    "cache_hit_when_exceeded": {
+      "draft_id": "375d6935",
+      "request_id": "d01",
+      "status": "done",
+      "attempts": 0,
+      "provider": "mock",
+      "cached": true,
+      "cost": 0.0,
+      "cost_estimated": false,
+      "error": null,
+      "elapsed": {
+        "first_token": 0.0,
+        "total": 0.0
+      },
+      "fallback": false
+    },
+    "http_status_create": 202,
+    "after_restart": {
+      "usage": {
+        "day": "2026-12-13",
+        "spent": 0.00042,
+        "limit": 0.0004,
+        "remaining": 0.0,
+        "calls": 7,
+        "warning": true,
+        "exceeded": true,
+        "resets_at": "2026-12-14T00:00:00+01:00"
+      },
+      "draft": {
+        "draft_id": "88d1e9bb",
+        "request_id": "d03",
+        "status": "failed",
+        "attempts": 0,
+        "provider": null,
+        "cached": false,
+        "cost": 0.0,
+        "cost_estimated": false,
+        "error": {
+          "kind": "budget",
+          "message": "Денний ліміт витрат вичерпано (0.0004 $ з 0.00 $). Він відновиться 2026-12-14 00:00; до того чернетку можна написати вручну.",
+          "retryable": false,
+          "request_id": "5aaa0db10a38"
+        },
+        "elapsed": {
+          "total": 0.015
+        },
+        "fallback": false
+      }
+    }
+  },
+  "16": {
+    "cost_one": 6.62e-05,
+    "remainder_before": 9.93e-05,
+    "replay": {
+      "cmd": "--orders 2 --concurrency 2 --fresh --seed 5",
+      "stdout": [
+        "послідовність (2, seed 5): d05 d01",
+        "",
+        "  # зверн.  чернетка  статус     пров.   спроб кеш          $  перший, с  разом, с",
+        "  1 d05     1807168d  done       mock        1       0.000047       1.00      1.33",
+        "  2 d01     cd3895ec  done       mock        1       0.000066       1.00      1.33",
+        "замовлень 2; статуси {'done': 2}; з кешу 0; звертань до провайдера (сума спроб) 2; запасний варіант 0",
+        "токенів: вхід 504, вихід 156; вартість разом 0.000113 $ (відома для 2 замовлень)",
+        "тривалість, с: медіана 1.33, p95 1.33; до першого фрагмента: медіана 1.00, p95 1.00",
+        "увесь прогін: 1.3 с"
+      ],
+      "stderr": []
+    },
+    "usage_after": {
+      "day": "2026-12-14",
+      "spent": 0.001014,
+      "limit": 0.001,
+      "remaining": 0.0,
+      "calls": 3,
+      "warning": true,
+      "exceeded": true,
+      "resets_at": "2026-12-15T00:00:00+01:00"
+    }
+  },
+  "18": {
+    "mid_stream": {
+      "draft_id": "f3d7e88f",
+      "request_id": "d04",
+      "status": "failed",
+      "attempts": 1,
+      "provider": "mock",
+      "cached": false,
+      "cost": 5.4e-05,
+      "cost_estimated": true,
+      "error": {
+        "kind": "unavailable",
+        "message": "Зʼєднання з моделлю обірвалося посеред відповіді.",
+        "retryable": true,
+        "request_id": "d03a5d338cac"
+      },
+      "elapsed": {
+        "first_token": 0.297,
+        "total": 0.406
+      },
+      "fallback": false
+    },
+    "mid_stream_log": [
+      {
+        "ts": "2026-12-14T12:41:03.213+00:00",
+        "level": "WARNING",
+        "event": "llm.attempt.end",
+        "request_id": "d03a5d338cac",
+        "draft_id": "f3d7e88f",
+        "attempt": 1,
+        "status": "unavailable",
+        "provider": "mock",
+        "model": "mock-1",
+        "queue_wait_s": 0.0,
+        "duration_s": 0.406,
+        "cost_usd": 5.4e-05,
+        "cost_estimated": true,
+        "prompt_version": "drafts-v1-64bc08e7",
+        "partial_chars": 124,
+        "retryable": true
+      },
+      {
+        "ts": "2026-12-14T12:41:03.214+00:00",
+        "level": "ERROR",
+        "event": "llm.request",
+        "request_id": "d03a5d338cac",
+        "draft_id": "f3d7e88f",
+        "status": "unavailable",
+        "first_token_s": 0.297,
+        "duration_s": 0.406,
+        "cost_usd": 5.4e-05,
+        "cost_estimated": true,
+        "cached": false,
+        "attempts": 1,
+        "prompt_version": "drafts-v1-64bc08e7"
+      }
+    ],
+    "cancelled": {
+      "draft_id": "86348ed8",
+      "request_id": "d05",
+      "status": "cancelled",
+      "attempts": 1,
+      "provider": "mock",
+      "cached": false,
+      "cost": 5.98e-05,
+      "cost_estimated": true,
+      "error": null,
+      "elapsed": {
+        "first_token": 0.219,
+        "total": 1.844
+      },
+      "fallback": false
+    },
+    "cancel_log": [
+      {
+        "ts": "2026-12-14T12:41:06.768+00:00",
+        "level": "INFO",
+        "event": "llm.attempt.end",
+        "request_id": "99d10ac1205f",
+        "draft_id": "86348ed8",
+        "attempt": 1,
+        "status": "cancelled",
+        "provider": "mock",
+        "model": "mock-1",
+        "queue_wait_s": 0.0,
+        "duration_s": 1.828,
+        "cost_usd": 5.98e-05,
+        "cost_estimated": true,
+        "prompt_version": "drafts-v1-64bc08e7",
+        "partial_chars": 235,
+        "retryable": false
+      },
+      {
+        "ts": "2026-12-14T12:41:06.768+00:00",
+        "level": "INFO",
+        "event": "draft.cancelled",
+        "request_id": "99d10ac1205f",
+        "draft_id": "86348ed8",
+        "duration_s": 1.844,
+        "cost_usd": 5.98e-05,
+        "cost_estimated": true,
+        "attempts": 1
+      }
+    ],
+    "budget": {
+      "day": "2026-12-14",
+      "spent": 0.000277,
+      "limit": 1.0,
+      "remaining": 0.999723,
+      "calls": 5,
+      "warning": false,
+      "exceeded": false,
+      "resets_at": "2026-12-15T00:00:00+01:00"
+    }
+  },
+  "17": {
+    "replay": {
+      "cmd": "--orders 10 --fresh --seed 3",
+      "stdout": [
+        "  3 d03     415e89a0  done       openai      1       0.000083       1.81      2.38",
+        "  4 d02     8082e423  done       openai      1       0.000072       1.62      2.39",
+        "  5 d08     bc1cbc61  done       openai      1       0.000093       4.38      5.55",
+        "  6 d03     53290dcd  done       openai      1       0.000090       1.14      2.17",
+        "  7 d03     f9fb3cdf  done       openai      1       0.000084       1.67      2.40",
+        "  8 d03     c8f247fe  done       openai      1       0.000088       3.16      4.97",
+        "  9 d03     bb66418c  done       openai      1       0.000084       0.80      4.01",
+        " 10 d04     6b86e63e  done       openai      1       0.000105       0.73      1.65",
+        "замовлень 10; статуси {'failed': 1, 'done': 9}; з кешу 0; звертань до провайдера (сума спроб) 12; запасний варіант 0",
+        "токенів: вхід 3236, вихід 1165; вартість разом 0.001009 $ (відома для 10 замовлень)",
+        "тривалість, с: медіана 2.40, p95 40.14; до першого фрагмента: медіана 1.67, p95 37.09",
+        "увесь прогін: 76.5 с"
+      ],
+      "stderr": []
+    },
+    "attempts": [
+      {
+        "ts": "2026-12-14T12:39:59.721+00:00",
+        "level": "WARNING",
+        "event": "llm.attempt.end",
+        "request_id": "14b45996cb66",
+        "draft_id": "f1f91941",
+        "attempt": 1,
+        "status": "timeout",
+        "provider": "openai",
+        "model": "gemini-3.1-flash-lite",
+        "queue_wait_s": 0.0,
+        "duration_s": 13.859,
+        "cost_usd": 6.48e-05,
+        "cost_estimated": true,
+        "prompt_version": "drafts-v1-64bc08e7",
+        "partial_chars": 205,
+        "retryable": true
+      },
+      {
+        "ts": "2026-12-14T12:40:15.211+00:00",
+        "level": "WARNING",
+        "event": "llm.attempt.end",
+        "request_id": "14b45996cb66",
+        "draft_id": "f1f91941",
+        "attempt": 2,
+        "status": "timeout",
+        "provider": "openai",
+        "model": "gemini-3.1-flash-lite",
+        "queue_wait_s": 0.0,
+        "duration_s": 15.031,
+        "cost_usd": 8.84e-05,
+        "cost_estimated": true,
+        "prompt_version": "drafts-v1-64bc08e7",
+        "partial_chars": 383,
+        "retryable": true
+      },
+      {
+        "ts": "2026-12-14T12:40:24.822+00:00",
+        "level": "WARNING",
+        "event": "llm.attempt.end",
+        "request_id": "14b45996cb66",
+        "draft_id": "f1f91941",
+        "attempt": 3,
+        "status": "timeout",
+        "provider": "openai",
+        "model": "gemini-3.1-flash-lite",
+        "queue_wait_s": 0.0,
+        "duration_s": 8.391,
+        "cost_usd": 6.64e-05,
+        "cost_estimated": true,
+        "prompt_version": "drafts-v1-64bc08e7",
+        "partial_chars": 217,
+        "retryable": true
+      },
+      {
+        "ts": "2026-12-14T12:40:35.639+00:00",
+        "level": "INFO",
+        "event": "llm.attempt.end",
+        "request_id": "2a3742b121d4",
+        "draft_id": "8b474379",
+        "attempt": 1,
+        "status": "ok",
+        "provider": "openai",
+        "model": "gemini-3.1-flash-lite",
+        "queue_wait_s": 0.0,
+        "first_token_s": 6.484,
+        "duration_s": 10.453,
+        "cost_usd": 9.01e-05,
+        "cost_estimated": false,
+        "prompt_tokens": 357,
+        "completion_tokens": 136,
+        "prompt_version": "drafts-v1-64bc08e7"
+      },
+      {
+        "ts": "2026-12-14T12:40:38.020+00:00",
+        "level": "INFO",
+        "event": "llm.attempt.end",
+        "request_id": "9b5f8990a251",
+        "draft_id": "415e89a0",
+        "attempt": 1,
+        "status": "ok",
+        "provider": "openai",
+        "model": "gemini-3.1-flash-lite",
+        "queue_wait_s": 0.0,
+        "first_token_s": 1.578,
+        "duration_s": 2.0,
+        "cost_usd": 8.29e-05,
+        "cost_estimated": false,
+        "prompt_tokens": 357,
+        "completion_tokens": 118,
+        "prompt_version": "drafts-v1-64bc08e7"
+      },
+      {
+        "ts": "2026-12-14T12:40:40.418+00:00",
+        "level": "INFO",
+        "event": "llm.attempt.end",
+        "request_id": "ca290d8bfde5",
+        "draft_id": "8082e423",
+        "attempt": 1,
+        "status": "ok",
+        "provider": "openai",
+        "model": "gemini-3.1-flash-lite",
+        "queue_wait_s": 0.0,
+        "first_token_s": 1.39,
+        "duration_s": 2.015,
+        "cost_usd": 7.21e-05,
+        "cost_estimated": false,
+        "prompt_tokens": 337,
+        "completion_tokens": 96,
+        "prompt_version": "drafts-v1-64bc08e7"
+      },
+      {
+        "ts": "2026-12-14T12:40:46.079+00:00",
+        "level": "INFO",
+        "event": "llm.attempt.end",
+        "request_id": "411f43c27287",
+        "draft_id": "bc1cbc61",
+        "attempt": 1,
+        "status": "ok",
+        "provider": "openai",
+        "model": "gemini-3.1-flash-lite",
+        "queue_wait_s": 0.0,
+        "first_token_s": 4.141,
+        "duration_s": 5.266,
+        "cost_usd": 9.28e-05,
+        "cost_estimated": false,
+        "prompt_tokens": 340,
+        "completion_tokens": 147,
+        "prompt_version": "drafts-v1-64bc08e7"
+      },
+      {
+        "ts": "2026-12-14T12:40:48.259+00:00",
+        "level": "INFO",
+        "event": "llm.attempt.end",
+        "request_id": "dbe2f01d9220",
+        "draft_id": "53290dcd",
+        "attempt": 1,
+        "status": "ok",
+        "provider": "openai",
+        "model": "gemini-3.1-flash-lite",
+        "queue_wait_s": 0.0,
+        "first_token_s": 0.891,
+        "duration_s": 1.906,
+        "cost_usd": 9.01e-05,
+        "cost_estimated": false,
+        "prompt_tokens": 357,
+        "completion_tokens": 136,
+        "prompt_version": "drafts-v1-64bc08e7"
+      },
+      {
+        "ts": "2026-12-14T12:40:50.467+00:00",
+        "level": "INFO",
+        "event": "llm.attempt.end",
+        "request_id": "ab2034e34bdc",
+        "draft_id": "f9fb3cdf",
+        "attempt": 1,
+        "status": "ok",
+        "provider": "openai",
+        "model": "gemini-3.1-flash-lite",
+        "queue_wait_s": 0.0,
+        "first_token_s": 1.422,
+        "duration_s": 1.937,
+        "cost_usd": 8.45e-05,
+        "cost_estimated": false,
+        "prompt_tokens": 357,
+        "completion_tokens": 122,
+        "prompt_version": "drafts-v1-64bc08e7"
+      },
+      {
+        "ts": "2026-12-14T12:40:55.473+00:00",
+        "level": "INFO",
+        "event": "llm.attempt.end",
+        "request_id": "9699030c82af",
+        "draft_id": "c8f247fe",
+        "attempt": 1,
+        "status": "ok",
+        "provider": "openai",
+        "model": "gemini-3.1-flash-lite",
+        "queue_wait_s": 0.0,
+        "first_token_s": 2.922,
+        "duration_s": 4.578,
+        "cost_usd": 8.81e-05,
+        "cost_estimated": false,
+        "prompt_tokens": 357,
+        "completion_tokens": 131,
+        "prompt_version": "drafts-v1-64bc08e7"
+      },
+      {
+        "ts": "2026-12-14T12:40:59.627+00:00",
+        "level": "INFO",
+        "event": "llm.attempt.end",
+        "request_id": "78fa05ac593f",
+        "draft_id": "bb66418c",
+        "attempt": 1,
+        "status": "ok",
+        "provider": "openai",
+        "model": "gemini-3.1-flash-lite",
+        "queue_wait_s": 0.0,
+        "first_token_s": 0.562,
+        "duration_s": 3.75,
+        "cost_usd": 8.45e-05,
+        "cost_estimated": false,
+        "prompt_tokens": 357,
+        "completion_tokens": 122,
+        "prompt_version": "drafts-v1-64bc08e7"
+      },
+      {
+        "ts": "2026-12-14T12:41:01.139+00:00",
+        "level": "INFO",
+        "event": "llm.attempt.end",
+        "request_id": "2205d1a2ee31",
+        "draft_id": "6b86e63e",
+        "attempt": 1,
+        "status": "ok",
+        "provider": "openai",
+        "model": "gemini-3.1-flash-lite",
+        "queue_wait_s": 0.0,
+        "first_token_s": 0.5,
+        "duration_s": 1.234,
+        "cost_usd": 0.0001045,
+        "cost_estimated": false,
+        "prompt_tokens": 417,
+        "completion_tokens": 157,
+        "prompt_version": "drafts-v1-64bc08e7"
+      }
+    ]
+  }
+}
