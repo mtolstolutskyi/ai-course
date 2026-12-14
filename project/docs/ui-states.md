@@ -49,6 +49,8 @@
 | Задачу оновлено після правки | [06-updated.png](screens/06-updated.png) |
 | Контрольована помилка (`rate_limit`) | [07-error.png](screens/07-error.png) |
 | Даних не вистачає | [08-insufficient.png](screens/08-insufficient.png) |
+| Запасна модель (ПР18) | [09-fallback.png](screens/09-fallback.png) |
+| Немає з'єднання (ПР18) | [10-connection.png](screens/10-connection.png) |
 
 Текст `<img src=x onerror=alert(1)>` в оголошенні показується як звичайний текст: на сторінці не з'являється
 жодного елемента `img` (перевірено в браузері й тестом `test_full_path.py`).
