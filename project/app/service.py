@@ -49,7 +49,9 @@ class Service:
     def ui_config(self, owner: str) -> UiConfig:
         from typing import get_args
         from .models import Deliverable, Missing
-        return UiConfig(text_min=TEXT_MIN, text_max=TEXT_MAX, max_tasks=MAX_TASKS,
+        today = datetime.date.today()
+        return UiConfig(text_min=TEXT_MIN, text_max=TEXT_MAX, max_tasks=MAX_TASKS, posted_max=today,
+                        posted_min=today - datetime.timedelta(days=366),
                         subjects=[Subject(**s) for s in self.store.subjects(owner)],
                         deliverables=list(get_args(Deliverable)), missing=list(get_args(Missing)),
                         mode=self.settings.mode)
@@ -177,7 +179,7 @@ class Service:
         if body.replace_task_id and self.store.get_task(owner, body.replace_task_id) is None:
             raise AppError("not_found", "Задачу для оновлення не знайдено.")
         card = analysis.result.tasks[body.card]
-        final = apply_edits(card, body.edits)
+        final = apply_edits(card, body.edits, analysis.posted)
         task = {"subject": analysis.subject, "title": final.title, "work_numbers": final.work_numbers,
                 "deadline_date": final.deadline_date.isoformat() if final.deadline_date else None,
                 "deliverables": final.deliverables, "requirements": final.requirements,
@@ -212,13 +214,27 @@ class Service:
         return self._task(row)
 
 
-def apply_edits(card: TaskCard, edits: CardEdits) -> TaskCard:
+def apply_edits(card: TaskCard, edits: CardEdits, posted: datetime.date) -> TaskCard:
     changes = edits.model_dump(exclude_none=True)
     if not changes:
         return card
+    if "title" in changes:
+        changes["title"] = changes["title"].strip()
+        if not changes["title"]:
+            raise AppError("validation", fields=[{"field": "title", "message": "Назва не може бути порожньою."}])
+    deadline = changes.get("deadline_date")
+    if deadline and not (posted <= deadline <= posted + datetime.timedelta(days=orchestration.FAR_DAYS)):
+        raise AppError("validation", fields=[{"field": "deadline_date", "message":
+                                              "Термін має бути між датою публікації і півроком після неї."}])
+    if any(orchestration.FORBIDDEN.search(r) or len(r) > 160 for r in changes.get("requirements", [])):
+        raise AppError("validation", fields=[{"field": "requirements", "message": "Неприпустима вимога."}])
     if "deadline_date" in changes:
         changes["days_left"] = dates.days_left(changes["deadline_date"])
-    return TaskCard(**{**card.model_dump(), **changes})
+    merged = {**card.model_dump(), **changes}
+    merged["missing"] = [m for m, absent in (("deadline", merged["deadline_date"] is None),
+                                             ("deliverable", not merged["deliverables"]),
+                                             ("work_number", not merged["work_numbers"])) if absent]
+    return TaskCard(**merged)
 
 
 def digest(text: str) -> str:

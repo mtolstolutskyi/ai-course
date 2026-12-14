@@ -161,6 +161,8 @@ class Subject(BaseModel):
 class UiConfig(BaseModel):
     text_min: int
     text_max: int
+    posted_min: datetime.date
+    posted_max: datetime.date
     max_tasks: int
     subjects: list[Subject]
     deliverables: list[str]
