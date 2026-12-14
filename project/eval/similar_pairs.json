@@ -1,0 +1,28 @@
+{
+  "stored": [
+    {"id": "s1", "subject": "ai", "title": "ПР5", "work_numbers": [5], "requirements": ["посилання на репозиторій у коментарі"]},
+    {"id": "s2", "subject": "ai", "title": "ПР6", "work_numbers": [6], "requirements": ["посилання на репозиторій у коментарі"]},
+    {"id": "s3", "subject": "db", "title": "Практична робота 7 «Нормалізація таблиць»", "work_numbers": [7], "requirements": ["звіт docx у Classroom"]},
+    {"id": "s4", "subject": "net", "title": "Лабораторна 4", "work_numbers": [4], "requirements": ["скрін топології", "файл .pkt"]},
+    {"id": "s5", "subject": "course", "title": "Технічне завдання курсового проєкту", "work_numbers": [], "requirements": ["1-2 сторінки, pdf", "надіслати на пошту"]},
+    {"id": "s6", "subject": "os", "title": "Практична 10 «Процеси в Linux»", "work_numbers": [10], "requirements": ["звіт зі скріншотами терміналу"]},
+    {"id": "s7", "subject": "web", "title": "Практична 3", "work_numbers": [3], "requirements": ["звіт"]},
+    {"id": "s8", "subject": "nm", "title": "Лабораторна 2 «Метод Ньютона»", "work_numbers": [2], "requirements": ["код і звіт"]},
+    {"id": "s9", "subject": "iot", "title": "ПР8 «Датчик температури»", "work_numbers": [8], "requirements": ["відео з демонстрацією"]},
+    {"id": "s10", "subject": "ai", "title": "ПР12 Оцінювання AI-функції", "work_numbers": [12], "requirements": ["прогін набору прикладів"]}
+  ],
+  "queries": [
+    {"id": "q1", "kind": "same_numbers", "subject": "db", "title": "ПР7 нормалізація", "work_numbers": [7], "requirements": [], "expect": "s3"},
+    {"id": "q2", "kind": "same_numbers", "subject": "net", "title": "лаба 4 Packet Tracer", "work_numbers": [4], "requirements": ["файл pkt"], "expect": "s4"},
+    {"id": "q3", "kind": "no_numbers", "subject": "course", "title": "ТЗ до курсової", "work_numbers": [], "requirements": ["на пошту"], "expect": "s5"},
+    {"id": "q4", "kind": "same_numbers", "subject": "os", "title": "Практична робота 10", "work_numbers": [10], "requirements": [], "expect": "s6"},
+    {"id": "q5", "kind": "no_numbers", "subject": "nm", "title": "Метод Ньютона, лабораторна", "work_numbers": [], "requirements": [], "expect": "s8"},
+    {"id": "q6", "kind": "no_numbers", "subject": "iot", "title": "Відео з датчиком температури", "work_numbers": [], "requirements": [], "expect": "s9"},
+    {"id": "q7", "kind": "same_numbers", "subject": "ai", "title": "ПР12", "work_numbers": [12], "requirements": [], "expect": "s10"},
+    {"id": "q8", "kind": "should_not_match", "subject": "web", "title": "Практична 5 «Форми»", "work_numbers": [5], "requirements": ["звіт"], "expect": null},
+    {"id": "q9", "kind": "should_not_match", "subject": "db", "title": "Тест з SQL", "work_numbers": [], "requirements": ["у Moodle"], "expect": null},
+    {"id": "q10", "kind": "should_not_match", "subject": "course", "title": "Презентація до захисту курсового", "work_numbers": [], "requirements": ["10 слайдів"], "expect": null},
+    {"id": "q11", "kind": "no_numbers", "subject": "os", "title": "Процеси Linux, звіт", "work_numbers": [], "requirements": ["скріншоти терміналу"], "expect": "s6"},
+    {"id": "q12", "kind": "should_not_match", "subject": "ai", "title": "ПР9 workflow", "work_numbers": [9], "requirements": ["посилання на репозиторій у коментарі"], "expect": null}
+  ]
+}

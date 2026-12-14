@@ -1,0 +1,554 @@
+{
+ "created": "2026-12-14T21:59:07",
+ "results": [
+  {
+   "embedder": "lexical:trigram-hash-256",
+   "threshold": 0.55,
+   "semantic_hit1": 1.0,
+   "semantic_hit3": 1.0,
+   "combined_hit1": 1.0,
+   "combined_false_match": 0.75,
+   "rows": [
+    {
+     "id": "q1",
+     "kind": "same_numbers",
+     "expect": "s3",
+     "semantic_top3": [
+      [
+       "s3",
+       0.751
+      ],
+      [
+       "s7",
+       0.38
+      ],
+      [
+       "s10",
+       0.34
+      ]
+     ],
+     "combined": [
+      "s3"
+     ]
+    },
+    {
+     "id": "q2",
+     "kind": "same_numbers",
+     "expect": "s4",
+     "semantic_top3": [
+      [
+       "s4",
+       0.771
+      ],
+      [
+       "s2",
+       0.345
+      ],
+      [
+       "s1",
+       0.334
+      ]
+     ],
+     "combined": [
+      "s4"
+     ]
+    },
+    {
+     "id": "q3",
+     "kind": "no_numbers",
+     "expect": "s5",
+     "semantic_top3": [
+      [
+       "s5",
+       0.734
+      ],
+      [
+       "s10",
+       0.224
+      ],
+      [
+       "s6",
+       0.218
+      ]
+     ],
+     "combined": [
+      "s5"
+     ]
+    },
+    {
+     "id": "q4",
+     "kind": "same_numbers",
+     "expect": "s6",
+     "semantic_top3": [
+      [
+       "s6",
+       0.696
+      ],
+      [
+       "s3",
+       0.515
+      ],
+      [
+       "s7",
+       0.513
+      ]
+     ],
+     "combined": [
+      "s6"
+     ]
+    },
+    {
+     "id": "q5",
+     "kind": "no_numbers",
+     "expect": "s8",
+     "semantic_top3": [
+      [
+       "s8",
+       0.835
+      ],
+      [
+       "s4",
+       0.23
+      ],
+      [
+       "s10",
+       0.109
+      ]
+     ],
+     "combined": [
+      "s8"
+     ]
+    },
+    {
+     "id": "q6",
+     "kind": "no_numbers",
+     "expect": "s9",
+     "semantic_top3": [
+      [
+       "s9",
+       0.849
+      ],
+      [
+       "s7",
+       0.295
+      ],
+      [
+       "s6",
+       0.21
+      ]
+     ],
+     "combined": [
+      "s9"
+     ]
+    },
+    {
+     "id": "q7",
+     "kind": "same_numbers",
+     "expect": "s10",
+     "semantic_top3": [
+      [
+       "s10",
+       0.767
+      ],
+      [
+       "s2",
+       0.711
+      ],
+      [
+       "s1",
+       0.683
+      ]
+     ],
+     "combined": [
+      "s10",
+      "s2",
+      "s1"
+     ]
+    },
+    {
+     "id": "q8",
+     "kind": "should_not_match",
+     "expect": null,
+     "semantic_top3": [
+      [
+       "s7",
+       0.808
+      ],
+      [
+       "s3",
+       0.497
+      ],
+      [
+       "s6",
+       0.446
+      ]
+     ],
+     "combined": [
+      "s7"
+     ]
+    },
+    {
+     "id": "q9",
+     "kind": "should_not_match",
+     "expect": null,
+     "semantic_top3": [
+      [
+       "s3",
+       0.281
+      ],
+      [
+       "s9",
+       0.189
+      ],
+      [
+       "s8",
+       0.186
+      ]
+     ],
+     "combined": []
+    },
+    {
+     "id": "q10",
+     "kind": "should_not_match",
+     "expect": null,
+     "semantic_top3": [
+      [
+       "s5",
+       0.591
+      ],
+      [
+       "s6",
+       0.315
+      ],
+      [
+       "s10",
+       0.217
+      ]
+     ],
+     "combined": [
+      "s5"
+     ]
+    },
+    {
+     "id": "q11",
+     "kind": "no_numbers",
+     "expect": "s6",
+     "semantic_top3": [
+      [
+       "s6",
+       0.815
+      ],
+      [
+       "s9",
+       0.303
+      ],
+      [
+       "s7",
+       0.247
+      ]
+     ],
+     "combined": [
+      "s6"
+     ]
+    },
+    {
+     "id": "q12",
+     "kind": "should_not_match",
+     "expect": null,
+     "semantic_top3": [
+      [
+       "s2",
+       0.907
+      ],
+      [
+       "s1",
+       0.907
+      ],
+      [
+       "s10",
+       0.634
+      ]
+     ],
+     "combined": [
+      "s1",
+      "s2",
+      "s10"
+     ]
+    }
+   ]
+  },
+  {
+   "embedder": "gemini:gemini-embedding-001",
+   "threshold": 0.8,
+   "semantic_hit1": 1.0,
+   "semantic_hit3": 1.0,
+   "combined_hit1": 1.0,
+   "combined_false_match": 0.5,
+   "rows": [
+    {
+     "id": "q1",
+     "kind": "same_numbers",
+     "expect": "s3",
+     "semantic_top3": [
+      [
+       "s3",
+       0.912
+      ],
+      [
+       "s7",
+       0.69
+      ],
+      [
+       "s2",
+       0.647
+      ]
+     ],
+     "combined": [
+      "s3"
+     ]
+    },
+    {
+     "id": "q2",
+     "kind": "same_numbers",
+     "expect": "s4",
+     "semantic_top3": [
+      [
+       "s4",
+       0.852
+      ],
+      [
+       "s7",
+       0.67
+      ],
+      [
+       "s6",
+       0.639
+      ]
+     ],
+     "combined": [
+      "s4"
+     ]
+    },
+    {
+     "id": "q3",
+     "kind": "no_numbers",
+     "expect": "s5",
+     "semantic_top3": [
+      [
+       "s5",
+       0.898
+      ],
+      [
+       "s1",
+       0.692
+      ],
+      [
+       "s2",
+       0.688
+      ]
+     ],
+     "combined": [
+      "s5"
+     ]
+    },
+    {
+     "id": "q4",
+     "kind": "same_numbers",
+     "expect": "s6",
+     "semantic_top3": [
+      [
+       "s6",
+       0.827
+      ],
+      [
+       "s7",
+       0.725
+      ],
+      [
+       "s4",
+       0.675
+      ]
+     ],
+     "combined": [
+      "s6"
+     ]
+    },
+    {
+     "id": "q5",
+     "kind": "no_numbers",
+     "expect": "s8",
+     "semantic_top3": [
+      [
+       "s8",
+       0.918
+      ],
+      [
+       "s7",
+       0.612
+      ],
+      [
+       "s2",
+       0.612
+      ]
+     ],
+     "combined": [
+      "s8"
+     ]
+    },
+    {
+     "id": "q6",
+     "kind": "no_numbers",
+     "expect": "s9",
+     "semantic_top3": [
+      [
+       "s9",
+       0.879
+      ],
+      [
+       "s1",
+       0.608
+      ],
+      [
+       "s2",
+       0.604
+      ]
+     ],
+     "combined": [
+      "s9"
+     ]
+    },
+    {
+     "id": "q7",
+     "kind": "same_numbers",
+     "expect": "s10",
+     "semantic_top3": [
+      [
+       "s10",
+       0.853
+      ],
+      [
+       "s1",
+       0.847
+      ],
+      [
+       "s2",
+       0.843
+      ]
+     ],
+     "combined": [
+      "s10",
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "id": "q8",
+     "kind": "should_not_match",
+     "expect": null,
+     "semantic_top3": [
+      [
+       "s7",
+       0.859
+      ],
+      [
+       "s1",
+       0.738
+      ],
+      [
+       "s3",
+       0.697
+      ]
+     ],
+     "combined": [
+      "s7"
+     ]
+    },
+    {
+     "id": "q9",
+     "kind": "should_not_match",
+     "expect": null,
+     "semantic_top3": [
+      [
+       "s3",
+       0.69
+      ],
+      [
+       "s7",
+       0.645
+      ],
+      [
+       "s10",
+       0.596
+      ]
+     ],
+     "combined": []
+    },
+    {
+     "id": "q10",
+     "kind": "should_not_match",
+     "expect": null,
+     "semantic_top3": [
+      [
+       "s5",
+       0.737
+      ],
+      [
+       "s6",
+       0.66
+      ],
+      [
+       "s2",
+       0.651
+      ]
+     ],
+     "combined": []
+    },
+    {
+     "id": "q11",
+     "kind": "no_numbers",
+     "expect": "s6",
+     "semantic_top3": [
+      [
+       "s6",
+       0.903
+      ],
+      [
+       "s7",
+       0.677
+      ],
+      [
+       "s4",
+       0.658
+      ]
+     ],
+     "combined": [
+      "s6"
+     ]
+    },
+    {
+     "id": "q12",
+     "kind": "should_not_match",
+     "expect": null,
+     "semantic_top3": [
+      [
+       "s2",
+       0.877
+      ],
+      [
+       "s1",
+       0.866
+      ],
+      [
+       "s10",
+       0.742
+      ]
+     ],
+     "combined": [
+      "s2",
+      "s1"
+     ]
+    }
+   ]
+  }
+ ]
+}
