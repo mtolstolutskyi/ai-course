@@ -1,6 +1,6 @@
 import importlib
 
-TARGETS = {"extract": "targets.extract"}
+TARGETS = {"extract": "targets.extract", "api": "targets.api"}
 
 
 def load(name: str):
