@@ -12,3 +12,4 @@ pr7/samples/own/
 runs/
 logs/
 state/
+!project/eval/runs/
