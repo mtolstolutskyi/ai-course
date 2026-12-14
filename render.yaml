@@ -1,0 +1,41 @@
+services:
+  - type: web
+    name: announcement-parser
+    runtime: python
+    plan: free
+    rootDir: project
+    buildCommand: pip install -r requirements.txt
+    startCommand: python -m app.init_data && python -m app
+    healthCheckPath: /api/ready
+    autoDeploy: false
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.10
+      - key: APP_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: DATA_DIR
+        value: /tmp/announcement-parser
+      - key: LLM_PROVIDER
+        value: openai
+      - key: LLM_MODEL
+        value: gemini-3.5-flash-lite
+      - key: LLM_FALLBACK_MODELS
+        value: gemini-flash-lite-latest
+      - key: PROMPT_VERSION
+        value: v2
+      - key: EMBED_PROVIDER
+        value: openai
+      - key: BUDGET_DAILY_USD
+        value: "0.05"
+      - key: USER_RATE_PER_MIN
+        value: "4"
+      - key: LLM_MAX_CONCURRENCY
+        value: "2"
+      - key: CORS_ORIGINS
+        value: https://announcement-parser.onrender.com
+      - key: LLM_API_KEY
+        sync: false
+      - key: ACCESS_TOKENS
+        sync: false
