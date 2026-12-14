@@ -1,6 +1,7 @@
 import datetime
 import hashlib
 import logging
+import secrets
 import time
 
 from . import dates, jobs, orchestration, similar, storage
@@ -61,7 +62,8 @@ class Service:
             log.warning("analysis.interrupted", extra={"count": interrupted})
 
     def owner_for(self, token: str | None) -> str:
-        owner = self.settings.access_tokens.get(token or "")
+        owner = next((name for known, name in self.settings.access_tokens.items()
+                      if token and secrets.compare_digest(known.encode(), token.encode())), None)
         if not owner:
             raise AppError("unauthorized")
         return owner

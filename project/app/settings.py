@@ -34,6 +34,9 @@ def _tokens(raw: str) -> dict[str, str]:
     return users
 
 
+ENVS = ("development", "production")
+
+
 @dataclass(frozen=True)
 class Settings:
     app_version: str
@@ -78,6 +81,8 @@ class Settings:
     degraded_rules: bool = True
     cache_ttl_s: float = 604800.0
     embed_fail_kind: str = "unavailable"
+    app_env: str = "development"
+    cors_origins: tuple[str, ...] = ()
 
     @property
     def mode(self) -> str:
@@ -92,8 +97,32 @@ def _float(name: str, default: str) -> float:
         raise ConfigError(f"{name}={raw!r}: потрібне число") from None
 
 
+def _path(data_dir: Path, name: str, default: str) -> Path:
+    value = Path(os.getenv(name, default))
+    return value if value.is_absolute() else data_dir / value
+
+
+def _required(name: str) -> str:
+    value = os.getenv(name, "").strip()
+    if not value:
+        raise ConfigError(f"{name} не задано: у режимі production ця змінна обов'язкова (див. .env.example)")
+    return value
+
+
 def load() -> Settings:
     load_dotenv(ROOT / ".env")
+    app_env = os.getenv("APP_ENV", "").strip() or "development"
+    if app_env not in ENVS:
+        raise ConfigError(f"APP_ENV={app_env!r}: має бути development або production")
+    if app_env == "production":
+        for name in ("LLM_PROVIDER", "LLM_MODEL", "ACCESS_TOKENS", "CORS_ORIGINS", "BUDGET_DAILY_USD",
+                     "USER_RATE_PER_MIN"):
+            _required(name)
+        if os.getenv("LLM_PROVIDER", "").strip() == "openai":
+            _required("LLM_API_KEY")
+    data_dir = Path(os.getenv("DATA_DIR", str(ROOT)))
+    if not data_dir.is_absolute():
+        data_dir = ROOT / data_dir
     provider = os.getenv("LLM_PROVIDER", "mock").strip()
     if provider not in PROVIDERS:
         raise ConfigError(f"LLM_PROVIDER={provider!r}: має бути одне з {', '.join(PROVIDERS)}")
@@ -134,14 +163,16 @@ def load() -> Settings:
     if not tokens:
         raise ConfigError("ACCESS_TOKENS порожній: задайте хоча б один запис ім'я:токен")
     return Settings(
-        app_version=os.getenv("APP_VERSION") or _git_version(),
+        app_version=(os.getenv("APP_VERSION") or os.getenv("RENDER_GIT_COMMIT", "")[:7] or _git_version()),
+        app_env=app_env,
+        cors_origins=tuple(o.strip() for o in os.getenv("CORS_ORIGINS", "").split(",") if o.strip()),
         llm_provider=provider,
         llm_model=os.getenv("LLM_MODEL", "gemini-3.5-flash-lite").strip(),
         llm_base_url=os.getenv("LLM_BASE_URL", "https://generativelanguage.googleapis.com/v1beta/openai/").strip(),
         llm_api_key=key,
         llm_timeout_s=attempt_s,
-        db_path=ROOT / os.getenv("DB_PATH", "data/app.db"),
-        log_file=ROOT / os.getenv("LOG_FILE", "logs/app.jsonl"),
+        db_path=_path(data_dir, "DB_PATH", "data/app.db"),
+        log_file=_path(data_dir, "LOG_FILE", "logs/app.jsonl"),
         access_tokens=tokens,
         mock_delay_ms=int(_float("MOCK_DELAY_MS", "300")),
         mock_failure_rate=rate,
@@ -150,7 +181,7 @@ def load() -> Settings:
         record_mode=record_mode,
         recordings_dir=ROOT / os.getenv("RECORDINGS_DIR", "tests/recordings"),
         budget_daily_usd=budget,
-        budget_file=ROOT / os.getenv("BUDGET_FILE", "state/budget.json"),
+        budget_file=_path(data_dir, "BUDGET_FILE", "state/budget.json"),
         price_input_per_1m=_float("LLM_PRICE_INPUT_PER_1M", "0.10"),
         price_output_per_1m=_float("LLM_PRICE_OUTPUT_PER_1M", "0.40"),
         embed_provider=embed_provider,

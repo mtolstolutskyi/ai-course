@@ -49,7 +49,7 @@ class JsonFormatter(logging.Formatter):
         return json.dumps(data, ensure_ascii=False, default=str)
 
 
-def setup(log_file: Path, level: str = "INFO", console: bool = True) -> None:
+def setup(log_file: Path, level: str = "INFO", console: bool = True, stdout: bool = False) -> None:
     root = logging.getLogger()
     for handler in list(root.handlers):
         if getattr(handler, "_deadline_inbox", False):
@@ -68,7 +68,7 @@ def setup(log_file: Path, level: str = "INFO", console: bool = True) -> None:
         file_handler._deadline_inbox = True
         root.addHandler(file_handler)
     if console:
-        stream = logging.StreamHandler(sys.stderr)
+        stream = logging.StreamHandler(sys.stdout if stdout else sys.stderr)
         stream.setFormatter(JsonFormatter())
         stream._deadline_inbox = True
         root.addHandler(stream)

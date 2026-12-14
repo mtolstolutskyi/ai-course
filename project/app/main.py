@@ -8,6 +8,7 @@ from typing import Iterator
 
 from fastapi import Depends, FastAPI, Header, Request
 from fastapi.exceptions import RequestValidationError
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from starlette.exceptions import HTTPException
@@ -33,9 +34,13 @@ def create_app(service: Service | None = None) -> FastAPI:
     app = FastAPI(title="Розбірник оголошень про завдання", lifespan=lifespan)
     if service is None:
         settings = config.get()
-        telemetry.setup(settings.log_file)
+        telemetry.setup(settings.log_file, stdout=settings.app_env == "production")
         service = Service(settings)
     app.state.service = service
+    if service.settings.cors_origins:
+        app.add_middleware(CORSMiddleware, allow_origins=list(service.settings.cors_origins),
+                           allow_methods=["GET", "POST", "PATCH"], allow_headers=["Authorization", "Content-Type",
+                                                                                  "Idempotency-Key"])
 
     def svc() -> Service:
         return app.state.service
@@ -110,6 +115,12 @@ def create_app(service: Service | None = None) -> FastAPI:
                                   "budget": service.budget.status(), "cache_entries": cache_entries},
                           "similar": {**service.similar.status(), "vectors": vectors}},
                 "uptime_s": round(time.monotonic() - STARTED)}
+
+    @app.get("/api/ready")
+    def ready():
+        if not svc().store.ping():
+            return JSONResponse({"ready": False}, status_code=503)
+        return {"ready": True, "version": svc().settings.app_version}
 
     @app.get("/api/ui-config")
     def ui_config(user: str = Depends(owner)):
