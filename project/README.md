@@ -44,5 +44,9 @@ copy .env.example .env
 
 - [Паспорт проєкту](docs/passport.md), [backlog](docs/backlog.md)
 - [Архітектура](docs/architecture.md), [API](docs/api.md), [помилки](docs/errors.md), [записи рішень](docs/adr)
+- [Вимірювання](docs/measurements.md), [оцінка ПР15](docs/eval-pr15.md), [пошук схожих](docs/similar.md)
+- [Стани екрана](docs/ui-states.md), [надійність і збої](docs/reliability.md)
 - [Початковий набір прикладів](eval/cases.json)
+- Сценарії збоїв: `python eval/failures.py` (mock) і `python eval/failures.py --live`; аналіз журналу:
+  `python eval/analyze.py`, траса запиту: `python eval/analyze.py --trace <request_id>`
 - [Як я використовую AI-інструменти](AI_USAGE.md)
