@@ -146,7 +146,7 @@ def load() -> Settings:
         mock_delay_ms=int(_float("MOCK_DELAY_MS", "300")),
         mock_failure_rate=rate,
         mock_failure_kind=kind,
-        prompt_version=os.getenv("PROMPT_VERSION", "v1").strip(),
+        prompt_version=os.getenv("PROMPT_VERSION", "v2").strip(),
         record_mode=record_mode,
         recordings_dir=ROOT / os.getenv("RECORDINGS_DIR", "tests/recordings"),
         budget_daily_usd=budget,

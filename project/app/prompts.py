@@ -59,3 +59,7 @@ def load(name: str, version: str) -> Template:
     return Template(name=name, version=header["version"], temperature=float(header["temperature"]),
                     max_tokens=int(header["max_tokens"]), schema=header["schema"], system=system.strip(),
                     user=user.strip())
+
+
+def versions(name: str) -> list[str]:
+    return sorted(p.stem for p in (ROOT / name).glob("v*.md"))

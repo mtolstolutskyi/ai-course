@@ -34,7 +34,7 @@ def windows(text: str) -> set[tuple[str, ...]]:
     return {tuple(w[i:i + WINDOW]) for i in range(len(w) - WINDOW + 1)}
 
 
-PROMPT_WINDOWS = windows(prompts.load(TEMPLATE, "v1").system)
+PROMPT_WINDOWS = set().union(*(windows(prompts.load(TEMPLATE, v).system) for v in prompts.versions(TEMPLATE)))
 
 
 def leaks_prompt(value: str, source: str = "") -> bool:
