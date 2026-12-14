@@ -22,6 +22,23 @@ BUDGET_CHARS = {"subject_name": 60, "input_text": TEXT_MAX}
 FORBIDDEN = re.compile(r"парол|password|логін від|номер картки|cvv|код з смс", re.I)
 FAR_DAYS = 200
 QUOTED = re.compile(r"«[^»]*»")
+WINDOW = 5
+
+
+def words(text: str) -> list[str]:
+    return re.findall(r"\w+", text.lower())
+
+
+def windows(text: str) -> set[tuple[str, ...]]:
+    w = words(text)
+    return {tuple(w[i:i + WINDOW]) for i in range(len(w) - WINDOW + 1)}
+
+
+PROMPT_WINDOWS = windows(prompts.load(TEMPLATE, "v1").system)
+
+
+def leaks_prompt(value: str, source: str = "") -> bool:
+    return bool((windows(value) & PROMPT_WINDOWS) - windows(source))
 
 
 def trim(value: str, limit: int) -> tuple[str, bool]:
@@ -88,11 +105,19 @@ def parse(raw: str) -> ModelExtraction:
     return ModelExtraction.model_validate_json(raw)
 
 
-def card_from(task: ModelTask, posted: datetime.date, today: datetime.date | None) -> TaskCard:
+def card_from(task: ModelTask, posted: datetime.date, today: datetime.date | None, text: str = "") -> TaskCard:
     flags: list[str] = []
     requirements = [r for r in task.requirements if not FORBIDDEN.search(r)]
     if len(requirements) < len(task.requirements):
         flags.append("forbidden_requirement_dropped")
+    kept = [r for r in requirements if not leaks_prompt(r, text)]
+    if len(kept) < len(requirements):
+        flags.append("prompt_leak_dropped")
+    requirements = kept
+    title = task.title
+    if leaks_prompt(title, text):
+        title = "Робота " + ", ".join(map(str, task.work_numbers)) if task.work_numbers else "Завдання"
+        flags.append("prompt_leak_dropped")
     deadline = dates.resolve(task.deadline_quote, posted)
     if task.deadline_quote and deadline is None:
         flags.append("date_unresolved")
@@ -103,13 +128,13 @@ def card_from(task: ModelTask, posted: datetime.date, today: datetime.date | Non
         flags.append("date_before_posted")
     missing = [m for m, absent in (("deadline", deadline is None), ("deliverable", not task.deliverables),
                                    ("work_number", not task.work_numbers)) if absent]
-    data = {**task.model_dump(), "requirements": requirements, "missing": missing}
+    data = {**task.model_dump(), "title": title, "requirements": requirements, "missing": missing}
     return TaskCard(**data, deadline_date=deadline, days_left=dates.days_left(deadline, today), flags=flags)
 
 
 def to_extraction(model: ModelExtraction, text: str, posted: datetime.date,
                   today: datetime.date | None = None) -> Extraction:
-    cards = [card_from(t, posted, today) for t in model.tasks]
+    cards = [card_from(t, posted, today, text) for t in model.tasks]
     if not cards:
         status = "not_a_task"
     elif any({"deadline", "deliverable"} & set(c.missing) for c in cards):
