@@ -19,6 +19,13 @@ class Smoke:
         self.failed += not ok
 
     def run(self) -> int:
+        try:
+            return self.checks()
+        except (httpx.HTTPError, ValueError, KeyError) as exc:
+            self.step("звертання до адреси", False, f"{type(exc).__name__}: {exc}")
+            return 1
+
+    def checks(self) -> int:
         started = time.monotonic()
         ready = self.client.get("/api/ready")
         self.step("готовність /api/ready", ready.status_code == 200, f"{ready.status_code}, {time.monotonic() - started:.1f} с")
@@ -27,7 +34,7 @@ class Smoke:
                   all(health.get(k) for k in ("version", "model", "prompt_version")),
                   f"{health.get('version')} {health.get('model')} {health.get('prompt_version')} {health.get('status')}")
         r = self.client.get("/api/tasks")
-        self.step("без токена - 401", r.status_code == 401 and r.json()["error"]["kind"] == "unauthorized")
+        self.step("без токена - 401", r.status_code == 401 and r.json().get("error", {}).get("kind") == "unauthorized")
         r = self.client.get("/api/tasks", headers={"Authorization": "Bearer wrong-token-000"})
         self.step("чужий токен - 401", r.status_code == 401)
         today = time.strftime("%Y-%m-%d")
