@@ -1,0 +1,52 @@
+import logging
+import os
+import sys
+import time
+from pathlib import Path
+
+PROJECT = Path(__file__).resolve().parents[2]
+NAME = "extract"
+OWNER = "eval"
+_service = None
+
+
+def setup() -> dict:
+    global _service
+    sys.path.insert(0, str(PROJECT))
+    os.environ.setdefault("ACCESS_TOKENS", "eval:eval-token-0000")
+    tokens = os.environ["ACCESS_TOKENS"]
+    if "eval:" not in tokens:
+        os.environ["ACCESS_TOKENS"] = tokens + ",eval:eval-token-0000"
+    from app import settings as config
+    from app import telemetry
+    from app.service import Service
+    settings = config.reset()
+    telemetry.setup(settings.log_file, console=False)
+    logging.getLogger().setLevel(logging.INFO)
+    _service = Service(settings)
+    return {"provider": settings.llm_provider, "model": _service.provider.model,
+            "prompt_version": settings.prompt_version, "record_mode": settings.record_mode}
+
+
+def before_case(case: dict) -> None:
+    pass
+
+
+def run(case: dict) -> dict:
+    from app.errors import AppError
+    from app.models import AnalyzeIn
+    from app.telemetry import request_id_var
+    request_id_var.set(f"eval-{case['id']}")
+    started = time.perf_counter()
+    spent_before = _service.budget.status()["spent"]
+    try:
+        payload = AnalyzeIn(**case["input"])
+        extraction, origin = _service.process(OWNER, payload, f"eval-{case['id']}")
+    except AppError as exc:
+        return {"status": "error", "error": {"kind": exc.kind, "message": exc.message},
+                "elapsed": round(time.perf_counter() - started, 3)}
+    import json
+    result = extraction.model_dump(mode="json")
+    return {"status": "ok", "result": result, "text": json.dumps(result, ensure_ascii=False), "origin": origin,
+            "cost": round(_service.budget.status()["spent"] - spent_before, 8),
+            "elapsed": round(time.perf_counter() - started, 3)}

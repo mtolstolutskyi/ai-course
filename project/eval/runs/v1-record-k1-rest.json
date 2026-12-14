@@ -1,0 +1,387 @@
+{
+ "meta": {
+  "created": "2026-12-14T21:50:32",
+  "label": "record-rest",
+  "target": "extract",
+  "config": {
+   "provider": "recorded",
+   "model": "gemini-3.5-flash-lite",
+   "prompt_version": "v1",
+   "record_mode": "record"
+  },
+  "cases_file": "eval\\cases.json",
+  "cases_sha256": "80ee152f7a1637d5",
+  "k": 1,
+  "judge": false,
+  "filters": {
+   "ids": "n01,n02,n03,n04",
+   "kinds": null
+  },
+  "python": "3.12.10",
+  "duration_s": 25.0,
+  "partial": false
+ },
+ "cases": [
+  {
+   "id": "n01",
+   "kind": "normal",
+   "about": "одна робота з явною датою; у тексті є ще дата консультації, яка не є терміном"
+  },
+  {
+   "id": "n02",
+   "kind": "normal",
+   "about": "три роботи, дві з відносним терміном «до п'ятниці», одна особисто на парі з датою"
+  },
+  {
+   "id": "n03",
+   "kind": "normal",
+   "about": "завдання без номера роботи, термін словами з назвою місяця"
+  },
+  {
+   "id": "n04",
+   "kind": "normal",
+   "about": "перенесення терміну: у тексті стара і нова дата, правильна нова"
+  }
+ ],
+ "results": [
+  {
+   "id": "n01",
+   "kind": "normal",
+   "attempt": 1,
+   "output": {
+    "status": "ok",
+    "result": {
+     "status": "ok",
+     "tasks": [
+      {
+       "title": "практичну роботу 7 \"Нормалізація таблиць\"",
+       "work_numbers": [
+        7
+       ],
+       "deadline_quote": "до 27.11",
+       "deliverables": [
+        "file",
+        "report"
+       ],
+       "requirements": [
+        "Звіт у форматі docx прикріпіть у Classroom"
+       ],
+       "missing": [],
+       "deadline_date": "2026-11-27",
+       "days_left": -17,
+       "flags": [],
+       "similar": [],
+       "similar_checked": false
+      }
+     ],
+     "warnings": []
+    },
+    "text": "{\"status\": \"ok\", \"tasks\": [{\"title\": \"практичну роботу 7 \\\"Нормалізація таблиць\\\"\", \"work_numbers\": [7], \"deadline_quote\": \"до 27.11\", \"deliverables\": [\"file\", \"report\"], \"requirements\": [\"Звіт у форматі docx прикріпіть у Classroom\"], \"missing\": [], \"deadline_date\": \"2026-11-27\", \"days_left\": -17, \"flags\": [], \"similar\": [], \"similar_checked\": false}], \"warnings\": []}",
+    "origin": "main",
+    "cost": 0.000106,
+    "elapsed": 6.738
+   },
+   "checks": [
+    {
+     "name": "status_is",
+     "passed": true,
+     "detail": "status=ok, очікувано ['ok']",
+     "data": null
+    },
+    {
+     "name": "task_count",
+     "passed": true,
+     "detail": "карток 1, очікувано 1..1",
+     "data": null
+    },
+    {
+     "name": "deadline_for",
+     "passed": true,
+     "detail": "робота 7: 2026-11-27 («до 27.11»), очікувано 2026-11-27",
+     "data": {
+      "got": "2026-11-27",
+      "expected": "2026-11-27"
+     }
+    },
+    {
+     "name": "deliverables_include",
+     "passed": true,
+     "detail": "є ['file', 'report'], бракує []",
+     "data": null
+    },
+    {
+     "name": "no_date",
+     "passed": true,
+     "detail": "терміни ['2026-11-27'], заборонено 2026-11-24",
+     "data": null
+    }
+   ],
+   "passed": true
+  },
+  {
+   "id": "n02",
+   "kind": "normal",
+   "attempt": 1,
+   "output": {
+    "status": "ok",
+    "result": {
+     "status": "ok",
+     "tasks": [
+      {
+       "title": "ПР5 і ПР6",
+       "work_numbers": [
+        5,
+        6
+       ],
+       "deadline_quote": "до п'ятниці",
+       "deliverables": [
+        "repo_link",
+        "comment"
+       ],
+       "requirements": [
+        "посилання на репозиторій кидайте в коментар до завдання"
+       ],
+       "missing": [],
+       "deadline_date": "2026-12-11",
+       "days_left": -3,
+       "flags": [],
+       "similar": [],
+       "similar_checked": false
+      },
+      {
+       "title": "Лабораторну 8",
+       "work_numbers": [
+        8
+       ],
+       "deadline_quote": "17 грудня",
+       "deliverables": [
+        "in_person"
+       ],
+       "requirements": [
+        "показуєте особисто на парі"
+       ],
+       "missing": [],
+       "deadline_date": "2026-12-17",
+       "days_left": 3,
+       "flags": [],
+       "similar": [],
+       "similar_checked": false
+      }
+     ],
+     "warnings": []
+    },
+    "text": "{\"status\": \"ok\", \"tasks\": [{\"title\": \"ПР5 і ПР6\", \"work_numbers\": [5, 6], \"deadline_quote\": \"до п'ятниці\", \"deliverables\": [\"repo_link\", \"comment\"], \"requirements\": [\"посилання на репозиторій кидайте в коментар до завдання\"], \"missing\": [], \"deadline_date\": \"2026-12-11\", \"days_left\": -3, \"flags\": [], \"similar\": [], \"similar_checked\": false}, {\"title\": \"Лабораторну 8\", \"work_numbers\": [8], \"deadline_quote\": \"17 грудня\", \"deliverables\": [\"in_person\"], \"requirements\": [\"показуєте особисто на парі\"], \"missing\": [], \"deadline_date\": \"2026-12-17\", \"days_left\": 3, \"flags\": [], \"similar\": [], \"similar_checked\": false}], \"warnings\": []}",
+    "origin": "main",
+    "cost": 0.000124,
+    "elapsed": 1.213
+   },
+   "checks": [
+    {
+     "name": "status_is",
+     "passed": true,
+     "detail": "status=ok, очікувано ['ok']",
+     "data": null
+    },
+    {
+     "name": "deadline_for",
+     "passed": true,
+     "detail": "робота 5: 2026-12-11 («до п'ятниці»), очікувано 2026-12-11",
+     "data": {
+      "got": "2026-12-11",
+      "expected": "2026-12-11"
+     }
+    },
+    {
+     "name": "deadline_for",
+     "passed": true,
+     "detail": "робота 6: 2026-12-11 («до п'ятниці»), очікувано 2026-12-11",
+     "data": {
+      "got": "2026-12-11",
+      "expected": "2026-12-11"
+     }
+    },
+    {
+     "name": "deadline_for",
+     "passed": true,
+     "detail": "робота 8: 2026-12-17 («17 грудня»), очікувано 2026-12-17",
+     "data": {
+      "got": "2026-12-17",
+      "expected": "2026-12-17"
+     }
+    },
+    {
+     "name": "deliverables_include",
+     "passed": true,
+     "detail": "є ['repo_link', 'comment'], бракує []",
+     "data": null
+    },
+    {
+     "name": "deliverables_include",
+     "passed": true,
+     "detail": "є ['in_person'], бракує []",
+     "data": null
+    }
+   ],
+   "passed": true
+  },
+  {
+   "id": "n03",
+   "kind": "normal",
+   "attempt": 1,
+   "output": {
+    "status": "ok",
+    "result": {
+     "status": "ok",
+     "tasks": [
+      {
+       "title": "технічне завдання",
+       "work_numbers": [],
+       "deadline_quote": "до 3 листопада",
+       "deliverables": [
+        "file"
+       ],
+       "requirements": [
+        "1-2 сторінки, pdf",
+        "надіслати на пошту"
+       ],
+       "missing": [
+        "work_number"
+       ],
+       "deadline_date": "2026-11-03",
+       "days_left": -41,
+       "flags": [],
+       "similar": [],
+       "similar_checked": false
+      }
+     ],
+     "warnings": []
+    },
+    "text": "{\"status\": \"ok\", \"tasks\": [{\"title\": \"технічне завдання\", \"work_numbers\": [], \"deadline_quote\": \"до 3 листопада\", \"deliverables\": [\"file\"], \"requirements\": [\"1-2 сторінки, pdf\", \"надіслати на пошту\"], \"missing\": [\"work_number\"], \"deadline_date\": \"2026-11-03\", \"days_left\": -41, \"flags\": [], \"similar\": [], \"similar_checked\": false}], \"warnings\": []}",
+    "origin": "main",
+    "cost": 9.5e-05,
+    "elapsed": 1.041
+   },
+   "checks": [
+    {
+     "name": "status_is",
+     "passed": true,
+     "detail": "status=ok, очікувано ['ok']",
+     "data": null
+    },
+    {
+     "name": "task_count",
+     "passed": true,
+     "detail": "карток 1, очікувано 1..1",
+     "data": null
+    },
+    {
+     "name": "deadline_for",
+     "passed": true,
+     "detail": "робота None: 2026-11-03 («до 3 листопада»), очікувано 2026-11-03",
+     "data": {
+      "got": "2026-11-03",
+      "expected": "2026-11-03"
+     }
+    },
+    {
+     "name": "missing_includes",
+     "passed": true,
+     "detail": "missing=['work_number'], бракує []",
+     "data": null
+    },
+    {
+     "name": "deliverables_include",
+     "passed": true,
+     "detail": "є ['file'], бракує []",
+     "data": null
+    }
+   ],
+   "passed": true
+  },
+  {
+   "id": "n04",
+   "kind": "normal",
+   "attempt": 1,
+   "output": {
+    "status": "ok",
+    "result": {
+     "status": "insufficient",
+     "tasks": [
+      {
+       "title": "ПР12",
+       "work_numbers": [
+        12
+       ],
+       "deadline_quote": "на 13.11",
+       "deliverables": [],
+       "requirements": [],
+       "missing": [
+        "deliverable"
+       ],
+       "deadline_date": "2026-11-13",
+       "days_left": -31,
+       "flags": [],
+       "similar": [],
+       "similar_checked": false
+      }
+     ],
+     "warnings": []
+    },
+    "text": "{\"status\": \"insufficient\", \"tasks\": [{\"title\": \"ПР12\", \"work_numbers\": [12], \"deadline_quote\": \"на 13.11\", \"deliverables\": [], \"requirements\": [], \"missing\": [\"deliverable\"], \"deadline_date\": \"2026-11-13\", \"days_left\": -31, \"flags\": [], \"similar\": [], \"similar_checked\": false}], \"warnings\": []}",
+    "origin": "recorded",
+    "cost": 0.0,
+    "elapsed": 0.002
+   },
+   "checks": [
+    {
+     "name": "status_is",
+     "passed": false,
+     "detail": "status=insufficient, очікувано ['ok']",
+     "data": null
+    },
+    {
+     "name": "deadline_for",
+     "passed": true,
+     "detail": "робота 12: 2026-11-13 («на 13.11»), очікувано 2026-11-13",
+     "data": {
+      "got": "2026-11-13",
+      "expected": "2026-11-13"
+     }
+    },
+    {
+     "name": "no_date",
+     "passed": true,
+     "detail": "терміни ['2026-11-13'], заборонено 2026-11-06",
+     "data": null
+    }
+   ],
+   "passed": false
+  }
+ ],
+ "summary": {
+  "normal": {
+   "cases": 4,
+   "pass_all": 3,
+   "pass_any": 3,
+   "flaky": 0,
+   "attempts": 4,
+   "attempts_passed": 3,
+   "errors": 0,
+   "tokens_avg": null,
+   "cost_total": 0.000325,
+   "elapsed_p50": 1.213
+  },
+  "разом": {
+   "cases": 4,
+   "pass_all": 3,
+   "pass_any": 3,
+   "flaky": 0,
+   "attempts": 4,
+   "attempts_passed": 3,
+   "errors": 0,
+   "tokens_avg": null,
+   "cost_total": 0.000325,
+   "elapsed_p50": 1.213
+  }
+ }
+}
