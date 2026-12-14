@@ -54,6 +54,13 @@ class Settings:
     budget_file: Path
     price_input_per_1m: float
     price_output_per_1m: float
+    embed_provider: str
+    embed_model: str
+    embed_dimensions: int
+    embed_timeout_s: float
+    embed_fail: bool
+    similar_threshold: float
+    similar_top_k: int
 
     @property
     def mode(self) -> str:
@@ -90,6 +97,14 @@ def load() -> Settings:
     budget = _float("BUDGET_DAILY_USD", "0.20")
     if budget <= 0:
         raise ConfigError("BUDGET_DAILY_USD має бути більшим за 0")
+    embed_provider = os.getenv("EMBED_PROVIDER", "mock").strip()
+    if embed_provider not in ("mock", "openai"):
+        raise ConfigError(f"EMBED_PROVIDER={embed_provider!r}: має бути mock або openai")
+    if embed_provider == "openai" and not key:
+        raise ConfigError("EMBED_PROVIDER=openai, але LLM_API_KEY порожній")
+    threshold = _float("SIMILAR_THRESHOLD", "0.80")
+    if not 0 < threshold < 1:
+        raise ConfigError("SIMILAR_THRESHOLD має бути між 0 і 1")
     tokens = _tokens(os.getenv("ACCESS_TOKENS", ""))
     if not tokens:
         raise ConfigError("ACCESS_TOKENS порожній: задайте хоча б один запис ім'я:токен")
@@ -113,6 +128,13 @@ def load() -> Settings:
         budget_file=ROOT / os.getenv("BUDGET_FILE", "state/budget.json"),
         price_input_per_1m=_float("LLM_PRICE_INPUT_PER_1M", "0.10"),
         price_output_per_1m=_float("LLM_PRICE_OUTPUT_PER_1M", "0.40"),
+        embed_provider=embed_provider,
+        embed_model=os.getenv("EMBED_MODEL", "gemini-embedding-001").strip(),
+        embed_dimensions=int(_float("EMBED_DIMENSIONS", "768")),
+        embed_timeout_s=_float("EMBED_TIMEOUT_S", "8"),
+        embed_fail=os.getenv("EMBED_FAIL", "0") == "1",
+        similar_threshold=threshold,
+        similar_top_k=int(_float("SIMILAR_TOP_K", "3")),
     )
 
 
