@@ -37,7 +37,7 @@ class Smoke:
         self.step("без токена - 401", r.status_code == 401 and r.json().get("error", {}).get("kind") == "unauthorized")
         r = self.client.get("/api/tasks", headers={"Authorization": "Bearer wrong-token-000"})
         self.step("чужий токен - 401", r.status_code == 401)
-        today = time.strftime("%Y-%m-%d")
+        today = self.client.get("/api/ui-config", headers=self.auth).json().get("posted_max") or time.strftime("%Y-%m-%d")
         r = self.client.post("/api/analyses", headers=self.auth, json={"subject": "ai", "posted": today, "text": "коротко"})
         self.step("некоректний вхід - 422 validation", r.status_code == 422 and r.json()["error"]["kind"] == "validation",
                   r.headers.get("X-Request-ID", ""))
